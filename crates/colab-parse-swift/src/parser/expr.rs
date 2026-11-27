@@ -264,14 +264,14 @@ impl Parser<'_> {
     }
 
     fn navigation(&mut self, e: Item) -> Item {
-        let dot = self.punct();
+        let mut items = vec![e.with("target"), self.punct()];
         let name = if self.peek() == L::Int {
             self.leaf("integer_literal")
         } else {
             self.simple_identifier()
         };
-        let suffix = node("navigation_suffix", vec![dot, name.with("suffix")]).with("suffix");
-        node("navigation_expression", vec![e.with("target"), suffix])
+        items.push(name.with("name"));
+        node("navigation_expression", items)
     }
 
     /// `e` and the postfixes after it: members, calls, subscripts,
@@ -284,12 +284,15 @@ impl Parser<'_> {
                 {
                     e = self.navigation(e);
                 }
+                // `a?.b`, `a?(x)`, `a?[0]`: the operand and its `?` are one
+                // `optional_chain`, the target or callee after it, so a rule
+                // on `a` never takes `a?`.
                 L::Op("?")
                     if self.touches(self.i)
                         && matches!(self.kind_at(self.i + 1), L::Op("." | "(" | "[")) =>
                 {
-                    let q = self.anon_node("?");
-                    e = hidden(vec![e, q]);
+                    let q = self.punct();
+                    e = node("optional_chain", vec![e, q]);
                 }
                 L::Op("!") if self.touches(self.i) => {
                     let b = self.leaf("bang").with("operation");
@@ -299,18 +302,24 @@ impl Parser<'_> {
                     let op = self.punct().with("operation");
                     e = node("postfix_expression", vec![e.with("target"), op]);
                 }
-                L::Op("(" | "[") if !self.stops() && !self.nl_at(self.i) => {
-                    let mut s = vec![self.value_arguments()];
-                    // `f(x) { … }`: one suffix.
+                L::Op("(") if !self.stops() && !self.nl_at(self.i) => {
+                    let mut items =
+                        vec![e.with("function"), self.value_arguments().with("arguments")];
+                    // `f(x) { … }`: the closures are the call's.
                     if self.at("{") && !self.no_closure && !self.stops() && !self.observers_follow()
                     {
-                        s.extend(self.closure_items());
+                        items.extend(self.closure_items());
                     }
-                    e = node("call_expression", vec![e, node("call_suffix", s)]);
+                    e = node("call_expression", items);
+                }
+                L::Op("[") if !self.stops() && !self.nl_at(self.i) => {
+                    let items = vec![e.with("target"), self.value_arguments().with("arguments")];
+                    e = node("subscript_expression", items);
                 }
                 L::Op("{") if !self.no_closure && !self.observers_follow() && !self.stops() => {
-                    let s = self.closure_suffix();
-                    e = node("call_expression", vec![e, s]);
+                    let mut items = vec![e.with("function")];
+                    items.extend(self.closure_items());
+                    e = node("call_expression", items);
                 }
                 L::Op("<")
                     if self.touches(self.i)
@@ -371,53 +380,44 @@ impl Parser<'_> {
             t.push(self.type_arguments());
         }
         let ty = node("user_type", t);
-        if self.at("{") {
+        if self.at("{") || self.at("(") {
             // `R<S, any E> { … }`, even where a closure would not follow.
-            let saved = std::mem::replace(&mut self.no_closure, false);
-            let suffix = self.constructor_suffix();
+            let saved = self.no_closure;
+            if self.at("{") {
+                self.no_closure = false;
+            }
+            let mut items = vec![ty.with("constructed_type")];
+            items.extend(self.arguments_and_closures());
             self.no_closure = saved;
-            return node(
-                "constructor_expression",
-                vec![ty.with("constructed_type"), suffix],
-            );
-        }
-        if self.at("(") {
-            let suffix = self.constructor_suffix();
-            return node(
-                "constructor_expression",
-                vec![ty.with("constructed_type"), suffix],
-            );
+            return node("constructor_expression", items);
         }
         ty
     }
 
-    fn constructor_suffix(&mut self) -> Item {
+    /// A constructor's or macro's `arguments` and trailing `closure`s,
+    /// spliced into its node.
+    fn arguments_and_closures(&mut self) -> Vec<Item> {
         let mut items = Vec::new();
         if self.at("(") {
-            items.push(self.value_arguments());
+            items.push(self.value_arguments().with("arguments"));
         }
         if self.at("{") && !self.no_closure {
             items.extend(self.closure_items());
         }
-        node("constructor_suffix", items)
+        items
     }
 
-    /// Trailing closures: `{ … }`, then `name: { … }`, one suffix.
-    pub(crate) fn closure_suffix(&mut self) -> Item {
-        let items = self.closure_items();
-        node("call_suffix", items)
-    }
-
-    /// A [`Self::closure_suffix`]'s items.
+    /// Trailing closures, each a `closure` field: `{ … }`, then
+    /// `label: { … }`, the label a `label` field.
     fn closure_items(&mut self) -> Vec<Item> {
-        let mut items = vec![self.lambda_literal()];
+        let mut items = vec![self.lambda_literal().with("closure")];
         while self.kind_at(self.i) == L::Word
             && self.is(self.i + 1, ":")
             && self.is(self.i + 2, "{")
         {
-            items.push(self.simple_identifier().with("name"));
+            items.push(self.simple_identifier().with("label"));
             items.push(self.punct());
-            items.push(self.lambda_literal());
+            items.push(self.lambda_literal().with("closure"));
         }
         items
     }
@@ -638,12 +638,9 @@ impl Parser<'_> {
                 || (self.i..end)
                     .any(|k| self.is(k, "<") && self.touches(k) && self.kind_at(k - 1) == L::Word))
         {
-            let t = self.bracket_type();
-            let suffix = self.constructor_suffix();
-            return node(
-                "constructor_expression",
-                vec![t.with("constructed_type"), suffix],
-            );
+            let mut items = vec![self.bracket_type().with("constructed_type")];
+            items.extend(self.arguments_and_closures());
+            return node("constructor_expression", items);
         }
         // `[T.U].x`, `[K: V].x`: names alone, a member after, read as a
         // type (a navigation's target).
@@ -770,19 +767,12 @@ impl Parser<'_> {
                 node("playground_literal", items)
             }
             _ => {
-                let mut items = vec![hash, self.simple_identifier()];
+                let mut items = vec![hash, self.simple_identifier().with("name")];
                 if self.at("<") && self.touches(self.i) {
                     items.push(self.type_parameters());
                 }
                 if (self.at("(") && self.touches(self.i)) || (self.at("{") && !self.no_closure) {
-                    let mut s = Vec::new();
-                    if self.at("(") {
-                        s.push(self.value_arguments());
-                    }
-                    if self.at("{") && !self.no_closure {
-                        s.extend(self.closure_items());
-                    }
-                    items.push(node("call_suffix", s));
+                    items.extend(self.arguments_and_closures());
                 }
                 node("macro_invocation", items)
             }

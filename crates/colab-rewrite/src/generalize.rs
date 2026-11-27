@@ -187,8 +187,6 @@ fn is_list(node: &Node<'_>) -> bool {
         || kind.ends_with("parameters")
         || kind.ends_with("_list")
         || kind == "arguments"
-        // Swift: a call's `call_suffix` holds its `value_arguments`.
-        || kind == "call_suffix"
 }
 
 /// `(b, a)` as a unit: a list stands for the node it belongs to (an
@@ -403,8 +401,8 @@ fn collect(
     }
 }
 
-/// A callee in a grammar that gives it no `function` field (Kotlin's and
-/// Swift's `call_expression`): a child of a call, in no field, before the
+/// A callee in a grammar that gives it no `function` field (Kotlin's
+/// `call_expression`): a child of a call, in no field, before the
 /// call's arguments. Kept literal like a named one, or `Random(42)` would
 /// generalize to `$A($B)`, every call there is.
 fn unnamed_callee(node: &Node<'_>, field: Option<&str>, parent: &Node<'_>) -> bool {

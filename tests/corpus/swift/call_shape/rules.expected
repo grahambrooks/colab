@@ -1,0 +1,2 @@
+1 swift::call "list" -> replace_call "fetch($args)"
+1 swift::call "run" -> replace_call "launch($args)"

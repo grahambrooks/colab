@@ -235,9 +235,9 @@ fn a_callee_in_no_field_stays_literal() {
 }
 
 #[test]
-fn a_swift_call_suffix_stands_for_its_call() {
-    // Swift wraps a call's arguments in `call_suffix`; alone, the suffix
-    // `("airport", 12.0)` is a tuple, and the rule lost its callee.
+fn a_swift_argument_list_stands_for_its_call() {
+    // Alone, the arguments `("airport", 12.0)` are a tuple, and the rule
+    // would lose its callee.
     let rules = learn(
         "swift",
         r#"makeReading("airport", 12.0)"#,

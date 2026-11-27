@@ -1,12 +1,33 @@
 # The repo's swift files whose colab tree differs from tree-sitter's: the first
 # differing node of each. Reviewed, not a target; rewrite with
 # COLAB_BLESS=1 cargo test -p colab-backends --test <lang>_parser
+examples/polyglot/src/swift/Service.swift: node 14
+    ours   navigation_expression Some("function") 36..45 l4 "Log.write"
+    theirs navigation_expression None 36..45 l4 "Log.write"
+tests/corpus/swift/call_shape/expected/Shape.swift: node 23
+    ours   subscript_expression Some("value") 42..49 l2 "list[0]"
+    theirs call_expression Some("value") 42..49 l2 "list[0]"
+tests/corpus/swift/call_shape/input/Shape.swift: node 23
+    ours   subscript_expression Some("value") 42..49 l2 "list[0]"
+    theirs call_expression Some("value") 42..49 l2 "list[0]"
+tests/corpus/swift/import_and_call/expected/Service.swift: node 23
+    ours   navigation_expression Some("function") 67..82 l5 "NewClient.fetch"
+    theirs navigation_expression None 67..82 l5 "NewClient.fetch"
+tests/corpus/swift/import_and_call/input/Service.swift: node 19
+    ours   navigation_expression Some("function") 49..67 l4 "OldClient.fetchOld"
+    theirs navigation_expression None 49..67 l4 "OldClient.fetchOld"
 tests/corpus/swift/operator_precedence/expected/Rules.swift: node 45
     ours   additive_expression Some("value") 71..80 l2 "a + b.g()"
     theirs call_expression Some("value") 71..80 l2 "a + b.g()"
 tests/corpus/swift/operator_precedence/input/Rules.swift: node 45
     ours   additive_expression Some("value") 71..80 l2 "a + b.f()"
     theirs call_expression Some("value") 71..80 l2 "a + b.f()"
-tests/samples/swift/Weather.swift: node 338
-    ours   multiplicative_expression Some("result") 993..1054 l45 "readings.map(\\.celsius).reduce(0, +) / D"
-    theirs call_expression Some("result") 993..1054 l45 "readings.map(\\.celsius).reduce(0, +) / D"
+tests/corpus/swift/pattern_rewrite/expected/Sources/Sync.swift: node 30
+    ours   navigation_expression Some("function") 84..95 l5 "logger.info"
+    theirs navigation_expression None 84..95 l5 "logger.info"
+tests/corpus/swift/pattern_rewrite/input/Sources/Sync.swift: node 30
+    ours   simple_identifier Some("function") 84..89 l5 "NSLog"
+    theirs simple_identifier None 84..89 l5 "NSLog"
+tests/samples/swift/Weather.swift: node 299
+    ours   . None 879..880 l40 "."
+    theirs navigation_suffix Some("suffix") 879..884 l40 ".name"

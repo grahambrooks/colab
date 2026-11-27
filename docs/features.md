@@ -694,8 +694,21 @@ the parenthesised part is rewritten.
 
 ## Swift (`colab-lang-swift`)
 
-Powered by colab's own parser (`colab-parse-swift`), with
-tree-sitter-swift's node kinds. Expressions follow Swift's own precedence
+Powered by colab's own parser (`colab-parse-swift`). Its node kinds
+started as tree-sitter-swift's; calls, subscripts, members, constructors
+and macros are colab's own shape (since 2026-11-27, a breaking change to
+`where $X is …` kinds, `field` tests and `colab ast` output):
+
+| Construct | Before (tree-sitter-swift) | Now |
+| --- | --- | --- |
+| `f(x) { } done: { }` | `call_expression` › callee, `call_suffix` › `value_arguments`, lambdas | `call_expression` › `function:`, `arguments:` `value_arguments`, `closure:` lambdas, `label:` names |
+| `list[0]` | `call_expression` › `call_suffix` | `subscript_expression` › `target:`, `arguments:` |
+| `a.b`, `a?.b` | `navigation_expression` › `target:`, `suffix:` `navigation_suffix` | `navigation_expression` › `target:`, `name:`; `a?` one `optional_chain`, the target (or a call's `function:`, a subscript's `target:`) |
+| `Foo<T>(x) { }` | `constructor_expression` › `constructed_type:`, `constructor_suffix` | `constructor_expression` › `constructed_type:`, `arguments:`, `closure:` |
+| `#m(x)` | `macro_invocation` › `#`, name, `call_suffix` | `macro_invocation` › `#`, `name:`, `arguments:`, `closure:` |
+
+A subscript is no longer a call to `swift::call` (`list[0]` was
+rewritten by `swift::call "list"`). Expressions follow Swift's own precedence
 groups: `a + b.f()` adds a call, `a == b && c` is `(a == b) && c`,
 `!a.b()` negates the call, `x ?? y ?? z` groups to the right, `!=`, `<=`
 and `>=` are `equality_expression` / `comparison_expression`, and `try`,
@@ -714,7 +727,9 @@ keyword.
 `name: x` as one argument, so reordering with `$1`/`$2` keeps each label
 attached to its value.
 
-Like Kotlin, trailing-closure calls are skipped. There is no
+`swift::call` replaces a call up to its argument list, so trailing
+closures after it survive; a call with only a trailing closure has no
+arguments and is skipped, as in Kotlin. There is no
 `swift::package` — Swift source has no package declaration.
 
 ## Text (`colab-lang-text`)

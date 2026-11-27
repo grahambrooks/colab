@@ -1,0 +1,9 @@
+// Swift: calls in colab's shape. A subscript is not a call (`list[0]` is
+// left alone by `swift::call "list"`, which once rewrote it), and
+// trailing closures, labelled ones included, survive `replace_call`. An
+// optional call's callee is `run?`, an `optional_chain`, so `run?(3)` is
+// not `run`'s call and keeps its `?`.
+refactor "swift-call-shape" {
+    match swift::call "list" { replace_call "fetch($args)" }
+    match swift::call "run" { replace_call "launch($args)" }
+}

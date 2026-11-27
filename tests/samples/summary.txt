@@ -13,7 +13,7 @@ kotlin                40/38/1/1              40/39/1/0                8/8/0/0   
 php                   37/37/0/0              37/37/0/0                5/5/0/0              37/37/0/0
 python                38/38/0/0              38/38/0/0                9/9/0/0              38/38/0/0
 rust                  37/37/0/0              37/37/0/0              10/10/0/0              37/37/0/0
-swift                 36/31/0/5              36/36/0/0                5/5/0/0              36/32/0/4
+swift                 35/34/0/1              35/35/0/0                5/5/0/0              35/34/0/1
 ts                    40/40/0/0              40/40/0/0                4/4/0/0              40/40/0/0
 tsx                   34/34/0/0              34/34/0/0                2/2/0/0              34/34/0/0
 
@@ -32,5 +32,5 @@ js matcher: assignment_pattern (missed) ×1
 kotlin self-match: constructor_invocation (missed) ×1, variable_declaration (refused) ×1
 kotlin identity: variable_declaration (refused) ×1
 kotlin matcher: constructor_invocation (missed) ×1, variable_declaration (refused) ×1
-swift self-match: call_suffix (missed) ×3, statements (missed) ×2
-swift matcher: call_suffix (missed) ×3, statements (missed) ×1
+swift self-match: statements (missed) ×1
+swift matcher: statements (missed) ×1

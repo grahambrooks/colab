@@ -226,31 +226,16 @@ fn identity(backend: &dyn LanguageBackend, source: &str, node: &Node<'_>) -> Out
 /// interpolation), and a different literal of the same sort for it.
 fn literal_argument<'t>(lang: &str, call: Node<'t>, source: &str) -> Option<(Node<'t>, String)> {
     let kind = call.kind_name();
-    // Swift's `call_suffix` is the argument half of a call, not one.
-    if !(kind.contains("call") || kind.contains("invocation")) || kind == "call_suffix" {
+    if !(kind.contains("call") || kind.contains("invocation")) {
         return None;
     }
     // Where `'…'` is a string, not a character.
     let single_quoted = matches!(lang, "js" | "ts" | "tsx" | "python" | "php");
-    let mut lists: Vec<Node<'t>> = call
-        .named_children()
-        .filter(|c| {
-            c.kind_name().ends_with("arguments")
-                || c.kind_name().ends_with("argument_list")
-                || c.kind_name() == "arg_list"
-        })
-        .collect();
-    // Swift: `call_suffix` holds `value_arguments`.
-    for suffix in call
-        .named_children()
-        .filter(|c| c.kind_name() == "call_suffix")
-    {
-        lists.extend(
-            suffix
-                .named_children()
-                .filter(|c| c.kind_name() == "value_arguments"),
-        );
-    }
+    let lists = call.named_children().filter(|c| {
+        c.kind_name().ends_with("arguments")
+            || c.kind_name().ends_with("argument_list")
+            || c.kind_name() == "arg_list"
+    });
     for list in lists {
         for mut arg in list.named_children() {
             // `argument` / `value_argument` wrappers around one value.

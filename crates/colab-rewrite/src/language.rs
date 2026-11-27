@@ -54,8 +54,8 @@ pub enum CallShape {
     Prefixed(&'static [&'static str]),
     /// Node kinds whose callee is their text before an argument list,
     /// found by following `arguments` from the call, a named child of
-    /// each kind in turn (Kotlin's `["value_arguments"]`, Swift's
-    /// `["call_suffix", "value_arguments"]`). The call is replaced up to
+    /// each kind in turn (Kotlin's `["value_arguments"]`). The call is
+    /// replaced up to
     /// the end of that list, so a trailing lambda after it survives; a
     /// call without one (a lambda only) is no call to rewrite.
     Through {

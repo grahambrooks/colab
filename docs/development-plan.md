@@ -1009,7 +1009,7 @@ is implemented yet; most items change what `<lang>::pattern` matches.
    | `f { } b: { }` | `call_suffix` › lambda, `name:` label, `:`, lambda | `closure:` lambda, `label:` `simple_identifier`, `:`, `closure:` lambda |
    | `list[0]` | `call_expression` › `list`, `call_suffix` › `value_arguments` | `subscript_expression` › `target:`, `arguments:` `value_arguments` |
    | `a.b` | `navigation_expression` › `target:`, `suffix:` `navigation_suffix` › `.`, `suffix:` name | `navigation_expression` › `target:`, `.`, `name:` |
-   | `a?.b`, `a?(x)` | the `?` an anonymous node in the `target` field | the `?` a token after the target, in no field |
+   | `a?.b`, `a?(x)` | the `?` an anonymous node in the `target` field | `optional_chain` › `a`, `?`: the target or callee, so `swift::call "a"` never takes `a?(x)` |
    | `Foo<T>(x)` | `constructor_expression` › `constructed_type:`, `constructor_suffix` › arguments, lambda | `constructor_expression` › `constructed_type:`, `arguments:`, `closure:` |
    | `#m(x) { }` | `macro_invocation` › `#`, name, `call_suffix` | `macro_invocation` › `#`, `name:`, `arguments:`, `closure:` |
 

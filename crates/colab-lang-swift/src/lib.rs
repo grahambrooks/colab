@@ -32,11 +32,8 @@ pub static LANG: SourceLanguage = SourceLanguage {
         "line_str_text",
         "multi_line_str_text",
     ],
-    // A trailing closure after the parentheses is left in place.
-    calls: CallShape::Through {
-        kinds: &["call_expression"],
-        arguments: &["call_suffix", "value_arguments"],
-    },
+    // Replaced up to the arguments' end: a trailing closure is left in place.
+    calls: CallShape::Fields("call_expression"),
     qualifiers: None,
     own: None,
 };

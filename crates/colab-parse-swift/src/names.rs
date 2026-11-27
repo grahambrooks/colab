@@ -1,11 +1,12 @@
-//! The names of the kinds and fields a Swift tree holds.
-//!
-//! For the move off tree-sitter these are tree-sitter-swift's (0.7), so the
-//! backend, the corpus and users' rules read the same trees they did, and
-//! `colab-backends/tests/swift_parser.rs` can hold this parser to
-//! tree-sitter's node for node. Once tree-sitter is gone they are colab's
-//! to redesign (docs/development-plan.md, step 3); the parser names nothing
-//! outside this file.
+//! The names of the kinds and fields a Swift tree holds: colab's own. They
+//! started as tree-sitter-swift's (0.7); calls, subscripts, members,
+//! constructors and macros are colab's shape since 2026-11-27
+//! (docs/development-plan.md, item 6): `call_expression` holds `function`,
+//! `arguments` and `closure` fields (`call_suffix` is gone),
+//! `subscript_expression` is apart from calls, and `navigation_expression`
+//! holds `target` and `name` (`navigation_suffix` is gone), and `a?` in
+//! `a?.b` / `a?(x)` / `a?[0]` is one `optional_chain`. The parser names
+//! nothing outside this file.
 
 /// The named kinds.
 pub(crate) const NAMED: &[&str] = &[
@@ -26,7 +27,6 @@ pub(crate) const NAMED: &[&str] = &[
     "boolean_literal",
     "bracket_qualified_type",
     "call_expression",
-    "call_suffix",
     "capture_list",
     "capture_list_item",
     "catch_block",
@@ -42,7 +42,6 @@ pub(crate) const NAMED: &[&str] = &[
     "computed_setter",
     "conjunction_expression",
     "constructor_expression",
-    "constructor_suffix",
     "consume_expression",
     "control_transfer_statement",
     "custom_operator",
@@ -106,12 +105,12 @@ pub(crate) const NAMED: &[&str] = &[
     "multiplicative_expression",
     "mutation_modifier",
     "navigation_expression",
-    "navigation_suffix",
     "nil_coalescing_expression",
     "nil_literal",
     "oct_literal",
     "opaque_type",
     "open_end_range_expression",
+    "optional_chain",
     "open_start_range_expression",
     "operator_declaration",
     "optional_type",
@@ -156,6 +155,7 @@ pub(crate) const NAMED: &[&str] = &[
     "statements",
     "str_escaped_char",
     "subscript_declaration",
+    "subscript_expression",
     "super_expression",
     "suppressed_constraint",
     "switch_entry",
@@ -377,9 +377,11 @@ pub(crate) const ANONYMOUS: &[&str] = &[
 
 /// The fields.
 pub(crate) const FIELDS: &[&str] = &[
+    "arguments",
     "body",
     "bound_identifier",
     "captures",
+    "closure",
     "collection",
     "computed_value",
     "condition",
@@ -395,6 +397,7 @@ pub(crate) const FIELDS: &[&str] = &[
     "error",
     "expr",
     "external_name",
+    "function",
     "if_false",
     "if_nil",
     "if_true",
@@ -402,6 +405,7 @@ pub(crate) const FIELDS: &[&str] = &[
     "interpolation",
     "item",
     "key",
+    "label",
     "lhs",
     "must_equal",
     "must_inherit",
@@ -417,7 +421,6 @@ pub(crate) const FIELDS: &[&str] = &[
     "return_type",
     "rhs",
     "start",
-    "suffix",
     "suppressed",
     "target",
     "text",
