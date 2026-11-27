@@ -592,10 +592,6 @@ fn every_kind_a_source_language_names_is_its_grammars() {
             colab_rewrite::CallShape::Prefixed(kinds) => {
                 named.extend(kinds.iter().map(|k| ("calls", *k)));
             }
-            colab_rewrite::CallShape::Through { kinds, arguments } => {
-                named.extend(kinds.iter().map(|k| ("calls", *k)));
-                named.extend(arguments.iter().map(|k| ("calls.arguments", *k)));
-            }
         }
         if let Some(m) = pattern.modifiers {
             named.extend(m.kinds.iter().map(|k| ("modifiers", *k)));

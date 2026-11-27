@@ -1,11 +1,10 @@
-//! The names of the kinds and fields a Kotlin tree holds.
-//!
-//! For the move off tree-sitter these are tree-sitter-kotlin-ng's (1.1), so
-//! the backend, the corpus and users' rules read the same trees they did,
-//! and `colab-backends/tests/kotlin_parser.rs` can hold this parser to
-//! tree-sitter's node for node. Once tree-sitter is gone they are colab's
-//! to redesign (docs/development-plan.md, step 3); the parser names nothing
-//! outside this file.
+//! The names of the kinds and fields a Kotlin tree holds: colab's own. The
+//! kinds are tree-sitter-kotlin-ng's (1.1); since 2026-11-27 calls, members
+//! and indexing carry colab's fields, which tree-sitter's gave none
+//! (docs/development-plan.md, item 6): a `call_expression`'s `function`,
+//! `type_arguments`, `arguments` and `lambda`, a `navigation_expression`'s
+//! `target` and `name` (for `.`, `?.` and `::`), an `index_expression`'s
+//! `target`. The parser names nothing outside this file.
 
 /// The named kinds.
 pub(crate) const NAMED: &[&str] = &[
@@ -262,13 +261,18 @@ pub(crate) const ANONYMOUS: &[&str] = &[
 /// The fields.
 pub(crate) const FIELDS: &[&str] = &[
     "argument",
+    "arguments",
     "condition",
+    "function",
     "label",
+    "lambda",
     "left",
     "name",
     "operator",
     "right",
+    "target",
     "type",
+    "type_arguments",
 ];
 
 /// `text` as an anonymous kind's name, if it is one.

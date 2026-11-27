@@ -1,0 +1,10 @@
+// Kotlin: calls carry colab's fields (`function`, `type_arguments`,
+// `arguments`, `lambda`). The callee is the text before the arguments, so
+// `listOf<String>` keeps its type arguments; a trailing lambda, labelled
+// or not, survives `replace_call`; a call through `?.` is its own callee;
+// a lambda-only call has no arguments and is left alone.
+refactor "kotlin-call-shape" {
+    match kotlin::call "listOf<String>" { replace_call "mutableListOf<String>($args)" }
+    match kotlin::call "run" { replace_call "launch($args)" }
+    match kotlin::call "x?.f" { replace_call "x?.g($args)" }
+}

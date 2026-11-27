@@ -231,8 +231,8 @@ impl Parser<'_> {
             match self.peek() {
                 L::Op("." | "::") if !self.stops() => {
                     let op = self.punct();
-                    let name = self.identifier();
-                    e = node("navigation_expression", vec![e, op, name]);
+                    let name = self.identifier().with("name");
+                    e = node("navigation_expression", vec![e.with("target"), op, name]);
                 }
                 // `?.`, spaces allowed between: one token.
                 L::Op("?") if self.is(self.i + 1, ".") => {
@@ -240,39 +240,39 @@ impl Parser<'_> {
                     self.advance();
                     let dot = self.advance();
                     let op = Self::tok(Lx { start, ..dot }, "?.", false);
-                    let name = self.identifier();
-                    e = node("navigation_expression", vec![e, op, name]);
+                    let name = self.identifier().with("name");
+                    e = node("navigation_expression", vec![e.with("target"), op, name]);
                 }
                 L::Op("[") if !self.stops() => {
-                    let mut items = vec![e, self.punct()];
+                    let mut items = vec![e.with("target"), self.punct()];
                     self.blind(|p| p.comma_list(&mut items, "]", Self::expression));
                     items.push(self.expect("]"));
                     e = node("index_expression", items);
                 }
                 L::Op("(") if !self.stops() => {
-                    let args = self.value_arguments();
-                    e = node("call_expression", vec![e, args]);
+                    let args = self.value_arguments().with("arguments");
+                    e = node("call_expression", vec![e.with("function"), args]);
                     e = self.trailing_lambda(e);
                 }
                 L::Op("<") if !self.stops() && self.type_arguments_call() => {
-                    let targs = self.type_arguments();
-                    let mut items = vec![e, targs];
+                    let targs = self.type_arguments().with("type_arguments");
+                    let mut items = vec![e.with("function"), targs];
                     if self.at("(") {
-                        items.push(self.value_arguments());
+                        items.push(self.value_arguments().with("arguments"));
                         e = node("call_expression", items);
                         e = self.trailing_lambda(e);
                     } else {
-                        items.push(self.annotated_lambda());
+                        items.push(self.annotated_lambda().with("lambda"));
                         e = node("call_expression", items);
                     }
                 }
                 L::Op("{") if self.lambda_follows() => {
-                    let l = self.annotated_lambda();
-                    e = node("call_expression", vec![e, l]);
+                    let l = self.annotated_lambda().with("lambda");
+                    e = node("call_expression", vec![e.with("function"), l]);
                 }
                 L::Label if self.is(self.i + 1, "{") && !self.stops() => {
-                    let l = self.annotated_lambda();
-                    e = node("call_expression", vec![e, l]);
+                    let l = self.annotated_lambda().with("lambda");
+                    e = node("call_expression", vec![e.with("function"), l]);
                 }
                 L::Op("!!" | "++" | "--") if !self.stops() => {
                     let op = self.punct().with("operator");
@@ -294,12 +294,12 @@ impl Parser<'_> {
         if (self.at("{") && self.lambda_follows())
             || (self.peek() == L::Label && self.is(self.i + 1, "{") && !self.stops())
         {
-            let l = self.annotated_lambda();
+            let l = self.annotated_lambda().with("lambda");
             if let Item::Node(n) = &mut e {
                 n.items.push(l);
                 return e;
             }
-            return node("call_expression", vec![e, l]);
+            return node("call_expression", vec![e.with("function"), l]);
         }
         e
     }

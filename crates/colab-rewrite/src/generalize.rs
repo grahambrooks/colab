@@ -24,11 +24,6 @@ use colab_syntax::{Node, Tree};
 
 use crate::pattern::{PATTERN_SLOT, PatternLanguage};
 
-/// The next named sibling of `node`, trivia passed over.
-fn next_named(node: Node<'_>) -> Option<Node<'_>> {
-    std::iter::successors(node.next_sibling(), Node::next_sibling).find(Node::is_named)
-}
-
 /// Fields whose node names something: kept literal, and not looked into.
 const NAME_FIELDS: &[&str] = &[
     "function",
@@ -401,10 +396,10 @@ fn collect(
     }
 }
 
-/// A callee in a grammar that gives it no `function` field (Kotlin's
-/// `call_expression`): a child of a call, in no field, before the
-/// call's arguments. Kept literal like a named one, or `Random(42)` would
-/// generalize to `$A($B)`, every call there is.
+/// A callee or receiver a tree gives no field (rust-analyzer's
+/// `method_call_expr` receiver; every other call names its `function`): a
+/// child of a call, in no field, before the call's arguments. Kept literal
+/// like a named one, or `x.sort_by(…)` would generalize to `$A.sort_by(…)`.
 fn unnamed_callee(node: &Node<'_>, field: Option<&str>, parent: &Node<'_>) -> bool {
     let kind = parent.kind_name();
     if field.is_some() || !(kind.contains("call") || kind.contains("invocation")) {
@@ -418,6 +413,11 @@ fn unnamed_callee(node: &Node<'_>, field: Option<&str>, parent: &Node<'_>) -> bo
         sibling = next_named(s);
     }
     false
+}
+
+/// The next named sibling of `node`, trivia passed over.
+fn next_named(node: Node<'_>) -> Option<Node<'_>> {
+    std::iter::successors(node.next_sibling(), Node::next_sibling).find(Node::is_named)
 }
 
 /// `$A`, `$B`, … `$Z`, `$A1`, …

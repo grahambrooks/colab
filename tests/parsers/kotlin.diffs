@@ -1,12 +1,33 @@
 # The repo's kotlin files whose colab tree differs from tree-sitter's: the first
 # differing node of each. Reviewed, not a target; rewrite with
 # COLAB_BLESS=1 cargo test -p colab-backends --test <lang>_parser
+examples/polyglot/src/kotlin/Service.kt: node 25
+    ours   navigation_expression Some("function") 64..73 l6 "Log.write"
+    theirs navigation_expression None 64..73 l6 "Log.write"
+tests/corpus/kotlin/call_shape/expected/Shape.kt: node 23
+    ours   identifier Some("function") 39..52 l2 "mutableListOf"
+    theirs identifier None 39..52 l2 "mutableListOf"
+tests/corpus/kotlin/call_shape/input/Shape.kt: node 23
+    ours   identifier Some("function") 39..45 l2 "listOf"
+    theirs identifier None 39..45 l2 "listOf"
+tests/corpus/kotlin/package_and_import/expected/Service.kt: node 34
+    ours   navigation_expression Some("function") 74..84 l6 "Client.run"
+    theirs navigation_expression None 74..84 l6 "Client.run"
+tests/corpus/kotlin/package_and_import/input/Service.kt: node 34
+    ours   navigation_expression Some("function") 74..87 l6 "Client.oldRun"
+    theirs navigation_expression None 74..87 l6 "Client.oldRun"
+tests/corpus/kotlin/pattern_rewrite/expected/Repository.kt: node 45
+    ours   navigation_expression Some("function") 108..125 l5 "Timber.tag(TAG).d"
+    theirs navigation_expression None 108..125 l5 "Timber.tag(TAG).d"
+tests/corpus/kotlin/pattern_rewrite/input/Repository.kt: node 45
+    ours   navigation_expression Some("function") 108..113 l5 "Log.d"
+    theirs navigation_expression None 108..113 l5 "Log.d"
 tests/corpus/kotlin/prefix_and_lambda/expected/Rules.kt: node 38
     ours   unary_expression None 59..70 l2 "!isEmpty(x)"
     theirs call_expression None 59..70 l2 "!isEmpty(x)"
 tests/corpus/kotlin/prefix_and_lambda/input/Rules.kt: node 38
     ours   unary_expression None 59..71 l2 "!x.isEmpty()"
     theirs call_expression None 59..71 l2 "!x.isEmpty()"
-tests/samples/kotlin/Playlist.kt: node 322
-    ours   navigation_expression None 926..937 l38 "tracks.fold"
-    theirs call_expression None 926..952 l38 "tracks.fold(Duration.ZERO)"
+tests/samples/kotlin/Playlist.kt: node 90
+    ours   identifier Some("target") 321..326 l14 "Genre"
+    theirs identifier None 321..326 l14 "Genre"

@@ -49,19 +49,12 @@ pub enum CallShape {
     /// follows them in the call (Swift's trailing closures) survives.
     Fields(&'static str),
     /// Node kinds whose callee is their text before their `arguments`
-    /// field, receiver included (`Old.run`, `$o->run`, `Old::run`): Java's
-    /// `method_invocation`, PHP's four call kinds.
+    /// field, receiver and type arguments included (`Old.run`, `$o->run`,
+    /// `Old::run`, `listOf<String>`): Java's `method_invocation`, PHP's
+    /// four call kinds, Kotlin's `call_expression`. Replaced up to the
+    /// arguments' end, so a trailing lambda survives; a call without
+    /// `arguments` (a lambda only) is no call to rewrite.
     Prefixed(&'static [&'static str]),
-    /// Node kinds whose callee is their text before an argument list,
-    /// found by following `arguments` from the call, a named child of
-    /// each kind in turn (Kotlin's `["value_arguments"]`). The call is
-    /// replaced up to
-    /// the end of that list, so a trailing lambda after it survives; a
-    /// call without one (a lambda only) is no call to rewrite.
-    Through {
-        kinds: &'static [&'static str],
-        arguments: &'static [&'static str],
-    },
 }
 
 /// What a language answers for the floor from its parser's typed view
@@ -167,21 +160,15 @@ impl SourceLanguage {
     /// Every call in `source` by the language's [`CallShape`], outermost
     /// first.
     fn shaped_calls(&self, source: &str) -> Vec<Call> {
-        let (kinds, prefixed, through): (&[&str], bool, Option<&[&str]>) = match &self.calls {
-            CallShape::Fields(kind) => (std::slice::from_ref(kind), false, None),
-            CallShape::Prefixed(kinds) => (kinds, true, None),
-            CallShape::Through { kinds, arguments } => (kinds, true, Some(arguments)),
+        let (kinds, prefixed): (&[&str], bool) = match &self.calls {
+            CallShape::Fields(kind) => (std::slice::from_ref(kind), false),
+            CallShape::Prefixed(kinds) => (kinds, true),
         };
         let tree = self.tree(source);
         tree.nodes()
             .filter(|n| !n.is_trivia() && kinds.contains(&n.kind_name()))
             .filter_map(|n| {
-                let args = match through {
-                    Some(path) => path.iter().try_fold(n, |at, kind| {
-                        at.named_children().find(|c| c.kind_name() == *kind)
-                    })?,
-                    None => n.child_by_field("arguments")?,
-                };
+                let args = n.child_by_field("arguments")?;
                 // Through the argument list, so what follows it in the
                 // call (a trailing closure or lambda) survives; for most
                 // languages the arguments end the call.

@@ -26,11 +26,9 @@ pub static LANG: SourceLanguage = SourceLanguage {
     pattern: patterns::language,
     rename_kinds: symbols::RENAME_KINDS,
     prose_kinds: &["line_comment", "block_comment", "string_content"],
-    // A trailing lambda after the parentheses is left in place.
-    calls: CallShape::Through {
-        kinds: &["call_expression"],
-        arguments: &["value_arguments"],
-    },
+    // The callee is the text before the arguments (`listOf<String>`, type
+    // arguments kept); a trailing lambda after them is left in place.
+    calls: CallShape::Prefixed(&["call_expression"]),
     qualifiers: None,
     own: None,
 };

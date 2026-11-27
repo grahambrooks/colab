@@ -1019,6 +1019,20 @@ is implemented yet; most items change what `<lang>::pattern` matches.
    `CallShape::Fields` replaces a call up to its `arguments`' end, so
    Swift's trailing closures survive `replace_call` without
    `CallShape::Through`, which only Kotlin keeps.
+
+   **Kotlin, 2026-11-27:** no kind renamed; calls, members and indexing
+   gain the fields tree-sitter-kotlin gave none of. `call_expression` ›
+   `function:`, `type_arguments:`, `arguments:`, `lambda:` (Kotlin's own
+   word, where Swift's is `closure`); `navigation_expression` › `target:`,
+   `name:` (for `.`, `?.` and `::`); `index_expression` › `target:`.
+   Kotlin moves to `CallShape::Prefixed`: the callee stays the text before
+   the arguments, so `listOf<String>` keeps its type arguments, and
+   `Through` is gone. Six `kotlin::call` / `kotlin::pattern` rules over
+   the wide corpus gave byte-identical diffs before and after (about a
+   million lines). Agreement with tree-sitter-kotlin falls from 3,935 to
+   559 of 7,944 clean files; files read with an error stay at 44. The
+   generalizer's `unnamed_callee` stays: rust-analyzer's
+   `method_call_expr` receiver needs it, not only Kotlin.
 7. **Typed accessors for calls, declarations and imports.** Rust answers
    them from rust-analyzer's typed AST (`OwnSyntax`). The others go
    through `declarations_in`'s name heuristics ("a kind that reads as a

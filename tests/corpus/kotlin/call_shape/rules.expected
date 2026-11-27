@@ -1,0 +1,3 @@
+1 kotlin::call "listOf<String>" -> replace_call "mutableListOf<String>($args)"
+1 kotlin::call "run" -> replace_call "launch($args)"
+1 kotlin::call "x?.f" -> replace_call "x?.g($args)"

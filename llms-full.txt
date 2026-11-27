@@ -3680,6 +3680,19 @@ Annotations before a declaration are always its `modifiers`, where
 tree-sitter's parse sometimes read them (and the declaration) as an
 `annotated_expression`.
 
+Calls, members and indexing carry fields tree-sitter-kotlin gave them
+none of (since 2026-11-27; the kinds are unchanged, so only `field` tests
+and `colab ast` output see it):
+
+| Construct | Fields |
+| --- | --- |
+| `f<T>(x) { }` | `call_expression` › `function:`, `type_arguments:`, `arguments:` `value_arguments`, `lambda:` `annotated_lambda` |
+| `a.b`, `a?.b`, `a::b` | `navigation_expression` › `target:`, the operator, `name:` |
+| `a[0]` | `index_expression` › `target:`, the indices |
+
+`kotlin::call`'s target is the text before the arguments, so
+`listOf<String>` names a generic call with its type arguments.
+
 For an aliased import (`import a.b.C as D`) the target is the qualified
 name `a.b.C`, not the alias.
 

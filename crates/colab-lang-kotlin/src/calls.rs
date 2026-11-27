@@ -1,22 +1,18 @@
 //! Rewrite Kotlin call expressions using a template.
 //!
-//! A `call_expression` in this grammar has no `function` field: the
-//! callee is simply the first child, either an `identifier`
-//! (`oldFn(a)`) or a `navigation_expression` (`Thing.run(a)`). The
-//! callee text is taken verbatim, so `Thing.run` and `run` are distinct
-//! targets.
+//! The callee is the call's text before its `arguments` field, trailing
+//! whitespace trimmed: an `identifier` (`oldFn(a)`), a
+//! `navigation_expression` (`Thing.run(a)`), with any type arguments
+//! (`listOf<String>`). It is taken verbatim, so `Thing.run` and `run` are
+//! distinct targets. The call is replaced up to the end of its arguments,
+//! so a trailing lambda after them survives (`CallShape::Prefixed`).
 //!
-//! **Trailing-lambda calls are skipped.** `list.map { it }` has no
-//! `value_arguments` node, and a template cannot express a lambda body,
-//! so rewriting it would lose code.
+//! **Lambda-only calls are skipped.** `list.map { it }` has no
+//! `arguments`, and a template cannot express a lambda body, so
+//! rewriting it would lose code.
 //!
 //! Idempotency: templates that keep the callee text match their own
 //! output. Rename the function to stay re-runnable.
-
-//!
-//! The callee is everything before the argument list, trailing whitespace
-//! trimmed, and the call is replaced through the argument list, so a
-//! trailing lambda after it survives (`CallShape::Through`).
 
 #[cfg(test)]
 fn rewrite(function: &str, template: &str, source_code: &str) -> String {
