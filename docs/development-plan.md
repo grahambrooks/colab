@@ -1000,8 +1000,25 @@ is implemented yet; most items change what `<lang>::pattern` matches.
    language's rename is one breaking release.
    **Size of the break (2026-11-27):** 20 `$X is <kind>` constraints in
    the repo (4 in packs, 5 in docs, 10 in corpus cases, 1 in evals),
-   plus `colab ast` output and whatever users' own rules spell. Waiting
-   on Graham's go-ahead, one language first.
+   plus `colab ast` output and whatever users' own rules spell.
+   **Started 2026-11-27 with Swift** (item 2 deferred). The rename:
+
+   | Construct | tree-sitter-swift's shape | colab's |
+   | --- | --- | --- |
+   | `f(x)`, `a.f(x) { }` | `call_expression` › callee, `call_suffix` › `value_arguments`, `lambda_literal` | `call_expression` › `function:` callee, `arguments:` `value_arguments`, `closure:` `lambda_literal` |
+   | `f { } b: { }` | `call_suffix` › lambda, `name:` label, `:`, lambda | `closure:` lambda, `label:` `simple_identifier`, `:`, `closure:` lambda |
+   | `list[0]` | `call_expression` › `list`, `call_suffix` › `value_arguments` | `subscript_expression` › `target:`, `arguments:` `value_arguments` |
+   | `a.b` | `navigation_expression` › `target:`, `suffix:` `navigation_suffix` › `.`, `suffix:` name | `navigation_expression` › `target:`, `.`, `name:` |
+   | `a?.b`, `a?(x)` | the `?` an anonymous node in the `target` field | the `?` a token after the target, in no field |
+   | `Foo<T>(x)` | `constructor_expression` › `constructed_type:`, `constructor_suffix` › arguments, lambda | `constructor_expression` › `constructed_type:`, `arguments:`, `closure:` |
+   | `#m(x) { }` | `macro_invocation` › `#`, name, `call_suffix` | `macro_invocation` › `#`, `name:`, `arguments:`, `closure:` |
+
+   Evidence for the subscript split: `swift::call "list" { replace_call
+   "g($args)" }` rewrote `list[0]` to `g(0)`, a subscript taken for a call
+   (the pattern `$F($X)` already told the brackets apart).
+   `CallShape::Fields` replaces a call up to its `arguments`' end, so
+   Swift's trailing closures survive `replace_call` without
+   `CallShape::Through`, which only Kotlin keeps.
 7. **Typed accessors for calls, declarations and imports.** Rust answers
    them from rust-analyzer's typed AST (`OwnSyntax`). The others go
    through `declarations_in`'s name heuristics ("a kind that reads as a

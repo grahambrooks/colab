@@ -44,7 +44,9 @@ use colab_core::{
 #[derive(Clone, Copy)]
 pub enum CallShape {
     /// One node kind with `function` and `arguments` fields (C, C++, C#,
-    /// Go, JS, Python). The target is the `function` field's text.
+    /// Go, JS, Python, Swift). The target is the `function` field's text;
+    /// the call is replaced up to the end of its `arguments`, so what
+    /// follows them in the call (Swift's trailing closures) survives.
     Fields(&'static str),
     /// Node kinds whose callee is their text before their `arguments`
     /// field, receiver included (`Old.run`, `$o->run`, `Old::run`): Java's
@@ -180,10 +182,10 @@ impl SourceLanguage {
                     })?,
                     None => n.child_by_field("arguments")?,
                 };
-                let range = match through {
-                    Some(_) => n.start()..args.end(),
-                    None => n.range(),
-                };
+                // Through the argument list, so what follows it in the
+                // call (a trailing closure or lambda) survives; for most
+                // languages the arguments end the call.
+                let range = n.start()..args.end();
                 let callee = if prefixed {
                     source.get(n.start()..args.start())?.trim_end().to_string()
                 } else {
