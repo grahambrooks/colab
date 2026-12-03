@@ -251,7 +251,7 @@ checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "colab-backends"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-lang-c",
@@ -302,7 +302,7 @@ dependencies = [
 
 [[package]]
 name = "colab-cli"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "assert_cmd",
  "clap",
@@ -325,7 +325,7 @@ dependencies = [
 
 [[package]]
 name = "colab-core"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "globset",
  "ignore",
@@ -337,7 +337,7 @@ dependencies = [
 
 [[package]]
 name = "colab-dsl"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-backends",
  "colab-core",
@@ -348,7 +348,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-c"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-c",
@@ -358,7 +358,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-cpp"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-c",
@@ -368,7 +368,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-csharp"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-csharp",
@@ -378,7 +378,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-go"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-go",
@@ -388,7 +388,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-java"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-java",
@@ -398,7 +398,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-js"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-js",
@@ -408,7 +408,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-json"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-rewrite",
@@ -417,7 +417,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-kotlin"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-kotlin",
@@ -427,7 +427,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-markdown"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-markdown",
@@ -437,7 +437,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-php"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-php",
@@ -447,7 +447,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-python"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-python",
@@ -457,7 +457,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-rust"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-rust",
@@ -467,7 +467,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-swift"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-swift",
@@ -477,14 +477,14 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-text"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
 ]
 
 [[package]]
 name = "colab-lang-toml"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "toml_edit",
@@ -492,7 +492,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-ts"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-lang-js",
@@ -502,7 +502,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lang-tsx"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-lang-js",
@@ -513,7 +513,7 @@ dependencies = [
 
 [[package]]
 name = "colab-lsp-client"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-rewrite",
@@ -523,7 +523,7 @@ dependencies = [
 
 [[package]]
 name = "colab-mcp"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-backends",
  "colab-core",
@@ -533,70 +533,70 @@ dependencies = [
 
 [[package]]
 name = "colab-parse-c"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-csharp"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-go"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-java"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-js"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-kotlin"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-markdown"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-php"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-python"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-parse-rust"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
  "ra_ap_syntax",
@@ -604,14 +604,14 @@ dependencies = [
 
 [[package]]
 name = "colab-parse-swift"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-syntax",
 ]
 
 [[package]]
 name = "colab-rewrite"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-go",
@@ -624,7 +624,7 @@ dependencies = [
 
 [[package]]
 name = "colab-syntax"
-version = "2026.11.24"
+version = "2026.12.3"
 dependencies = [
  "tree-sitter",
  "tree-sitter-c",
