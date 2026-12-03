@@ -12,7 +12,7 @@ description = "Rust source as colab's own syntax tree, parsed by rust-analyzer's
 colab-syntax = { workspace = true }
 # rust-analyzer's crates release weekly at 0.0.x and break freely: pinned
 # exactly, bumped on purpose with the conformance matrix and corpus.
-ra_ap_syntax = "=0.0.364"
+ra_ap_syntax = "=0.0.369"
 
 [lints]
 workspace = true
