@@ -40,7 +40,7 @@ members = [
 ]
 
 [workspace.package]
-version = "2026.11.24"
+version = "2026.12.3"
 edition = "2024"
 rust-version = "1.100.1"
 authors = ["Graham Brooks"]
