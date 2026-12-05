@@ -1,0 +1,59 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_c89237b840afa7 184
+crates/colab-cli/src/baseline.rs
+  s_6a7400f05901ed::t_4e830f09c498dc 161
+crates/colab-cli/src/ci_format.rs
+  s_6a7400f05901ed::t_19449c0b8354dc 41,85,136,155,208,305,326,342-343,374-377,391-392
+crates/colab-cli/src/cli/bisect.rs
+  s_6a7400f05901ed::t_f30a177e29d3d0 59-63,67,75,119,249,267
+crates/colab-cli/src/cli/change_set.rs
+  s_6a7400f05901ed::t_d90c06b57669bc 193-196,216-217,219,222,226,256,258,273,275
+crates/colab-cli/src/cli/split.rs
+  s_6a7400f05901ed::t_2156e024da1e1c 54-56,83,119,121-130,134-136,177,179,181,229,248,273
+crates/colab-cli/src/cli/writes.rs
+  s_6a7400f05901ed::t_4296d31615e18e 129
+crates/colab-cli/src/format.rs
+  s_6a7400f05901ed::t_4eb908f4a60121 130-133,136-140,142,217-221,223,227,232,244,247,257,506-507,521-522
+crates/colab-cli/src/hook.rs
+  s_6a7400f05901ed::t_e49c4b4d47b7b9 140
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_60f1763dd425fc 275-276,287,299,308,327-328,347,1592-1594,1601-1602,1639,1643,1681,1716
+crates/colab-cli/src/markdown.rs
+  s_6a7400f05901ed::t_41829dae6ec811 367
+crates/colab-cli/src/table.rs
+  s_6a7400f05901ed::t_c820251b9659b7 68
+crates/colab-core/src/report.rs
+  s_6a7400f05901ed::t_95ab9389ab2db2 125,129,131-134,136-137,141,144,147,149,154,157,160,213-288,351-424
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_f9f9b4cc3bcaee 1360-1362,1409-1410
+crates/colab-dsl/src/model.rs
+  s_6a7400f05901ed::t_678ca6d6afb41c 83,131
+crates/colab-dsl/src/pipeline.rs
+  s_6a7400f05901ed::t_29dc075e8db532 364,416-417,424,427,429,495,511,560,564,583
+crates/colab-dsl/tests/corpus.rs
+  s_6a7400f05901ed::t_c5886047b3f040 282,295
+crates/colab-lsp-client/src/session.rs
+  s_6a7400f05901ed::t_6e5e48723326b8 142-151,579-604,612-644
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_73f1be726b42ee 610-611,1257
+docs/development-plan.md
+  s_6a7400f05901ed::t_1b3d88eedb7095 55
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_6e406bf5bb59d8 62-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "915deea6e896f1d636db0722c5994e1470eded1d",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
