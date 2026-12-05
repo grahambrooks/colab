@@ -1,0 +1,67 @@
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_e0d9734e89626a 659-660,686-696
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_447b9b59c9cd1d 3425-3456
+docs/cli.md
+  s_6a7400f05901ed::t_976eb59a01c84c 37,810-811,814
+docs/development-plan.md
+  s_6a7400f05901ed::t_5cd58c9ea39f9a 91
+docs/dsl.md
+  s_6a7400f05901ed::t_4b58c0d638beed 184-186
+examples/packs/java/README.md
+  s_6a7400f05901ed::t_7bfcdda99acb33 17
+examples/packs/rust/README.md
+  s_6a7400f05901ed::t_f1aedd4a68ec75 19
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_468f28e043f19f 464-467
+tests/corpus/README.md
+  s_6a7400f05901ed::t_baf98a1b8b3fbe 38-39
+tests/corpus/go/modern_1_18/expected/main.go
+  s_6a7400f05901ed::t_735bca17e7fa5e 19-20
+tests/corpus/go/modern_1_18/find.expected
+  s_6a7400f05901ed::t_9ff616ceaaed53 12-15,19,21
+tests/corpus/go/modern_1_18/input/main.go
+  s_6a7400f05901ed::t_04f3d1ee0d3516 18-19
+tests/corpus/go/modern_1_18/rules.expected
+  s_6a7400f05901ed::t_79134f1f853141 6
+tests/corpus/java/modern_21/expected/Boxes.java
+  s_6a7400f05901ed::t_fe645adb9b186f 27,33-37
+tests/corpus/java/modern_21/find.expected
+  s_6a7400f05901ed::t_97731a806dc45b 12,14,16,18,20,22-28
+tests/corpus/java/modern_21/input/Boxes.java
+  s_6a7400f05901ed::t_f45a25f818e718 27,33-37
+tests/corpus/java/modern_21/rules.expected
+  s_6a7400f05901ed::t_956e0f02aa202a 3-4,6
+tests/corpus/python/typing_3_12/expected/app.py
+  s_6a7400f05901ed::t_5543fc3aec35b1 2,20-23
+tests/corpus/python/typing_3_12/find.expected
+  s_6a7400f05901ed::t_e80d3c3e58e161 24-33
+tests/corpus/python/typing_3_12/input/app.py
+  s_6a7400f05901ed::t_e1177d5a44d5a2 2,20-23
+tests/corpus/python/typing_3_12/rules.expected
+  s_6a7400f05901ed::t_c21c8a281ec553 3-4,6,8,10
+tests/corpus/rust/edition_2024/expected/src/lib.rs
+  s_6a7400f05901ed::t_65d6d25fac0063 19-22,25,27
+tests/corpus/rust/edition_2024/find.expected
+  s_6a7400f05901ed::t_1b438395d9120b 6-9,12-15,17-21
+tests/corpus/rust/edition_2024/input/src/lib.rs
+  s_6a7400f05901ed::t_7652f4d7decef5 19-22,25,27
+tests/corpus/rust/edition_2024/rules.expected
+  s_6a7400f05901ed::t_d7623f3d56c716 4-5,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "92dac5c37ecdcb1639856bd5d3cb5a57a908ee4d",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
