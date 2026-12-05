@@ -1,0 +1,21 @@
+crates/colab-cli/build.rs
+  s_6a7400f05901ed::t_9e135f12e1de24 19-39
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_bbb718b4a9fc20 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5f678b6371b9a74b26b5199c510c8ced7652f64",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
