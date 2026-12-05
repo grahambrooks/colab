@@ -1,0 +1,25 @@
+crates/colab-backends/tests/markdown_parser.rs
+  s_6a7400f05901ed::t_a5dbf9b55d9c1c 128-129,132
+crates/colab-lang-markdown/src/lib.rs
+  s_6a7400f05901ed::t_6e80fff8a83680 426,437-439
+crates/colab-parse-markdown/src/block.rs
+  s_6a7400f05901ed::t_14f6e462c5cf8f 209-211,249
+docs/development-plan.md
+  s_6a7400f05901ed::t_b1d142968fe0ee 612-622
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d9aa573abd0161a8a83c30f7e09c267e7eae01ab",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
