@@ -1,0 +1,33 @@
+Cargo.lock
+  s_6a7400f05901ed::t_01bb8a8040f164 287
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_8b2dc84bd16608 39,41
+crates/colab-backends/tests/engines.rs
+  s_6a7400f05901ed::t_ccb7be45f748fb 1-4,6-9,16-17,40-54,58-61,79-80,101-102,118-119,129,145,148,158,161-168,180-182,186-191,194,204-207,211-219,221-229
+crates/colab-dsl/src/inline.rs
+  s_6a7400f05901ed::t_823c65ed18a828 4
+crates/colab-rewrite/src/pattern/check.rs
+  s_6a7400f05901ed::t_a5d8161e8cabbc 587
+crates/colab-rewrite/src/syntax.rs
+  s_6a7400f05901ed::t_740e89d4b044c3 18-20,251-262,266-267,273-289,298,300,316-318,346-383
+crates/colab-rewrite/src/syntax/check.rs
+  s_6a7400f05901ed::t_4fdc0077ab6b75 1-499
+docs/development-plan.md
+  s_6a7400f05901ed::t_56291edfc33dc4 392-404
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "934ddbdbab626dfee98811bfa16f843088a36617",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
