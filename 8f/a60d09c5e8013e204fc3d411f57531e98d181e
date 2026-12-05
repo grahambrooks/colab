@@ -1,0 +1,43 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_7ca0791869548b 72
+crates/colab-lang-c/src/calls.rs
+  s_6a7400f05901ed::t_72a34502678a48 18,69-71,73
+crates/colab-lang-cpp/src/calls.rs
+  s_6a7400f05901ed::t_1a6d682c22a30e 18,69-71,73
+crates/colab-lang-csharp/src/calls.rs
+  s_6a7400f05901ed::t_a40b86af1118ae 18,69-77
+crates/colab-lang-go/src/calls.rs
+  s_6a7400f05901ed::t_2dff32bd9f8872 23,74-76,78
+crates/colab-lang-js/src/calls.rs
+  s_6a7400f05901ed::t_5ee82887de2719 17,68-70,72
+crates/colab-lang-python/src/calls.rs
+  s_6a7400f05901ed::t_fbf218c0cb2aab 17,60-62
+crates/colab-lang-rust/src/calls.rs
+  s_6a7400f05901ed::t_6177b2b4b76b5c 13,64-66,68
+crates/colab-rewrite/src/calls.rs
+  s_6a7400f05901ed::t_f626504354ee29 1-62
+crates/colab-rewrite/src/lib.rs
+  s_6a7400f05901ed::t_723f8f765675b1 20
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_284c74963732e1 447-450,457
+docs/architecture.md
+  s_6a7400f05901ed::t_eb26922285fa95 31-33
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_e72599070e9eae 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8fa60d09c5e8013e204fc3d411f57531e98d181e",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
