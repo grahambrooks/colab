@@ -1,0 +1,14 @@
+crates/colab-cli/Cargo.toml
+  h_37b3b27dede911 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "46a515df8b9f2ffea6cd2426a9390e6cb9687af3",
+  "prompts": {},
+  "humans": {
+    "h_37b3b27dede911": {
+      "author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
