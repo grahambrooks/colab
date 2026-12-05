@@ -1,0 +1,19 @@
+docs/development-plan.md
+  s_6a7400f05901ed::t_d23f2be844b9b5 902-919
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e31f3bf2a4a4ab4b1e5cc90b5a580c2860d57a6e",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
