@@ -1,0 +1,21 @@
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_d6b2b838b01ae1 564,600-639,1129-1135,1673-1687
+docs/dsl.md
+  s_6a7400f05901ed::t_4cb6056284573a 241-244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ae5365f63a413e778da63dafa0fca2437fe38216",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
