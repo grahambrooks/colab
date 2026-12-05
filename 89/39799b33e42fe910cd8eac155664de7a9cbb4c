@@ -1,0 +1,71 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_82afefb8a2686e 91,100,122
+Cargo.lock
+  s_6a7400f05901ed::t_eeaf6872394ccf 280,441,443,574-580
+Cargo.toml
+  s_6a7400f05901ed::t_e197d7e1b031b9 33,79
+README.md
+  s_6a7400f05901ed::t_dcb87c9baa20b3 345
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_36f9021e04a28b 47
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_e1cd92e5ec9847 41
+crates/colab-backends/tests/php_parser.rs
+  s_6a7400f05901ed::t_523d850328f9dc 1-160
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_f2d93a401684fd 24-25,27,158
+crates/colab-lang-java/src/lib.rs
+  s_6a7400f05901ed::t_e72843257974db 33
+crates/colab-lang-php/Cargo.toml
+  s_6a7400f05901ed::t_776895e122ea16 9,14-15
+crates/colab-lang-php/src/calls.rs
+  s_6a7400f05901ed::t_f572472b3b1f55 19-23,25-26
+crates/colab-lang-php/src/lib.rs
+  s_6a7400f05901ed::t_dd4025a138980a 30,35-39,118
+crates/colab-lang-php/src/namespaces.rs
+  s_6a7400f05901ed::t_185fd7ebbafe2e 17-27,59-62,67-72
+crates/colab-lang-php/src/patterns.rs
+  s_6a7400f05901ed::t_f4f8757882588c 12-15,23
+crates/colab-lang-php/src/uses.rs
+  s_6a7400f05901ed::t_a10d8d840d5419 18,21-22,25-27,34,38-39,42-43,45-46,52,71,118,123,172,178,213,229,231-232,236
+crates/colab-parse-php/Cargo.toml
+  s_6a7400f05901ed::t_46a12bf2833259 1-15
+crates/colab-parse-php/src/lexer.rs
+  s_6a7400f05901ed::t_2137e4a35289b0 1-803
+crates/colab-parse-php/src/lib.rs
+  s_6a7400f05901ed::t_bf6d8a2da9ee76 1-262
+crates/colab-parse-php/src/names.rs
+  s_6a7400f05901ed::t_f8004be9acecb0 1-364
+crates/colab-parse-php/src/parser.rs
+  s_6a7400f05901ed::t_b844ebb1cda42f 1-984
+crates/colab-parse-php/src/parser/decl.rs
+  s_6a7400f05901ed::t_a0377b113f846b 1-700
+crates/colab-parse-php/src/parser/expr.rs
+  s_6a7400f05901ed::t_d2ca45fcf0fb37 1-894
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_c523e8bf7b2a8a 65-69,188-190,196
+docs/architecture.md
+  s_6a7400f05901ed::t_9c8b9590f5e5eb 58-59
+docs/development-plan.md
+  s_6a7400f05901ed::t_4add96718d866a 766-784
+docs/features.md
+  s_6a7400f05901ed::t_97170cc64cbabc 650-651
+llms-full.txt
+  s_6a7400f05901ed::t_9bb0d62d57800b 3650-3651,4791
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8939799b33e42fe910cd8eac155664de7a9cbb4c",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
