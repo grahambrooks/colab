@@ -1,0 +1,25 @@
+crates/colab-cli/src/cli/bisect.rs
+  s_6a7400f05901ed::t_4eb75aa198ab32 143-149,188-209,215,223
+crates/colab-cli/tests/workflows.rs
+  s_6a7400f05901ed::t_217c7f5e9d6420 1784-1816
+docs/dsl.md
+  s_6a7400f05901ed::t_6a877071f40778 203-204
+llms-full.txt
+  s_6a7400f05901ed::t_5674686886f0aa 212-213
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "02815a0db704a0cd1cc55aa365949728e519efea",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
