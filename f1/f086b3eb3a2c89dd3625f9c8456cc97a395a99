@@ -1,0 +1,27 @@
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_e73fdbc06061d4 1018,1022
+crates/colab-cli/src/telemetry.rs
+  s_6a7400f05901ed::t_9b05711e256db3 2-4,8-21,57-178,194,241-242,244-252,265-267,270-284,323,336,552-672
+docs/cli.md
+  s_6a7400f05901ed::t_217133347ebfbe 1552-1556
+docs/operations.md
+  s_6a7400f05901ed::t_9f71ed5ae1b8a5 359,366-368,394-422,427-430,432,434-437
+llms-full.txt
+  s_6a7400f05901ed::t_fa215f4e221f8b 2690-2694,3890,3897-3899,3925-3953,3958-3961,3963,3965-3968
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f1f086b3eb3a2c89dd3625f9c8456cc97a395a99",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
