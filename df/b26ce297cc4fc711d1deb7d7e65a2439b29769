@@ -1,0 +1,29 @@
+.github/workflows/ci.yml
+  s_6a7400f05901ed::t_84cf59ebb220bc 40-50
+.release.env
+  s_6a7400f05901ed::t_0c56e2af509e05 11
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_9cf42bedff143c 175-187,2034-2051,2054
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_d34c0308593a53 221-224,226
+crates/colab-lsp-client/src/lib.rs
+  s_6a7400f05901ed::t_18ca2e69c88dca 24-26
+crates/colab-lsp-client/tests/kept_server.rs
+  s_6a7400f05901ed::t_2d77e98ea85e69 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dfb26ce297cc4fc711d1deb7d7e65a2439b29769",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
