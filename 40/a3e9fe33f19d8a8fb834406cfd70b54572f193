@@ -1,0 +1,79 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_a2670cc9b5fc08 25-26,94,142,154
+Cargo.lock
+  s_6a7400f05901ed::t_b7b1e84748cd9f 370,493-495,2107-2116
+Cargo.toml
+  s_6a7400f05901ed::t_e5b017f37a24f5 72
+crates/colab-cli/Cargo.toml
+  s_6a7400f05901ed::t_64b570f4a2f94c 22
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_913e9de163dd78 109-113,621,642-643
+crates/colab-cli/src/main.rs
+  s_6a7400f05901ed::t_7e6234d304c203 17
+crates/colab-cli/src/markdown.rs
+  s_6a7400f05901ed::t_b2c4759b5c9b43 1-348
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_816574d851b570 2740-2822
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_35c7d75b867645 137,140-146,150-151
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_beff09f6f618e2 713-735
+crates/colab-dsl/tests/namespace_spelling.rs
+  s_6a7400f05901ed::t_1f35ee9e1a8985 94-95
+crates/colab-lang-markdown/Cargo.toml
+  s_6a7400f05901ed::t_688f94795f6880 9,13-15
+crates/colab-lang-markdown/src/block.rs
+  s_6a7400f05901ed::t_bb3678a344dc16 95
+crates/colab-lang-markdown/src/frontmatter.rs
+  s_6a7400f05901ed::t_e94975092c1adb 1-256
+crates/colab-lang-markdown/src/lib.rs
+  s_6a7400f05901ed::t_bfbeb0f663366b 1-7,22-50,57-116,124,131-147,159-186
+crates/colab-lang-markdown/src/outline.rs
+  s_6a7400f05901ed::t_f825607ad6cbe3 1-350
+crates/colab-lang-markdown/src/section.rs
+  s_6a7400f05901ed::t_0df1e381fc274b 1-402
+docs/cli.md
+  s_6a7400f05901ed::t_4b50ac12a5b6d5 773-808
+docs/development-plan.md
+  s_6a7400f05901ed::t_aa851b44bd669f 139-146,287
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_0fcb6a7814e63a 41-48,55-58
+docs/dsl.md
+  s_6a7400f05901ed::t_b4a27534ea3b26 46-47,241-243,583-601
+docs/features.md
+  s_6a7400f05901ed::t_3b413fbbdd4d0d 71-72,77-81,588-639
+examples/markdown/README.md
+  s_6a7400f05901ed::t_e1105773921ed7 1-29
+examples/markdown/guide.md
+  s_6a7400f05901ed::t_1b1695a9d311c9 1-29
+examples/markdown/sections.codemod
+  s_6a7400f05901ed::t_c9dd0ad97c92ab 1-21
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_91a36f28df82b4 230-232,238-239,247-255
+tests/corpus/markdown/sections/expected/docs/guide.md
+  s_6a7400f05901ed::t_f7345b128693dd 1-32
+tests/corpus/markdown/sections/find.expected
+  s_6a7400f05901ed::t_312f226088fc8d 1-6
+tests/corpus/markdown/sections/input/docs/guide.md
+  s_6a7400f05901ed::t_95d553ca8889ea 1-29
+tests/corpus/markdown/sections/rules.expected
+  s_6a7400f05901ed::t_b80f11f683db50 1-7
+tests/corpus/markdown/sections/script
+  s_6a7400f05901ed::t_e9e2c12b5eac31 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "40a3e9fe33f19d8a8fb834406cfd70b54572f193",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
