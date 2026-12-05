@@ -1,0 +1,47 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_eca69e8cf4d503 196
+crates/colab-cli/src/apply.rs
+  s_6a7400f05901ed::t_d5af969e4b9012 90,234
+crates/colab-cli/src/baseline.rs
+  s_6a7400f05901ed::t_2ef949a55884cf 61,78
+crates/colab-cli/src/fleet.rs
+  s_6a7400f05901ed::t_2952fca30a9014 243,280,324-326,496,498
+crates/colab-cli/src/git.rs
+  s_6a7400f05901ed::t_926e944f0a2d5a 55,136
+crates/colab-cli/src/git_packs.rs
+  s_6a7400f05901ed::t_460b23d5b5bb31 69,117
+crates/colab-core/src/error.rs
+  s_6a7400f05901ed::t_9277a3165503f0 93-94,96-102,124-139,155-156,177-186
+crates/colab-lsp-client/src/actions.rs
+  s_6a7400f05901ed::t_79ce91b41bdc4e 425
+crates/colab-lsp-client/src/edit.rs
+  s_6a7400f05901ed::t_963b16ddb23581 54,111,129,216,308,339,358,402,439,458
+crates/colab-lsp-client/src/lib.rs
+  s_6a7400f05901ed::t_4866641a187a9f 306
+crates/colab-lsp-client/src/session.rs
+  s_6a7400f05901ed::t_5458555f45301a 161,297,332,421,428,435
+crates/colab-lsp-client/src/symbols.rs
+  s_6a7400f05901ed::t_5bc986b15b0ea2 122
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_56bfab32840ffa 354-360,362-363
+docs/cli.md
+  s_6a7400f05901ed::t_2455821fa905b5 1243-1248
+llms-full.txt
+  s_6a7400f05901ed::t_2f093754f0d4bb 2347-2352
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fbc6c673a2695f7272191aaa4dcf64ed7f0ad944",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
