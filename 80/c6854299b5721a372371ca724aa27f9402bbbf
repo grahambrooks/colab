@@ -1,0 +1,275 @@
+.claude/skills/colab-extend/SKILL.md
+  s_cabb2715299875::t_49a07cd85e84b0 47-51
+CLAUDE.md
+  s_cabb2715299875::t_2ba6c662ff23b8 122
+crates/colab-core/src/suggest.rs
+  s_cabb2715299875::t_baf9adb7944aaa 9-12,14,26,34-38,40,116-119
+crates/colab-dsl/tests/corpus.rs
+  s_cabb2715299875::t_5b5884511a1a68 12-25,33-36,140-143,152-161,185-282
+crates/colab-lang-go/src/imports.rs
+  s_cabb2715299875::t_310dd2ebc5bd0c 7,147-150,156-366,369-391,423-426,440-466,547-572,575-616
+crates/colab-rewrite/src/pattern.rs
+  s_cabb2715299875::t_3238319d3a4e6d 26,28,287-288,331-340,343-356,358,394-516,901-934
+docs/features.md
+  s_cabb2715299875::t_891efe89b3ee64 143-154
+tests/corpus/README.md
+  s_cabb2715299875::t_6062056602b828 9-15,24-50
+tests/corpus/c/include_and_call/find.expected
+  s_cabb2715299875::t_1163464dacd479 1-3
+tests/corpus/c/include_and_call/rules.expected
+  s_cabb2715299875::t_c6272b08e27a21 1-3
+tests/corpus/c/pattern_rewrite/find.expected
+  s_cabb2715299875::t_4ef7d4001c9065 1-8
+tests/corpus/c/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_aa2b35be68c44b 1-2
+tests/corpus/cpp/namespace_and_symbol/find.expected
+  s_cabb2715299875::t_81ff1fa09a4adc 1-5
+tests/corpus/cpp/namespace_and_symbol/rules.expected
+  s_cabb2715299875::t_2b9839bf64e265 1-3
+tests/corpus/cpp/pattern_rewrite/find.expected
+  s_cabb2715299875::t_b832765787a4c6 1-6
+tests/corpus/cpp/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_824b80ed7708b0 1
+tests/corpus/csharp/pattern_rewrite/find.expected
+  s_cabb2715299875::t_cb6df0f4e2ba87 1-8
+tests/corpus/csharp/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_63d154a1ff3436 1-2
+tests/corpus/csharp/using_and_namespace/find.expected
+  s_cabb2715299875::t_4a9f9d1aa6869c 1-4
+tests/corpus/csharp/using_and_namespace/rules.expected
+  s_cabb2715299875::t_f83bfdc69fbc8b 1-4
+tests/corpus/go/call_replace/find.expected
+  s_cabb2715299875::t_f3929f4554a122 1-2
+tests/corpus/go/call_replace/rules.expected
+  s_cabb2715299875::t_8a2622669b074c 1
+tests/corpus/go/delete_import/find.expected
+  s_cabb2715299875::t_e3ca479b32b3df 1
+tests/corpus/go/delete_import/rules.expected
+  s_cabb2715299875::t_d5c0f95ba0c290 1
+tests/corpus/go/ensure_import_missing/find.expected
+  s_cabb2715299875::t_6a13ee14876e54 1
+tests/corpus/go/ensure_import_missing/rules.expected
+  s_cabb2715299875::t_268e601876fb29 1
+tests/corpus/go/include_directive/find.expected
+  s_cabb2715299875::t_a8fccfde8237f4 1-3
+tests/corpus/go/include_directive/rules.expected
+  s_cabb2715299875::t_a6ea348cc263ac 1-3
+tests/corpus/go/mixed_language_gating/find.expected
+  s_cabb2715299875::t_126f989d0ad947 1-2
+tests/corpus/go/mixed_language_gating/rules.expected
+  s_cabb2715299875::t_07f05a274746b4 1-2
+tests/corpus/go/multi_rule_imports/find.expected
+  s_cabb2715299875::t_af01bc630ea839 1-3
+tests/corpus/go/multi_rule_imports/rules.expected
+  s_cabb2715299875::t_df2885e218aff2 1-2
+tests/corpus/go/near_miss_targets/expected/main.go
+  s_cabb2715299875::t_b42ebfb750e0ed 1-15
+tests/corpus/go/near_miss_targets/input/main.go
+  s_cabb2715299875::t_4ee3eeab8bf93b 1-15
+tests/corpus/go/near_miss_targets/rules.expected
+  s_cabb2715299875::t_0bcbfe2c7b6968 1-9
+tests/corpus/go/near_miss_targets/script
+  s_cabb2715299875::t_2eb5058f7a7f86 1-10
+tests/corpus/go/no_match/rules.expected
+  s_cabb2715299875::t_d7b1919472bb86 1
+tests/corpus/go/pattern_rewrite/find.expected
+  s_cabb2715299875::t_515371a25d68a3 1-8
+tests/corpus/go/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_a4abc58ed6bb87 1-2
+tests/corpus/go/pkg_errors_migration/expected/cmd/main.go
+  s_cabb2715299875::t_31360caec0ed6b 1-17
+tests/corpus/go/pkg_errors_migration/expected/store/store.go
+  s_cabb2715299875::t_8f8cb8391ea9e9 1-22
+tests/corpus/go/pkg_errors_migration/find.expected
+  s_cabb2715299875::t_18d59f6f3ac30b 1-16
+tests/corpus/go/pkg_errors_migration/input/cmd/main.go
+  s_cabb2715299875::t_18bda70de542b1 1-19
+tests/corpus/go/pkg_errors_migration/input/store/store.go
+  s_cabb2715299875::t_30987b09365486 1-23
+tests/corpus/go/pkg_errors_migration/rules.expected
+  s_cabb2715299875::t_28c7022482fe09 1-4
+tests/corpus/go/pkg_errors_migration/script
+  s_cabb2715299875::t_13d39461cb6337 1-14
+tests/corpus/go/repeated_imports/find.expected
+  s_cabb2715299875::t_0cdde890c038f9 1-2
+tests/corpus/go/repeated_imports/rules.expected
+  s_cabb2715299875::t_14e1cb0c370bd2 1
+tests/corpus/go/single_import/find.expected
+  s_cabb2715299875::t_4c9f583f40fa8e 1
+tests/corpus/go/single_import/rules.expected
+  s_cabb2715299875::t_45a78901018582 1
+tests/corpus/go/struct_tag_rename/find.expected
+  s_cabb2715299875::t_6221b0da211196 1-2
+tests/corpus/go/struct_tag_rename/rules.expected
+  s_cabb2715299875::t_463825c4be615f 1
+tests/corpus/go/symbol_rename/find.expected
+  s_cabb2715299875::t_63a6eb876ad624 1-3
+tests/corpus/go/symbol_rename/rules.expected
+  s_cabb2715299875::t_c2a7dcb15f4cfd 1
+tests/corpus/java/import_rename/find.expected
+  s_cabb2715299875::t_663523bba7f4f8 1
+tests/corpus/java/import_rename/rules.expected
+  s_cabb2715299875::t_6e72f2b9e845c0 1
+tests/corpus/java/package_rename/find.expected
+  s_cabb2715299875::t_49fe6881dc984a 1
+tests/corpus/java/package_rename/rules.expected
+  s_cabb2715299875::t_072e1dcae214e3 1
+tests/corpus/java/pattern_rewrite/find.expected
+  s_cabb2715299875::t_6db185a91e8469 1-8
+tests/corpus/java/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_f95b98f18c0eee 1-2
+tests/corpus/java/symbol_rename/find.expected
+  s_cabb2715299875::t_8061da23b3dcd9 1-2
+tests/corpus/java/symbol_rename/rules.expected
+  s_cabb2715299875::t_d28fb73ad71c51 1
+tests/corpus/js/pattern_rewrite/find.expected
+  s_cabb2715299875::t_955d5e410cd241 1-8
+tests/corpus/js/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_e1913f6021a771 1-2
+tests/corpus/js/specifier_rename/find.expected
+  s_cabb2715299875::t_a1b479d660ca88 1-2
+tests/corpus/js/specifier_rename/rules.expected
+  s_cabb2715299875::t_95a28426ce2701 1
+tests/corpus/js/symbol_rename/find.expected
+  s_cabb2715299875::t_1da3851539fb89 1-2
+tests/corpus/js/symbol_rename/rules.expected
+  s_cabb2715299875::t_c8992b1841b3d4 1
+tests/corpus/json/claude_settings/find.expected
+  s_cabb2715299875::t_5226266ec0c928 1-2
+tests/corpus/json/claude_settings/rules.expected
+  s_cabb2715299875::t_0bc475a7c0691f 1-2
+tests/corpus/kotlin/package_and_import/find.expected
+  s_cabb2715299875::t_9656eb5631f981 1-3
+tests/corpus/kotlin/package_and_import/rules.expected
+  s_cabb2715299875::t_84204b62b1b056 1-3
+tests/corpus/kotlin/pattern_rewrite/find.expected
+  s_cabb2715299875::t_3a9c111a70faf5 1-8
+tests/corpus/kotlin/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_f7f8351c2a9224 1-2
+tests/corpus/markdown/managed_block/find.expected
+  s_cabb2715299875::t_df0df57c368300 1
+tests/corpus/markdown/managed_block/rules.expected
+  s_cabb2715299875::t_61a1612f045803 1
+tests/corpus/php/pattern_rewrite/find.expected
+  s_cabb2715299875::t_070dd92192d127 1-8
+tests/corpus/php/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_85abfd015b0ce3 1-2
+tests/corpus/php/use_and_namespace/find.expected
+  s_cabb2715299875::t_9fe909124fbb43 1-3
+tests/corpus/php/use_and_namespace/rules.expected
+  s_cabb2715299875::t_51f9280410f08e 1-3
+tests/corpus/python/ensure_import/find.expected
+  s_cabb2715299875::t_db3e7a7e91b822 1
+tests/corpus/python/ensure_import/rules.expected
+  s_cabb2715299875::t_5caec277c60c97 1
+tests/corpus/python/import_rename/find.expected
+  s_cabb2715299875::t_24c043f745715c 1
+tests/corpus/python/import_rename/rules.expected
+  s_cabb2715299875::t_a35110c5892995 1
+tests/corpus/python/near_miss_targets/expected/client.py
+  s_cabb2715299875::t_93b0cfffdaed56 1-7
+tests/corpus/python/near_miss_targets/input/client.py
+  s_cabb2715299875::t_239787a6db1806 1-7
+tests/corpus/python/near_miss_targets/rules.expected
+  s_cabb2715299875::t_c6f9faf316d8f7 1-6
+tests/corpus/python/near_miss_targets/script
+  s_cabb2715299875::t_bec53ee99f3287 1-6
+tests/corpus/python/pattern_metavars/expected/app/config.py
+  s_cabb2715299875::t_69aea779ec5175 1-11
+tests/corpus/python/pattern_metavars/expected/vendor/lib.py
+  s_cabb2715299875::t_52a0a509e56a8e 1-7
+tests/corpus/python/pattern_metavars/find.expected
+  s_cabb2715299875::t_b47d6173d5f399 1-4
+tests/corpus/python/pattern_metavars/input/app/config.py
+  s_cabb2715299875::t_28e35b54397f98 1-12
+tests/corpus/python/pattern_metavars/input/vendor/lib.py
+  s_cabb2715299875::t_f6fd86164bbdcc 1-7
+tests/corpus/python/pattern_metavars/rules.expected
+  s_cabb2715299875::t_2f646c53218618 1-2
+tests/corpus/python/pattern_metavars/script
+  s_cabb2715299875::t_c637f223cd7a86 1-9
+tests/corpus/python/pattern_rewrite/find.expected
+  s_cabb2715299875::t_2153b7d694171b 1-7
+tests/corpus/python/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_b6fd6ce5f6e3b2 1-2
+tests/corpus/python/symbol_rename/find.expected
+  s_cabb2715299875::t_457e0970b70d3d 1-2
+tests/corpus/python/symbol_rename/rules.expected
+  s_cabb2715299875::t_8bc7553273ced0 1
+tests/corpus/ruby/pattern_rewrite/find.expected
+  s_cabb2715299875::t_01c81136739ba1 1-7
+tests/corpus/ruby/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_46ae66b0eb2980 1-2
+tests/corpus/ruby/require_and_call/find.expected
+  s_cabb2715299875::t_c55073807f467b 1-3
+tests/corpus/ruby/require_and_call/rules.expected
+  s_cabb2715299875::t_a14557c368f2c4 1-4
+tests/corpus/rust/call_replace/find.expected
+  s_cabb2715299875::t_b87a25652dfce6 1
+tests/corpus/rust/call_replace/rules.expected
+  s_cabb2715299875::t_e547a7fc1df802 1
+tests/corpus/rust/crate_rename/find.expected
+  s_cabb2715299875::t_e36bdbfdc58cb6 1-2
+tests/corpus/rust/crate_rename/rules.expected
+  s_cabb2715299875::t_bae2b5f142f030 1
+tests/corpus/rust/delete_crate/find.expected
+  s_cabb2715299875::t_2224dd37baab92 1
+tests/corpus/rust/delete_crate/rules.expected
+  s_cabb2715299875::t_b121408fc490e1 1
+tests/corpus/rust/delete_use/find.expected
+  s_cabb2715299875::t_0a18ff9be50820 1
+tests/corpus/rust/delete_use/rules.expected
+  s_cabb2715299875::t_a6fd119193ca24 1
+tests/corpus/rust/ensure_use/find.expected
+  s_cabb2715299875::t_540da976ac192b 1
+tests/corpus/rust/ensure_use/rules.expected
+  s_cabb2715299875::t_823a56a306a9c2 1
+tests/corpus/rust/pattern_rewrite/find.expected
+  s_cabb2715299875::t_9d0a83bd86b1ab 1-8
+tests/corpus/rust/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_60dadc280bf213 1-2
+tests/corpus/rust/scoped_symbol/find.expected
+  s_cabb2715299875::t_96adcf79fae7df 1-3
+tests/corpus/rust/scoped_symbol/rules.expected
+  s_cabb2715299875::t_117f850c01e3d8 1
+tests/corpus/rust/symbol_rename/find.expected
+  s_cabb2715299875::t_dd7984d548625c 1-4
+tests/corpus/rust/symbol_rename/rules.expected
+  s_cabb2715299875::t_5fa54a246c1daa 1
+tests/corpus/rust/use_and_crate_rename/find.expected
+  s_cabb2715299875::t_176d08d89db726 1-2
+tests/corpus/rust/use_and_crate_rename/rules.expected
+  s_cabb2715299875::t_079e3aa67ba426 1-2
+tests/corpus/rust/use_rename/find.expected
+  s_cabb2715299875::t_f8d3039f94ff6b 1
+tests/corpus/rust/use_rename/rules.expected
+  s_cabb2715299875::t_6bd93e89b940ce 1
+tests/corpus/swift/import_and_call/find.expected
+  s_cabb2715299875::t_6f2f212e25e8e9 1-3
+tests/corpus/swift/import_and_call/rules.expected
+  s_cabb2715299875::t_aeb390429aad41 1-4
+tests/corpus/swift/pattern_rewrite/find.expected
+  s_cabb2715299875::t_6747bc4da271f2 1-4
+tests/corpus/swift/pattern_rewrite/rules.expected
+  s_cabb2715299875::t_81eb15760cd59a 1-2
+tests/corpus/toml/prek_hook/find.expected
+  s_cabb2715299875::t_a489a7a35fc405 1-3
+tests/corpus/toml/prek_hook/rules.expected
+  s_cabb2715299875::t_5d1bfc0353caa5 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "80c6854299b5721a372371ca724aa27f9402bbbf",
+  "prompts": {},
+  "sessions": {
+    "s_cabb2715299875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a6af2a8-d2cb-4c52-834a-2b6e632d8d65",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
