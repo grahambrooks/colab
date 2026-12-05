@@ -1,0 +1,55 @@
+crates/colab-lang-c/src/patterns.rs
+  s_6a7400f05901ed::t_8063403a25e76e 30
+crates/colab-lang-cpp/src/patterns.rs
+  s_6a7400f05901ed::t_8597be3ec25bdf 29
+crates/colab-lang-csharp/src/patterns.rs
+  s_6a7400f05901ed::t_82a91c1bf87903 35
+crates/colab-lang-go/src/patterns.rs
+  s_6a7400f05901ed::t_6559d194ceb390 26
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_f7563ac5099bb8 35
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_5f575e19310a7b 31
+crates/colab-lang-kotlin/src/patterns.rs
+  s_6a7400f05901ed::t_e41cc49beeee59 29
+crates/colab-lang-php/src/patterns.rs
+  s_6a7400f05901ed::t_785a0391c3d816 32
+crates/colab-lang-python/src/patterns.rs
+  s_6a7400f05901ed::t_d09f28765f0a8e 34
+crates/colab-lang-ruby/src/patterns.rs
+  s_6a7400f05901ed::t_7ccb5c1347ddd2 21
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_40bccb0c62e734 50,92-145
+crates/colab-lang-swift/src/patterns.rs
+  s_6a7400f05901ed::t_983120e1130ae8 28
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_dce1d27908a77e 98-104,250-252
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_9a70495aabef18 99-131,276-300,471
+crates/colab-rewrite/src/pattern/rewrite.rs
+  s_6a7400f05901ed::t_8501b5cc6f7561 734-735
+crates/colab-rewrite/src/pattern/tests.rs
+  s_6a7400f05901ed::t_723844df6f1926 15,28,536,605
+docs/development-plan.md
+  s_6a7400f05901ed::t_c4eacd5feefce4 156
+docs/dsl.md
+  s_6a7400f05901ed::t_3f2f3e32af31f6 367-374
+llms-full.txt
+  s_6a7400f05901ed::t_911e37b2007c15 376-383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "393f1df1da8092581462111153e2d39a07d117be",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
