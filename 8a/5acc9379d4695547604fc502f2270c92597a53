@@ -1,0 +1,57 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_e855673d904774 171
+crates/colab-lang-c/src/lib.rs
+  s_6a7400f05901ed::t_4cca63d03780a6 23,35-37,39
+crates/colab-lang-cpp/src/lib.rs
+  s_6a7400f05901ed::t_5a6c17b800b0b5 25,38-40,42
+crates/colab-lang-csharp/src/lib.rs
+  s_6a7400f05901ed::t_4185dd51b737e1 21,33-35,37
+crates/colab-lang-go/src/lib.rs
+  s_6a7400f05901ed::t_8da5c853d0a2e5 14,16-18,20
+crates/colab-lang-java/src/lib.rs
+  s_6a7400f05901ed::t_3a4185bc3c56a8 16,18-20,22
+crates/colab-lang-js/src/lib.rs
+  s_6a7400f05901ed::t_3696902488bc19 17,19-21,23
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_61257bf9828fc2 19,32-34,36
+crates/colab-lang-php/src/lib.rs
+  s_6a7400f05901ed::t_666dae29d8ac0c 21,33-35,37
+crates/colab-lang-python/src/lib.rs
+  s_6a7400f05901ed::t_41af57b320150a 14,16-18,20
+crates/colab-lang-ruby/src/lib.rs
+  s_6a7400f05901ed::t_41d5a113a37cf5 21,41-43,45
+crates/colab-lang-rust/src/lib.rs
+  s_6a7400f05901ed::t_94c6b4804e0235 17,19-21,23
+crates/colab-lang-swift/src/lib.rs
+  s_6a7400f05901ed::t_d0bd3f55020c82 21,33-35,37
+crates/colab-rewrite/src/lib.rs
+  s_6a7400f05901ed::t_b1c3f5a96823a8 24
+crates/colab-rewrite/src/parse_cache.rs
+  s_6a7400f05901ed::t_9582f33d4eb49b 1-88
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_c49c8cbd96558a 538,599,2170-2181,2183-2184
+docs/architecture.md
+  s_6a7400f05901ed::t_27e9e180a94c07 417-444
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_f1dd80197929f1 984-1000
+docs/development-plan.md
+  s_6a7400f05901ed::t_3acb991c41b8a8 24,33,109-111,149
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_48cf44a1792045 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8a5acc9379d4695547604fc502f2270c92597a53",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
