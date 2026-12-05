@@ -1,0 +1,37 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_969afef06d44ed 173
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_0f499d36dc3922 1300-1302,1304-1307
+crates/colab-cli/src/language_server.rs
+  s_6a7400f05901ed::t_29ddbbdcaefba8 561-563,565-600
+crates/colab-core/src/facts.rs
+  s_6a7400f05901ed::t_4aa92d472ecaa9 17-18,56-57,59,62,64,67-69,71-92,95-96,98-99
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_c1444e330af485 21
+crates/colab-core/src/run.rs
+  s_6a7400f05901ed::t_b3b386671fa5b8 1-148
+crates/colab-core/src/semantic.rs
+  s_6a7400f05901ed::t_0bf5ed3c065b19 23-25,66,68-69,73,75,97-98,111-112,121-123,125-126
+crates/colab-core/src/walker.rs
+  s_6a7400f05901ed::t_b6abff07f50553 304-310,312-313,506-549
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_f108bc5d1f8f1f 276-277,283-291,455-456
+docs/architecture.md
+  s_6a7400f05901ed::t_2acaeede409d4a 475-495,499-504
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "09f476348f578046958a704ed0408dea61561372",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
