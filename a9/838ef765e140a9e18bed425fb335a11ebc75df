@@ -1,0 +1,61 @@
+CLAUDE.md
+  s_cabb2715299875::t_798c4602a7c1e5 25,56,114
+Cargo.lock
+  s_cabb2715299875::t_a4c801e8972f5c 370,553-561
+Cargo.toml
+  s_cabb2715299875::t_24a5289a95f7ad 23,57
+crates/colab-cli/Cargo.toml
+  s_cabb2715299875::t_9c5c03c8a72b79 21
+crates/colab-cli/src/cli.rs
+  s_cabb2715299875::t_717397f8ff6faa 92-94,295-365,528,1241-1400
+crates/colab-cli/src/language_server.rs
+  s_cabb2715299875::t_ad0a2634632cb9 18-29,32-33,40,42,79-97,106-107,111-112,114-153,155,166-167,181-202,217-224,287-584,801-906
+crates/colab-cli/tests/cli.rs
+  s_cabb2715299875::t_316e841a75cbd7 1611-1891
+crates/colab-dsl/src/ast.rs
+  s_cabb2715299875::t_23770eba423c73 37-46,84-97
+crates/colab-dsl/src/codemod.lalrpop
+  s_cabb2715299875::t_774616fd221576 6,33
+crates/colab-dsl/src/compiler.rs
+  s_cabb2715299875::t_107d4eea8c411a 136-182,236,422,629-643
+crates/colab-dsl/src/lib.rs
+  s_cabb2715299875::t_ed3c9d3b0abba0 13
+crates/colab-lsp-client/Cargo.toml
+  s_cabb2715299875::t_931da6b23dad95 1-14
+crates/colab-lsp-client/examples/fake_lsp.rs
+  s_cabb2715299875::t_f9d42c30df6f06 1-253
+crates/colab-lsp-client/src/edit.rs
+  s_cabb2715299875::t_fa6fc6067fd02e 1-250
+crates/colab-lsp-client/src/lib.rs
+  s_cabb2715299875::t_6d0b3043c6f556 1-291
+crates/colab-lsp-client/src/session.rs
+  s_cabb2715299875::t_3b51595d589c91 1-301
+crates/colab-lsp-client/src/transport.rs
+  s_cabb2715299875::t_99338a554d7493 1-132
+crates/colab-lsp-client/tests/fake_server.rs
+  s_cabb2715299875::t_3e3de218e58fde 1-142
+docs/cli.md
+  s_cabb2715299875::t_6bbb9e08d0cbee 235-290,434-451
+docs/development-plan.md
+  s_cabb2715299875::t_3294d81c5a2c15 757-778
+docs/features.md
+  s_cabb2715299875::t_7594ee705781d1 351-356
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_cabb2715299875::t_260c9271731495 255,258-276
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a9838ef765e140a9e18bed425fb335a11ebc75df",
+  "prompts": {},
+  "sessions": {
+    "s_cabb2715299875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a6af2a8-d2cb-4c52-834a-2b6e632d8d65",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
