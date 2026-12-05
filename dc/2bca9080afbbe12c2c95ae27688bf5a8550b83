@@ -1,0 +1,61 @@
+crates/colab-lang-c/src/patterns.rs
+  s_6a7400f05901ed::t_0aa64585fd1f2f 34-48
+crates/colab-lang-cpp/src/patterns.rs
+  s_6a7400f05901ed::t_25c36df7369de0 28-32,34-50
+crates/colab-lang-csharp/src/patterns.rs
+  s_6a7400f05901ed::t_6b25fe28f9ed56 41
+crates/colab-lang-go/src/patterns.rs
+  s_6a7400f05901ed::t_ed0574eee5e450 33
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_c550b4f648a09d 41
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_46142338ce8880 32
+crates/colab-lang-kotlin/src/patterns.rs
+  s_6a7400f05901ed::t_9023632293007a 23-28,30,40
+crates/colab-lang-php/src/patterns.rs
+  s_6a7400f05901ed::t_5c08da900d5e9c 47
+crates/colab-lang-python/src/patterns.rs
+  s_6a7400f05901ed::t_c6e27439729159 35
+crates/colab-lang-ruby/src/patterns.rs
+  s_6a7400f05901ed::t_e6ca18c02665bf 27-28,38-58
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_0959797e7e2162 57,196-200
+crates/colab-lang-swift/src/patterns.rs
+  s_6a7400f05901ed::t_7a58f5fb2c0f7b 34
+crates/colab-lang-ts/src/patterns.rs
+  s_6a7400f05901ed::t_28a8da27e356dd 49
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_79af399ed84b37 103-110,186-213,270-279,390-393
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_17460db9941ac7 81-92,109-110,132-136,146-152,171-174,179-206,273-277,541-551,754-755,767,775-776,781,838-855
+crates/colab-rewrite/src/pattern/rewrite.rs
+  s_6a7400f05901ed::t_8c7d6d0f9f4621 919
+crates/colab-rewrite/src/pattern/tests.rs
+  s_6a7400f05901ed::t_92c3361194b7ea 16,31,558,629
+docs/conformance.md
+  s_6a7400f05901ed::t_655ffd08046ccc 15-16,19-20,27,61
+docs/dsl.md
+  s_6a7400f05901ed::t_d044227e719207 351-362,496-497
+docs/features.md
+  s_6a7400f05901ed::t_a426b15eb5e0e8 150
+llms-full.txt
+  s_6a7400f05901ed::t_cbfc2ed5bd78e0 360-371,505-506,3189
+tests/conformance/field-shorthand.toml
+  s_6a7400f05901ed::t_a54002e960bc90 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dc2bca9080afbbe12c2c95ae27688bf5a8550b83",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
