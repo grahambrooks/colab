@@ -1,0 +1,59 @@
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_0d4806bea3a276 22-24
+crates/colab-lang-python/src/patterns.rs
+  s_6a7400f05901ed::t_f89ce60d1e7b12 23-30
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_704a6ae6a40f18 257,263-276,617-624,626-669,678-716,2686,2688-2696
+docs/development-plan.md
+  s_6a7400f05901ed::t_bb5075fb5e61a5 116
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_23d06650782218 62
+docs/dsl.md
+  s_6a7400f05901ed::t_14e94fc5f7a8c8 229-235,256-258
+examples/patterns/README.md
+  s_6a7400f05901ed::t_5427e2685f2c6b 32-35,49
+examples/patterns/delete-separators/app.py
+  s_6a7400f05901ed::t_91f9e1cc5ddb57 1-15
+examples/patterns/delete-separators/drop-debug.codemod
+  s_6a7400f05901ed::t_a397d419b0bf90 1-8
+examples/patterns/delete-separators/server.js
+  s_6a7400f05901ed::t_c9a0af1697fcb9 1-8
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_04c8a688ba785a 209-211
+tests/corpus/js/pattern_delete_separators/expected/server.js
+  s_6a7400f05901ed::t_febf9ad886941a 1-7
+tests/corpus/js/pattern_delete_separators/find.expected
+  s_6a7400f05901ed::t_1244022671a467 1-3
+tests/corpus/js/pattern_delete_separators/input/server.js
+  s_6a7400f05901ed::t_69bfb954aed693 1-8
+tests/corpus/js/pattern_delete_separators/rules.expected
+  s_6a7400f05901ed::t_2f582154adc358 1
+tests/corpus/js/pattern_delete_separators/script
+  s_6a7400f05901ed::t_4b06939d6b3198 1-6
+tests/corpus/python/pattern_delete_separators/expected/app.py
+  s_6a7400f05901ed::t_02f4c8fc485941 1-14
+tests/corpus/python/pattern_delete_separators/find.expected
+  s_6a7400f05901ed::t_02d04f714cfc23 1-5
+tests/corpus/python/pattern_delete_separators/input/app.py
+  s_6a7400f05901ed::t_1df6854c030ec0 1-15
+tests/corpus/python/pattern_delete_separators/rules.expected
+  s_6a7400f05901ed::t_401065a1f8b545 1-2
+tests/corpus/python/pattern_delete_separators/script
+  s_6a7400f05901ed::t_9443812baf4c5a 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a609c42b52e1ffcb9a5fa5c28cfc60fb1d57b9c",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
