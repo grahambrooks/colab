@@ -1,0 +1,27 @@
+Cargo.lock
+  s_6a7400f05901ed::t_5c17bee1d5b98f 360
+crates/colab-dsl/Cargo.toml
+  s_6a7400f05901ed::t_10c85bc5dcfdf3 18-19
+crates/colab-dsl/tests/conformance.rs
+  s_6a7400f05901ed::t_8285b70a041fc7 1-290
+docs/conformance.md
+  s_6a7400f05901ed::t_dcaef90dbb3ceb 1-21
+tests/conformance/call-rewrite.toml
+  s_6a7400f05901ed::t_433e40ed3ae913 1-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "56dd522f338646ab03c6623d6da92ebf6e9c362b",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
