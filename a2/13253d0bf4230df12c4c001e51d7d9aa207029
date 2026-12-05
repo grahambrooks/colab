@@ -1,0 +1,21 @@
+docs/conformance.md
+  s_6a7400f05901ed::t_c56f804132ca1d 17,27
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_8c52e64a4a463d 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a213253d0bf4230df12c4c001e51d7d9aa207029",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
