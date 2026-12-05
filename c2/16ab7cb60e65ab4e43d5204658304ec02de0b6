@@ -1,0 +1,41 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_774b1922f962f6 172
+crates/colab-cli/src/cli/bisect.rs
+  s_6a7400f05901ed::t_ea1bdea11b80b2 62,78,80-81,83,249,257-258,260
+crates/colab-cli/src/cli/change_set.rs
+  s_6a7400f05901ed::t_74eab343d5508b 200-234
+crates/colab-cli/src/cli/refactor.rs
+  s_6a7400f05901ed::t_daaf725e2a20c1 268-272,275-276
+crates/colab-cli/src/cli/writes.rs
+  s_6a7400f05901ed::t_029db5becb5df5 62-89,91,93
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_c4e2c8e4c49dbc 17
+crates/colab-core/src/merge.rs
+  s_6a7400f05901ed::t_c22da4844bf238 1-367
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_46b47572ca0a81 709,714-718,728-742,751-753,1066-1119
+docs/cli.md
+  s_6a7400f05901ed::t_8efa1676dbf6d5 269,273-274,278-281
+docs/development-plan.md
+  s_6a7400f05901ed::t_3d018009d5d38d 132-136
+docs/features.md
+  s_6a7400f05901ed::t_64958de811ffcd 447-452
+llms-full.txt
+  s_6a7400f05901ed::t_7cebae8bd634be 1373,1377-1378,1382-1385,3034-3039
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c216ab7cb60e65ab4e43d5204658304ec02de0b6",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
