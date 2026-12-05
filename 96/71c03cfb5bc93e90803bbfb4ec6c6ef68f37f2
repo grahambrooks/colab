@@ -1,0 +1,21 @@
+crates/colab-lang-rust/src/uses.rs
+  s_6a7400f05901ed::t_bef4cded465c8b 214-215,229-232,239-252,363-377
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_6d1fec22171376 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9671c03cfb5bc93e90803bbfb4ec6c6ef68f37f2",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
