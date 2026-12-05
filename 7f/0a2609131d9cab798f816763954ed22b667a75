@@ -1,0 +1,103 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_763e550a188909 82,84,87,119-124
+Cargo.lock
+  s_6a7400f05901ed::t_3e50e404f9bd30 357,553-559
+Cargo.toml
+  s_6a7400f05901ed::t_5fc1b8f4b8bc5a 20,55
+README.md
+  s_6a7400f05901ed::t_c258d3615e9dd0 27,72-73,349
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_bf70ab5bc45686 27
+crates/colab-backends/src/lib.rs
+  s_6a7400f05901ed::t_fff03e35f300e5 42,50
+crates/colab-backends/tests/contracts.rs
+  s_6a7400f05901ed::t_07207add061700 215-218,221-228,398
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_c9f29aa7f62b3c 490-494
+crates/colab-lang-text/Cargo.toml
+  s_6a7400f05901ed::t_1ca4fda1799735 1-12
+crates/colab-lang-text/src/lib.rs
+  s_6a7400f05901ed::t_98457f7770c73b 1-99
+crates/colab-lang-text/src/literal.rs
+  s_6a7400f05901ed::t_9ce27ac6986304 1-309
+crates/colab-mcp/src/resources.rs
+  s_6a7400f05901ed::t_5a306dc77917d0 62
+docs/architecture.md
+  s_6a7400f05901ed::t_b4852e4492291f 60
+docs/assets/colab-infographic.svg
+  s_6a7400f05901ed::t_13f5e51b940063 3
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_6a834c72225fe4 62
+docs/dsl.md
+  s_6a7400f05901ed::t_adf9010470e654 716-717,725-743
+docs/features.md
+  s_6a7400f05901ed::t_71f82565f8ee1d 76-77,94-99,574-612
+examples/text/README.md
+  s_6a7400f05901ed::t_437fed60c34c13 1-57
+examples/text/rename-service.colab
+  s_6a7400f05901ed::t_9df91c96225540 1-7
+examples/text/repo/Dockerfile
+  s_6a7400f05901ed::t_a00124d884748e 1-3
+examples/text/repo/README.md
+  s_6a7400f05901ed::t_229fcc1f0fa810 1-3
+examples/text/repo/deploy/rollout.sh
+  s_6a7400f05901ed::t_2bcc59ea090cc0 1-3
+examples/text/repo/deploy/service.yaml
+  s_6a7400f05901ed::t_2688d987908d60 1-2
+examples/text/repo/src/main.go
+  s_6a7400f05901ed::t_5e91327a1b416c 1-4
+llms-full.txt
+  s_6a7400f05901ed::t_0a6cdd756f1391 3,725-726,734-752,2653-2654,2671-2676,3151-3189,3718,3763-3764,4040
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_c8543a7d8194f9 157,159-160
+tests/corpus/text/extension_rename/expected/colab.toml
+  s_6a7400f05901ed::t_ee13f4a80ff9c8 1-2
+tests/corpus/text/extension_rename/expected/docs/guide.md
+  s_6a7400f05901ed::t_3c769960ff619d 1-3
+tests/corpus/text/extension_rename/expected/scripts/run.sh
+  s_6a7400f05901ed::t_01cb05e7e723a4 1-3
+tests/corpus/text/extension_rename/expected/src/main.rs
+  s_6a7400f05901ed::t_eee56a0c057875 1-6
+tests/corpus/text/extension_rename/find.expected
+  s_6a7400f05901ed::t_e9ff5d7077b145 1-7
+tests/corpus/text/extension_rename/input/colab.toml
+  s_6a7400f05901ed::t_4e85c5e5c0f977 1-2
+tests/corpus/text/extension_rename/input/docs/guide.md
+  s_6a7400f05901ed::t_bf45ff3a6306e7 1-3
+tests/corpus/text/extension_rename/input/scripts/run.sh
+  s_6a7400f05901ed::t_6e50db93272a11 1-3
+tests/corpus/text/extension_rename/input/src/main.rs
+  s_6a7400f05901ed::t_9eb816dea16ab4 1-6
+tests/corpus/text/extension_rename/rules.expected
+  s_6a7400f05901ed::t_f6a4bb09b0872a 1-2
+tests/corpus/text/extension_rename/script
+  s_6a7400f05901ed::t_2733112b83e59f 1-8
+tests/corpus/text/near_miss_targets/expected/config.toml
+  s_6a7400f05901ed::t_2b3565aa7b11f0 1-2
+tests/corpus/text/near_miss_targets/expected/main.go
+  s_6a7400f05901ed::t_b924bf9057b9a0 1
+tests/corpus/text/near_miss_targets/input/config.toml
+  s_6a7400f05901ed::t_67e6393cd08739 1-2
+tests/corpus/text/near_miss_targets/input/main.go
+  s_6a7400f05901ed::t_0b0a523776a151 1
+tests/corpus/text/near_miss_targets/rules.expected
+  s_6a7400f05901ed::t_54b1086f6f3c86 1-6
+tests/corpus/text/near_miss_targets/script
+  s_6a7400f05901ed::t_f83a9616435eac 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7f0a2609131d9cab798f816763954ed22b667a75",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
