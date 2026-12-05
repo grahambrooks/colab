@@ -1,0 +1,23 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_f3f8997cccbdcf 65-66
+scripts/parser-corpora.py
+  s_6a7400f05901ed::t_dbed2ed348ccff 1-100
+tests/parsers/corpora.toml
+  s_6a7400f05901ed::t_df812a7ccb8f11 1-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b85143ebf86b6bb5ce5e01faf29a32ea1ec157c4",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
