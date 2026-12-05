@@ -1,0 +1,29 @@
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_a37f21299b9724 4378-4379
+crates/colab-core/src/error.rs
+  s_6a7400f05901ed::t_81048ed1c14ab6 32-34,65,68-81,170-173
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_025501211029c7 76-82,172,394,1259-1290
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_414d8037e2cc60 447-450
+docs/development-plan.md
+  s_6a7400f05901ed::t_c870c3dcaf876f 59
+plugins/claude/colab/skills/colab-codemod/references/troubleshooting.md
+  s_6a7400f05901ed::t_e79e00790fb4af 101,104-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f53b8d8f33d8ff549c07d1c4df10660d2d79d775",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
