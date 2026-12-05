@@ -1,0 +1,63 @@
+CLAUDE.md
+  s_cabb2715299875::t_426006edc22518 26,57,115-116
+crates/colab-cli/src/apply.rs
+  s_cabb2715299875::t_d05a672ab2881b 1-392
+crates/colab-cli/src/cli.rs
+  s_cabb2715299875::t_1b735b2f1dbae6 95-97,110-111,335-346,363-364,368-369,373-384,391-425,589,1138-1139,1142-1144,1156-1157,1385-1387,1399,1409-1510,1514-1517,1521-1532,1536,1538-1545,1547-1562,1568-1571,1573,1576,1578-1580,1587-1592
+crates/colab-cli/src/format.rs
+  s_cabb2715299875::t_b22f48f32b8d81 19,76-80,116-126,154-160,174-176,245-260,308-314,319-323,334-350,355-373,377-381
+crates/colab-cli/src/git.rs
+  s_cabb2715299875::t_02cbc9d6aa2f52 1-119
+crates/colab-cli/src/main.rs
+  s_cabb2715299875::t_f5a62f85c54b28 9,13
+crates/colab-cli/tests/cli.rs
+  s_cabb2715299875::t_9d1536a7c63ec9 1892-2164
+crates/colab-core/src/fileops.rs
+  s_cabb2715299875::t_a213d92a6f196d 1-200
+crates/colab-core/src/lib.rs
+  s_cabb2715299875::t_a39ccaea8ae120 10
+crates/colab-core/src/render.rs
+  s_cabb2715299875::t_b4df6f53e0c84d 27,170-171,207-209,211,219-311,345-357,370
+crates/colab-core/src/report.rs
+  s_cabb2715299875::t_d82c4ac1cfc50f 80-85
+crates/colab-lsp-client/examples/fake_lsp.rs
+  s_cabb2715299875::t_4d1aa3ad3b1cb0 11-14,16-18,109-136,164-168,171,247-250,252,254-284
+crates/colab-lsp-client/src/edit.rs
+  s_cabb2715299875::t_4a06480a67c6df 6,133-157,159,161-196,200-206,212,216-218,222-223,227-321,332,336-337,339-457,506,510-633
+crates/colab-lsp-client/src/lib.rs
+  s_cabb2715299875::t_2a902bb2d53ad1 13-17,29,123-126,132-134,139-227,237,301
+crates/colab-lsp-client/src/session.rs
+  s_cabb2715299875::t_fb2149737e4af8 42-51,69-73,87-88
+crates/colab-lsp-client/tests/fake_server.rs
+  s_cabb2715299875::t_1ccd4db1258656 43,79,85,88
+docs/cli.md
+  s_cabb2715299875::t_fdf09b7d23e0e9 249-250,281-286,295-372,434-439
+docs/development-plan.md
+  s_cabb2715299875::t_3b675994f2ff79 86-87,830,846,902-918
+examples/file-ops/Cargo.toml
+  s_cabb2715299875::t_7112e0198b39e0 1-6
+examples/file-ops/README.md
+  s_cabb2715299875::t_8190740a67107b 1-29
+examples/file-ops/src/main.rs
+  s_cabb2715299875::t_4eb5b08a220f7d 1-5
+examples/file-ops/src/util.rs
+  s_cabb2715299875::t_9cbf561a419c0d 1-3
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_cabb2715299875::t_580baf019b4a53 277-296
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "55944598f9954434fb19c6b78bc1cb969c66e5dc",
+  "prompts": {},
+  "sessions": {
+    "s_cabb2715299875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a6af2a8-d2cb-4c52-834a-2b6e632d8d65",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
