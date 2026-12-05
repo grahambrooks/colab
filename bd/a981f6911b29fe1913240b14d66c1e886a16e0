@@ -1,0 +1,167 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_ccc57d677f511d 49,140
+Cargo.lock
+  s_6a7400f05901ed::t_69616b89d206c5 559
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_12f26fa3a119ce 66,218-220,243-259,689,840-842,845-847,857-864,869-925,964,969-971,974-975,984-1005,1111,1115-1116,1125-1137,1340
+crates/colab-cli/src/format.rs
+  s_6a7400f05901ed::t_55bebc7f45684c 82-84,119-122,192-194,303-305
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_291c9acf935f61 777-844
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_b066db587fab7c 2499-2663
+crates/colab-core/src/backend.rs
+  s_6a7400f05901ed::t_bef83aabf6f64e 72-94
+crates/colab-core/src/fileops.rs
+  s_6a7400f05901ed::t_c2647ef9d805c3 151
+crates/colab-core/src/find.rs
+  s_6a7400f05901ed::t_ee20782bb67914 206
+crates/colab-core/src/followup.rs
+  s_6a7400f05901ed::t_d6ceb64907f580 82-89
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_ea2bb7a2790d01 31,34
+crates/colab-core/src/near_miss.rs
+  s_6a7400f05901ed::t_2c041dbbdd8d1b 17,38-40,42,50-51,57,59-60,69-75,86-89,158
+crates/colab-core/src/render.rs
+  s_6a7400f05901ed::t_4a8fe2677f4d12 154-158,319-355,372-374,401-406,669
+crates/colab-core/src/report.rs
+  s_6a7400f05901ed::t_c9084b6b195afb 40-50,62-75,111-112,136,159-164,203
+crates/colab-core/src/scoped.rs
+  s_6a7400f05901ed::t_74641f9001b530 102-109
+crates/colab-core/src/transformer.rs
+  s_6a7400f05901ed::t_ad154c1c738789 18-28,38
+crates/colab-core/src/walker.rs
+  s_6a7400f05901ed::t_2fe379d369bbfd 74-75,79-105,338-339,341-342,388-389,391-392
+crates/colab-dsl/src/model.rs
+  s_6a7400f05901ed::t_c0de197c9e3c26 11,92-94,108,112-123,127,168-169,171-177,182
+crates/colab-dsl/tests/corpus.rs
+  s_6a7400f05901ed::t_ad53462ae24d45 159,230-231,242-257
+crates/colab-lang-c/src/patterns.rs
+  s_6a7400f05901ed::t_1a99f636fcdf22 93-100
+crates/colab-lang-c/src/symbols.rs
+  s_6a7400f05901ed::t_9b7ec0c9269926 54-62
+crates/colab-lang-cpp/src/patterns.rs
+  s_6a7400f05901ed::t_1ca31335c2bd9b 92-99
+crates/colab-lang-cpp/src/symbols.rs
+  s_6a7400f05901ed::t_0e6df2d4e0a563 59-67
+crates/colab-lang-csharp/src/patterns.rs
+  s_6a7400f05901ed::t_55ec03fd18eeab 93-100
+crates/colab-lang-csharp/src/symbols.rs
+  s_6a7400f05901ed::t_5ca00434e5e96c 54-62
+crates/colab-lang-go/src/imports.rs
+  s_6a7400f05901ed::t_e2ecac7a4b44c1 228-255
+crates/colab-lang-go/src/patterns.rs
+  s_6a7400f05901ed::t_a83246ec27e8ce 12,44-52,63,96-103,131-172
+crates/colab-lang-go/src/symbols.rs
+  s_6a7400f05901ed::t_4bf3147e94004a 60-68,82-95
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_42838b71f09a37 93-100
+crates/colab-lang-java/src/symbols.rs
+  s_6a7400f05901ed::t_b7f8c0caf08bbb 53-61
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_c2ea67a9a7e906 84-91
+crates/colab-lang-js/src/symbols.rs
+  s_6a7400f05901ed::t_1fa4b416c3b0ed 59-67
+crates/colab-lang-kotlin/src/patterns.rs
+  s_6a7400f05901ed::t_5468e07cca4060 84-91
+crates/colab-lang-kotlin/src/symbols.rs
+  s_6a7400f05901ed::t_6d25b5135520ff 54-62
+crates/colab-lang-php/src/patterns.rs
+  s_6a7400f05901ed::t_e80028a6a15e20 91-98
+crates/colab-lang-php/src/symbols.rs
+  s_6a7400f05901ed::t_66006a9a59e0da 54-62
+crates/colab-lang-python/src/imports.rs
+  s_6a7400f05901ed::t_42d14bbac2b542 70-105
+crates/colab-lang-python/src/patterns.rs
+  s_6a7400f05901ed::t_6e95377b3e9bfe 12,41-68,79,112-119,126-155
+crates/colab-lang-python/src/symbols.rs
+  s_6a7400f05901ed::t_34f5561a6df937 53-61
+crates/colab-lang-ruby/src/patterns.rs
+  s_6a7400f05901ed::t_d68b460e61a39c 84-91
+crates/colab-lang-ruby/src/symbols.rs
+  s_6a7400f05901ed::t_e3e4c3d8c67170 54-62
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_4fdb647da8b631 88-95
+crates/colab-lang-rust/src/symbols.rs
+  s_6a7400f05901ed::t_5cb413ed375247 63-71
+crates/colab-lang-swift/src/patterns.rs
+  s_6a7400f05901ed::t_992cc50668bbfb 87-94
+crates/colab-lang-swift/src/symbols.rs
+  s_6a7400f05901ed::t_59b3103d9615d7 54-62
+crates/colab-lsp-client/Cargo.toml
+  s_6a7400f05901ed::t_1659c6f7f045a4 12
+crates/colab-lsp-client/examples/fake_lsp.rs
+  s_6a7400f05901ed::t_34e65b9fe8dade 23-25,148-165,233-236,244
+crates/colab-lsp-client/src/actions.rs
+  s_6a7400f05901ed::t_d9356ec8c4f0a4 486
+crates/colab-lsp-client/src/diagnostics.rs
+  s_6a7400f05901ed::t_d4d3c9ec755b91 1-171
+crates/colab-lsp-client/src/edit.rs
+  s_6a7400f05901ed::t_7da5a9eb1418b2 236
+crates/colab-lsp-client/src/lib.rs
+  s_6a7400f05901ed::t_8dee33b09d20bb 23
+crates/colab-lsp-client/src/session.rs
+  s_6a7400f05901ed::t_0cb70de76ca687 44-45,77,165-175,334-343
+crates/colab-lsp-client/tests/fake_server.rs
+  s_6a7400f05901ed::t_8e492d81dee895 145-174
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_1d5615e2998a17 629-631,636,646-658,687,699-701,837-847,1310-1346
+crates/colab-mcp/src/tools.rs
+  s_6a7400f05901ed::t_bba2d90101a9c1 23-33,195,199
+crates/colab-rewrite/src/lib.rs
+  s_6a7400f05901ed::t_409f9d2607758e 163-196
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_6e76ea11959516 832-870,885,889-969
+docs/cli.md
+  s_6a7400f05901ed::t_81fc010e1d35c6 24-25,48,51-52,185-231,772
+docs/development-plan.md
+  s_6a7400f05901ed::t_71ae60290f9e0a 836,1032,1034-1037,1040-1041,1043-1061
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_6b32a5d4bdf64e 8-13,15
+docs/dsl.md
+  s_6a7400f05901ed::t_c8045d57c261c9 317-321,477-494
+docs/features.md
+  s_6a7400f05901ed::t_eb7a1683b27ffd 97-100
+examples/conflicts/README.md
+  s_6a7400f05901ed::t_aee694b2757eea 1-27
+examples/conflicts/a.go
+  s_6a7400f05901ed::t_c498b4e4085ed3 1-9
+examples/conflicts/b.go
+  s_6a7400f05901ed::t_8f6817934e1fd2 1-14
+examples/conflicts/check.codemod
+  s_6a7400f05901ed::t_97aa9390b98af3 1-7
+examples/conflicts/fixed.codemod
+  s_6a7400f05901ed::t_1710661577fd30 1-8
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_3fa1bf837ab038 350-368,447-448
+tests/corpus/go/conflicts/expected/a.go
+  s_6a7400f05901ed::t_4c1dbd2cd9dd74 1-9
+tests/corpus/go/conflicts/expected/b.go
+  s_6a7400f05901ed::t_3e7e792b15d3c7 1-14
+tests/corpus/go/conflicts/find.expected
+  s_6a7400f05901ed::t_02027de09382b4 1-10
+tests/corpus/go/conflicts/input/a.go
+  s_6a7400f05901ed::t_5bac25b5a8fa6f 1-9
+tests/corpus/go/conflicts/input/b.go
+  s_6a7400f05901ed::t_521a382dd03dc6 1-14
+tests/corpus/go/conflicts/rules.expected
+  s_6a7400f05901ed::t_bbcf0d7c042278 1-6
+tests/corpus/go/conflicts/script
+  s_6a7400f05901ed::t_b604353ec0bc96 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bda981f6911b29fe1913240b14d66c1e886a16e0",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
