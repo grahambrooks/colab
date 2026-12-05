@@ -1,0 +1,141 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_017b01a6447174 26-27,143-144
+Cargo.lock
+  s_6a7400f05901ed::t_89ae4a141a07dc 381
+crates/colab-cli/Cargo.toml
+  s_6a7400f05901ed::t_69d28548ce2532 33
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_86a106ce3d6ee4 85-87,203-204,331,368-412,734,945-1065,1084,1090,1122,1126,1131-1132,1232,1409,1417-1426,1496-1498
+crates/colab-cli/src/config.rs
+  s_6a7400f05901ed::t_9489b5a80e3051 1-252
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_82ce1155be5012 192-242,248-251,254,262-289,301-311,324
+crates/colab-cli/src/main.rs
+  s_6a7400f05901ed::t_0532d21fa0a3b3 11
+crates/colab-cli/src/packs.rs
+  s_6a7400f05901ed::t_0cfc709d65f80e 1-6,25-62,65-68,153-164
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_665ebc1c16c995 3001-3113
+crates/colab-core/src/report.rs
+  s_6a7400f05901ed::t_c1054e42a70cb3 231-234,238-240
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_daa05b2fae7863 168
+crates/colab-dsl/src/model.rs
+  s_6a7400f05901ed::t_3e5f78891c1016 29-31,43-71,165
+crates/colab-lang-c/src/patterns.rs
+  s_6a7400f05901ed::t_9cfd151198b0b8 31
+crates/colab-lang-cpp/src/patterns.rs
+  s_6a7400f05901ed::t_b5cf3357c985ec 30
+crates/colab-lang-csharp/src/patterns.rs
+  s_6a7400f05901ed::t_5463fe9c99446e 31
+crates/colab-lang-go/src/patterns.rs
+  s_6a7400f05901ed::t_435c54bad1c4c3 25
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_b478a01fd5556a 31
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_9446aefb829858 22
+crates/colab-lang-kotlin/src/patterns.rs
+  s_6a7400f05901ed::t_1fc3f3e08a6179 22
+crates/colab-lang-php/src/patterns.rs
+  s_6a7400f05901ed::t_20b67025fd1524 29
+crates/colab-lang-python/src/patterns.rs
+  s_6a7400f05901ed::t_7036151337a3dd 22-24
+crates/colab-lang-ruby/src/patterns.rs
+  s_6a7400f05901ed::t_e92cef6fda410c 22
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_08e6ad6e8cdb53 34
+crates/colab-lang-swift/src/patterns.rs
+  s_6a7400f05901ed::t_f3b5690fe81ce8 25
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_70c6520a888dbf 51-55,166-231,252-271,284-285,289-297,302-307,313-316,364,372,392,403-404,423-426,443,476-486,539-547,1456,1465,1625-1651,1658
+docs/cli.md
+  s_6a7400f05901ed::t_0a9c18eb2afae9 53,245-290,523-524,526-542,655-656,658-662,665,671,676,686,694-695
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_a337e7c63da843 12,688-722
+docs/development-plan.md
+  s_6a7400f05901ed::t_66559917d2a128 24,33,44-45,71,171-174
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_933715a0750072 62-67
+docs/dsl.md
+  s_6a7400f05901ed::t_695beaed9344fa 234-244,261
+examples/packs/README.md
+  s_6a7400f05901ed::t_a14f02c266968a 5-7,11,24-27,36-38
+examples/packs/go/1.18-modern.codemod
+  s_6a7400f05901ed::t_e358e07070f97a 1-49
+examples/packs/go/README.md
+  s_6a7400f05901ed::t_0a40ded01995cd 1-41
+examples/packs/java/8-to-21.codemod
+  s_6a7400f05901ed::t_3ae0df88478c58 1,3-6,8-27
+examples/packs/java/README.md
+  s_6a7400f05901ed::t_313c21444df983 1-38
+examples/packs/js/README.md
+  s_6a7400f05901ed::t_f0cb0c60463578 1-39
+examples/packs/js/esm.codemod
+  s_6a7400f05901ed::t_50f30be7add84b 1-20
+examples/packs/python/3.12-typing.codemod
+  s_6a7400f05901ed::t_dd2e8ab9a37695 1-19
+examples/packs/python/README.md
+  s_6a7400f05901ed::t_98e8778a44df41 1-37
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_bdab97b7e5699b 186-188,417-438
+tests/corpus/go/modern_1_18/expected/go.mod
+  s_6a7400f05901ed::t_339b955fefb09d 1-3
+tests/corpus/go/modern_1_18/expected/main.go
+  s_6a7400f05901ed::t_a5ad11aa8b4c95 1-27
+tests/corpus/go/modern_1_18/find.expected
+  s_6a7400f05901ed::t_3d3874df282873 1-18
+tests/corpus/go/modern_1_18/input/go.mod
+  s_6a7400f05901ed::t_d0065e90dce224 1-3
+tests/corpus/go/modern_1_18/input/main.go
+  s_6a7400f05901ed::t_b8537dee2ada8d 1-26
+tests/corpus/go/modern_1_18/rules.expected
+  s_6a7400f05901ed::t_1b0655bc5024a5 1-8
+tests/corpus/go/modern_1_18/script
+  s_6a7400f05901ed::t_fe0b22d67c58ce 1-49
+tests/corpus/java/modern_21/expected/Boxes.java
+  s_6a7400f05901ed::t_ede65b55764ec6 1-39
+tests/corpus/java/modern_21/find.expected
+  s_6a7400f05901ed::t_59bae3985092bb 1-23
+tests/corpus/java/modern_21/input/Boxes.java
+  s_6a7400f05901ed::t_50c01c8dc2ae9c 1-39
+tests/corpus/java/modern_21/rules.expected
+  s_6a7400f05901ed::t_51606eeff9f80e 1-10
+tests/corpus/java/modern_21/script
+  s_6a7400f05901ed::t_4b8d3f85944f26 1-28
+tests/corpus/js/esm/expected/server.js
+  s_6a7400f05901ed::t_06d1b64107d7d3 1-23
+tests/corpus/js/esm/find.expected
+  s_6a7400f05901ed::t_740e17cd29f766 1-17
+tests/corpus/js/esm/input/server.js
+  s_6a7400f05901ed::t_0eb708df0b4e85 1-23
+tests/corpus/js/esm/rules.expected
+  s_6a7400f05901ed::t_c357532193ab98 1-3
+tests/corpus/js/esm/script
+  s_6a7400f05901ed::t_56eff396015c25 1-20
+tests/corpus/python/typing_3_12/expected/app.py
+  s_6a7400f05901ed::t_936242306c2d45 1-19
+tests/corpus/python/typing_3_12/find.expected
+  s_6a7400f05901ed::t_f9bd2f2e3454ea 1-23
+tests/corpus/python/typing_3_12/input/app.py
+  s_6a7400f05901ed::t_63867dd2eb11df 1-19
+tests/corpus/python/typing_3_12/rules.expected
+  s_6a7400f05901ed::t_a7f9be4e618442 1-11
+tests/corpus/python/typing_3_12/script
+  s_6a7400f05901ed::t_8fa55cacbc72f6 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5cd463f7a3012b3b01587e6cc825569029dcc93b",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
