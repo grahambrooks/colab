@@ -1,0 +1,27 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_a186baa282e80f 161
+crates/colab-core/src/near_miss.rs
+  s_6a7400f05901ed::t_6cebfc00de3992 71-74,79,236-250
+crates/colab-core/src/report.rs
+  s_6a7400f05901ed::t_6d9ee23e7fbe88 154-156,244-249
+docs/development-plan.md
+  s_6a7400f05901ed::t_b7f45d8683f722 33,44-50,85-87,99-231,278-279
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_1cff27dd131650 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3498cad46c1db153c4eb67ccb34293db3bca6293",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
