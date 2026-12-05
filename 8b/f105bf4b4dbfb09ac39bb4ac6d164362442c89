@@ -1,0 +1,51 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_a83bedab8875cb 177
+crates/colab-cli/tests/workflows.rs
+  s_6a7400f05901ed::t_51f48826543526 1784-1814
+crates/colab-core/src/backend.rs
+  s_6a7400f05901ed::t_1f16fbd1227090 92,187-198
+crates/colab-core/src/followup.rs
+  s_6a7400f05901ed::t_35d48e301123ea 87
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_1ab371cd2575b7 34-35
+crates/colab-core/src/prose.rs
+  s_6a7400f05901ed::t_76c988a609eaeb 99
+crates/colab-core/src/scoped.rs
+  s_6a7400f05901ed::t_48354448fe1e4a 127
+crates/colab-dsl/src/model.rs
+  s_6a7400f05901ed::t_774940b2169039 444-450,507-508,512,516-532,619
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_e66bf3b6d34934 49-65
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_002be65b0ca26e 155-171
+crates/colab-rewrite/src/declarations.rs
+  s_6a7400f05901ed::t_4029b8575c279a 45-46,48-49
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_eba8f41e691fe6 192-243,476-479,526-528,531,536-540
+crates/colab-rewrite/src/pattern/rule.rs
+  s_6a7400f05901ed::t_4c6d7ec44ddb84 251,273
+docs/cli.md
+  s_6a7400f05901ed::t_a5bb5a1add3a2e 271
+docs/development-plan.md
+  s_6a7400f05901ed::t_2af85236df81eb 157
+docs/dsl.md
+  s_6a7400f05901ed::t_55369955031eae 207-208
+llms-full.txt
+  s_6a7400f05901ed::t_4bb9c65bd14389 216-217,1562
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8bf105bf4b4dbfb09ac39bb4ac6d164362442c89",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
