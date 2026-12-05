@@ -1,0 +1,37 @@
+Cargo.lock
+  s_6a7400f05901ed::t_9182139a86aba8 575-576,583
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_29f82f1dbdd544 1,3-4,24-26,29-33,35-40
+crates/colab-backends/tests/go_parser.rs
+  s_6a7400f05901ed::t_558a6e37e7eba0 87
+crates/colab-backends/tests/python_parser.rs
+  s_6a7400f05901ed::t_528ccff08ab057 88
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_f579244f92e111 23-26,164,166
+crates/colab-parse-go/src/parser.rs
+  s_6a7400f05901ed::t_4c26ee1446d594 228-260,1870,1890
+crates/colab-rewrite/Cargo.toml
+  s_6a7400f05901ed::t_611b691666fd8c 19,21-23,25-26
+crates/colab-rewrite/src/declarations.rs
+  s_6a7400f05901ed::t_8d3ebcfe827548 204-205,210-212,217,229-231
+crates/colab-rewrite/src/parse_cache.rs
+  s_6a7400f05901ed::t_4e163b573b42a3 260,262-263,266,269,272
+crates/colab-rewrite/src/pattern/tests.rs
+  s_6a7400f05901ed::t_cc062e54dea2ba 68,82-91,94,712,983,1012
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "00b20107b75d6bf78e73b83213bef66c458f2787",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
