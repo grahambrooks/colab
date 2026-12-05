@@ -1,0 +1,25 @@
+crates/colab-cli/src/hook.rs
+  s_6a7400f05901ed::t_c86d2ebee00d6c 18-22,91-100,105-220,396-458
+docs/cli.md
+  s_6a7400f05901ed::t_889f1453c868b0 614-624
+docs/development-plan.md
+  s_6a7400f05901ed::t_8e0ea8ca4f1b0c 160
+llms-full.txt
+  s_6a7400f05901ed::t_81d8f1c86f9b12 1984-1994
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a5f88b6710f1f7372459421d24aa83d1f662bff4",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
