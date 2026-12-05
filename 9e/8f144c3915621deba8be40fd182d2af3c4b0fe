@@ -1,0 +1,43 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_99e5a20a94581b 91
+Cargo.lock
+  s_6a7400f05901ed::t_db32592b0ff984 305,583-591
+Cargo.toml
+  s_6a7400f05901ed::t_34c859343eb088 26,64
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_b602334cbbf208 35-36
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_521f31dfdd54eb 1-22
+crates/colab-backends/tests/properties.rs
+  s_6a7400f05901ed::t_c25af4b4051886 38-39
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_93df51927d050b 1-173
+crates/colab-syntax/Cargo.toml
+  s_6a7400f05901ed::t_b292927566c51a 1-26
+crates/colab-syntax/src/builder.rs
+  s_6a7400f05901ed::t_52fb43a3595c23 1-179
+crates/colab-syntax/src/from_tree_sitter.rs
+  s_6a7400f05901ed::t_a1f5eba2cc1af3 1-91
+crates/colab-syntax/src/lib.rs
+  s_6a7400f05901ed::t_020fa5db72e156 1-375
+crates/colab-syntax/src/tests.rs
+  s_6a7400f05901ed::t_478ea16487fed6 1-241
+docs/development-plan.md
+  s_6a7400f05901ed::t_60ffc3787dd885 346-356
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9e8f144c3915621deba8be40fd182d2af3c4b0fe",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
