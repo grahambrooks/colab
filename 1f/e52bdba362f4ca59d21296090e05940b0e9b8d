@@ -1,0 +1,23 @@
+crates/colab-cli/src/hook.rs
+  s_6a7400f05901ed::t_e15ace5b9c955e 120-135,188-200,496-536
+crates/colab-cli/tests/fixtures/edits.expected
+  s_6a7400f05901ed::t_047423705fd2b4 1-60
+crates/colab-cli/tests/fixtures/edits.jsonl
+  s_6a7400f05901ed::t_22de8a252aaee7 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1fe52bdba362f4ca59d21296090e05940b0e9b8d",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
