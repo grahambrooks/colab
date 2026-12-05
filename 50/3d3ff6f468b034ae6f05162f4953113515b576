@@ -1,0 +1,71 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_63d769cc24c6f1 91,101,122
+Cargo.lock
+  s_6a7400f05901ed::t_a8e401d24e225b 279,422,424,568-574
+Cargo.toml
+  s_6a7400f05901ed::t_9589a82e16fa15 34,81
+README.md
+  s_6a7400f05901ed::t_af112ae3438cbb 344
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_5cb1a7c7a34d9e 48
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_6aa55c9cee4f2d 42
+crates/colab-backends/tests/kotlin_parser.rs
+  s_6a7400f05901ed::t_f493d0311bf7fe 1-164
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_c802910cb0ed78 24-28,158
+crates/colab-lang-kotlin/Cargo.toml
+  s_6a7400f05901ed::t_244cc88171a915 9,14-15
+crates/colab-lang-kotlin/src/calls.rs
+  s_6a7400f05901ed::t_684e8cac8486f4 16-19
+crates/colab-lang-kotlin/src/imports.rs
+  s_6a7400f05901ed::t_0e46aadf7bda57 18,21-22,27-29,32,36-37,42,47,50-53,95,100,149,155,190,202,204-205,209
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_6cca402b932db0 30-32,38-42,125
+crates/colab-lang-kotlin/src/packages.rs
+  s_6a7400f05901ed::t_1aab858abbc0d9 50-52,55-63,66-71,74-80
+crates/colab-lang-kotlin/src/patterns.rs
+  s_6a7400f05901ed::t_76b0eab33ccb74 14,23-26
+crates/colab-parse-kotlin/Cargo.toml
+  s_6a7400f05901ed::t_fdb6f567b4b61f 1-15
+crates/colab-parse-kotlin/src/lexer.rs
+  s_6a7400f05901ed::t_3c3b2b64381532 1-477
+crates/colab-parse-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_fd9d54b3b534da 1-254
+crates/colab-parse-kotlin/src/names.rs
+  s_6a7400f05901ed::t_ceb67db68c09ae 1-277
+crates/colab-parse-kotlin/src/parser.rs
+  s_6a7400f05901ed::t_8747474636cf14 1-733
+crates/colab-parse-kotlin/src/parser/decl.rs
+  s_6a7400f05901ed::t_7815e0b0a2e001 1-727
+crates/colab-parse-kotlin/src/parser/expr.rs
+  s_6a7400f05901ed::t_1a12990b0c9194 1-830
+crates/colab-parse-kotlin/src/parser/types.rs
+  s_6a7400f05901ed::t_30e423088e20b4 1-274
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_0f090840e58997 70-78,197-200,206,208-215,222,349,368
+docs/architecture.md
+  s_6a7400f05901ed::t_56530f3475b63b 57-58
+docs/development-plan.md
+  s_6a7400f05901ed::t_d8738033552dc6 784-808
+docs/features.md
+  s_6a7400f05901ed::t_a4fed36e4a86ad 667-671
+llms-full.txt
+  s_6a7400f05901ed::t_6f9da3379a4496 3667-3671,4794
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "503d3ff6f468b034ae6f05162f4953113515b576",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
