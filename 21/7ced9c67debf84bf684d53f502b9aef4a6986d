@@ -1,0 +1,67 @@
+crates/colab-backends/tests/generalize.rs
+  s_6a7400f05901ed::t_58f2cb9e35da0c 1-2,6-17,20-38,43-52,58,64-72,77-110,113-124,126-127,131,145
+crates/colab-cli/src/hook.rs
+  s_6a7400f05901ed::t_5c29540731078a 121-140,145-150,156-175,178-187,208-212,217,224,230-268,533-544
+crates/colab-core/src/backend.rs
+  s_6a7400f05901ed::t_8e992d58e8333e 343
+crates/colab-lang-c/src/lib.rs
+  s_6a7400f05901ed::t_3872e5f235cd03 122
+crates/colab-lang-cpp/src/lib.rs
+  s_6a7400f05901ed::t_f60f4a249ec331 133
+crates/colab-lang-csharp/src/lib.rs
+  s_6a7400f05901ed::t_a96da91b691371 133
+crates/colab-lang-go/src/lib.rs
+  s_6a7400f05901ed::t_f9f729c8b86da5 142
+crates/colab-lang-java/src/lib.rs
+  s_6a7400f05901ed::t_de8b2fefbc4e63 128
+crates/colab-lang-js/src/lib.rs
+  s_6a7400f05901ed::t_8b84b47c40205a 131
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_f27799ecb66f71 130
+crates/colab-lang-php/src/lib.rs
+  s_6a7400f05901ed::t_58c26782a3503c 126
+crates/colab-lang-python/src/lib.rs
+  s_6a7400f05901ed::t_c3e1863a8dcaba 116
+crates/colab-lang-ruby/src/lib.rs
+  s_6a7400f05901ed::t_33acc5023e087d 123
+crates/colab-lang-rust/src/lib.rs
+  s_6a7400f05901ed::t_617fb632fac1ab 133
+crates/colab-lang-swift/src/lib.rs
+  s_6a7400f05901ed::t_9296bdf8451ad4 124
+crates/colab-lang-ts/src/lib.rs
+  s_6a7400f05901ed::t_570675add385d0 133
+crates/colab-lang-tsx/src/lib.rs
+  s_6a7400f05901ed::t_d5dbec643a3a8a 118
+crates/colab-mcp/src/rules.rs
+  s_6a7400f05901ed::t_42ce90f815206a 388-393,395,397-404,406,408-409,412,414-415
+crates/colab-rewrite/src/generalize.rs
+  s_6a7400f05901ed::t_3c92185a390423 47-261,283-287,366-369
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_e8da51a240f539 240
+docs/cli.md
+  s_6a7400f05901ed::t_645d00aed41bff 619-628
+docs/development-plan.md
+  s_6a7400f05901ed::t_84668f027012d5 160
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_b956c2cbc055fc 62
+docs/dsl.md
+  s_6a7400f05901ed::t_7557f0a163a8af 228-234
+llms-full.txt
+  s_6a7400f05901ed::t_fb8b60f2e2ead5 237-243,1995-2004
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "217ced9c67debf84bf684d53f502b9aef4a6986d",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
