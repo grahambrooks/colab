@@ -1,0 +1,23 @@
+crates/colab-parse-go/src/lib.rs
+  s_6a7400f05901ed::t_5377684d5b81b8 79-81,100-123,126-162
+crates/colab-parse-python/src/lib.rs
+  s_6a7400f05901ed::t_486a7446c39f18 80-86,105-130,133-169
+docs/development-plan.md
+  s_6a7400f05901ed::t_6fc47d69df03ec 643-646
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6622e693bae7a5125723912d8558d982819ce7df",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
