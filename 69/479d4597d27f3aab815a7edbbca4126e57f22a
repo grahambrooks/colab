@@ -1,0 +1,45 @@
+docs/development-plan.md
+  s_6a7400f05901ed::t_c1287b2d92b4fb 72
+evals/results.md
+  s_6a7400f05901ed::t_81650e39843008 9,11,13,15-17
+evals/tasks/repo-conventions-fix/colab.sh
+  s_6a7400f05901ed::t_d3429db5637c5a 1
+evals/tasks/repo-conventions-fix/expected/src/app/models.py
+  s_6a7400f05901ed::t_d8073546ecd213 1-13
+evals/tasks/repo-conventions-fix/expected/src/app/service.py
+  s_6a7400f05901ed::t_5c20aa9fb0d67a 1-17
+evals/tasks/repo-conventions-fix/expected/tests/test_service.py
+  s_6a7400f05901ed::t_77ab6d2d034b01 1-14
+evals/tasks/repo-conventions-fix/input/.colab/packs/house.codemod
+  s_6a7400f05901ed::t_8126cd431c2ad3 1-5
+evals/tasks/repo-conventions-fix/input/colab.toml
+  s_6a7400f05901ed::t_cef774c44d84e6 1-8
+evals/tasks/repo-conventions-fix/input/src/app/models.py
+  s_6a7400f05901ed::t_49dd2ab304d315 1-13
+evals/tasks/repo-conventions-fix/input/src/app/service.py
+  s_6a7400f05901ed::t_0eb4b2dc4ad34a 1-17
+evals/tasks/repo-conventions-fix/input/tests/test_service.py
+  s_6a7400f05901ed::t_11b97faf68b80e 1-14
+evals/tasks/repo-conventions-fix/input/vendor/compat.py
+  s_6a7400f05901ed::t_2cfb53b3834c96 1-6
+evals/tasks/repo-conventions-fix/meta
+  s_6a7400f05901ed::t_c431d2c4647134 1
+evals/tasks/repo-conventions-fix/task.md
+  s_6a7400f05901ed::t_a0f7a0b5f72995 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "69479d4597d27f3aab815a7edbbca4126e57f22a",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
