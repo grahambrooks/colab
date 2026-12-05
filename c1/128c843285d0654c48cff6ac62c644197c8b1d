@@ -1,0 +1,19 @@
+crates/colab-lang-markdown/src/section.rs
+  s_6a7400f05901ed::t_5a1e8c3e452fd0 182-192,206-212,230-252,394-421
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c1128c843285d0654c48cff6ac62c644197c8b1d",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
