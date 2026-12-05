@@ -1,0 +1,69 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_8474bbc38dfe0d 161
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_1cc6cc72176262 247-255,739-747,975-1020,1314,1322-1324,1405,1459,2431,2447,2497,2532
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_3e629fd7d7a4d9 3768-3861
+crates/colab-core/src/constraint.rs
+  s_6a7400f05901ed::t_dfff817498ed0a 86-91,137-146,456
+crates/colab-core/src/find.rs
+  s_6a7400f05901ed::t_3d049c0f863395 106-114
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_4ebe86316027d9 21
+crates/colab-core/src/near_miss.rs
+  s_6a7400f05901ed::t_1c48648d6e2421 88-105,107-119,121
+crates/colab-core/src/semantic.rs
+  s_6a7400f05901ed::t_a555f606614487 1-148
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_4bedae693ae38c 83-84,241-242
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_54f508d226a885 182,1412-1446
+crates/colab-dsl/src/model.rs
+  s_6a7400f05901ed::t_35cf2ddf306e06 33-35,224-229,297-304
+crates/colab-lsp-client/examples/fake_lsp.rs
+  s_6a7400f05901ed::t_8e884812d7b06d 26-31,204-205,365-424
+crates/colab-lsp-client/src/lib.rs
+  s_6a7400f05901ed::t_bf2588272f7ecf 30
+crates/colab-lsp-client/src/semantic.rs
+  s_6a7400f05901ed::t_7fca56cf113922 1-437
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_e8927b77f08d35 590,595-602,604,1025-1037
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_3e70db3d2161a3 455-458,1346-1350,1577-1583,1648-1660
+docs/cli.md
+  s_6a7400f05901ed::t_495b15e106a1c0 51
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_efb25e8739f7f3 899-917
+docs/development-plan.md
+  s_6a7400f05901ed::t_00467bcc83d538 33,45-47,183
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_4427247a57e773 62
+docs/dsl.md
+  s_6a7400f05901ed::t_050265e66c2b1b 41-42,335-336,389-438,963
+examples/patterns/README.md
+  s_6a7400f05901ed::t_b83e91867aead5 43-46,63
+examples/patterns/rust-semantic/Cargo.toml
+  s_6a7400f05901ed::t_9cde1095b1c0aa 1-9
+examples/patterns/rust-semantic/semantic.codemod
+  s_6a7400f05901ed::t_0afe47ca62fd4a 1-11
+examples/patterns/rust-semantic/src/main.rs
+  s_6a7400f05901ed::t_ce83aa3550e015 1-15
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_bcd835ca1ee555 197-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1a63779700393a59df2fe0ac96c0f04ba57a6a83",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
