@@ -1,0 +1,31 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_64ba011a48cae6 196
+Cargo.toml
+  s_6a7400f05901ed::t_ba7df0a8f62edb 88
+THIRD-PARTY-LICENSES.txt
+  s_6a7400f05901ed::t_211c925b4edad1 12-171
+crates/colab-cli/Cargo.toml
+  s_6a7400f05901ed::t_bf338c26fc962d 39
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_51d3d6c56a91c9 227,1300,1319-1326,1392-1395
+crates/colab-cli/src/main.rs
+  s_6a7400f05901ed::t_f778fd85d992e0 38,41
+crates/colab-core/src/semantic.rs
+  s_6a7400f05901ed::t_21c84ff55b8744 83-86,88-95,139-151
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2d038738b95b92194c5bedf64feaf57430ff1d52",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
