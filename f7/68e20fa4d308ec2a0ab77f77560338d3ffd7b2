@@ -1,0 +1,35 @@
+crates/colab-cli/src/baseline.rs
+  s_6a7400f05901ed::t_a426d468361c9d 1-214
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_18c90ab5449cd6 292-297,703-706,1200-1226,1244,1431-1433,1490-1494,1498-1506,1514-1517,1531-1538
+crates/colab-cli/src/git.rs
+  s_6a7400f05901ed::t_f529d4ae88ad52 229-245
+crates/colab-cli/src/main.rs
+  s_6a7400f05901ed::t_c9d0862079fdf4 10
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_547f73689e181c 3698-3752
+docs/cli.md
+  s_6a7400f05901ed::t_ba47b833dab286 50,301-325
+docs/development-plan.md
+  s_6a7400f05901ed::t_8ee8675ed6bf98 107
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_3d86f7b86fed76 62
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_c80baf59a5275b 471
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f768e20fa4d308ec2a0ab77f77560338d3ffd7b2",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
