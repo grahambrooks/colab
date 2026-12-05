@@ -1,0 +1,21 @@
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_fc258715b06d29 47-49,185-188
+docs/development-plan.md
+  s_6a7400f05901ed::t_3fd6106b98ecb6 1003-1021
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "73702dbd3b299680c1d2ac04e25e7e4a259e9f17",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
