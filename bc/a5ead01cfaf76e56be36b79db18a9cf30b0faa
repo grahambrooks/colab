@@ -1,0 +1,83 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_f0ccfd2b9e83d0 89,94,154
+crates/colab-backends/tests/contracts.rs
+  s_6a7400f05901ed::t_29061977ae9f3f 57-68,70,90,94
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_e5d85c7e00cdd9 114-116,268-273,653,919-920,922-929
+crates/colab-cli/src/markdown.rs
+  s_6a7400f05901ed::t_94acdebcf95c66 206-345
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_82c00b7fe5d549 2823-2890
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_7bae5f9d226c1a 142,149-150
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_b80ba19c019dfc 30-58,739-750
+crates/colab-lang-markdown/src/check.rs
+  s_6a7400f05901ed::t_4c463e3cd29d49 1-218
+crates/colab-lang-markdown/src/lib.rs
+  s_6a7400f05901ed::t_0f159b7710d092 5-7,10-11,27,29-30,33,45-76,121-170,269-292
+crates/colab-lang-markdown/src/link.rs
+  s_6a7400f05901ed::t_27e6d6eed93ab0 1-301
+crates/colab-lang-markdown/src/list.rs
+  s_6a7400f05901ed::t_52d84c07b68487 1-303
+crates/colab-lang-markdown/src/outline.rs
+  s_6a7400f05901ed::t_7138279167496a 50-84,375-393
+crates/colab-lang-markdown/src/section.rs
+  s_6a7400f05901ed::t_50308e227f2118 354
+crates/colab-lang-markdown/src/table.rs
+  s_6a7400f05901ed::t_227f3d253aaacd 1-576
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_63f1317c35f921 522-525,553-554
+crates/colab-mcp/src/tools.rs
+  s_6a7400f05901ed::t_83b4d5025f1a62 253-268
+crates/colab-mcp/src/workflows.rs
+  s_6a7400f05901ed::t_2a229717541328 14-15,21-24,27-28,119-153,163-188
+docs/architecture.md
+  s_6a7400f05901ed::t_38c55dbab3b207 9-11
+docs/cli.md
+  s_6a7400f05901ed::t_394ae78918b858 717-719,812-833
+docs/development-plan.md
+  s_6a7400f05901ed::t_1cd9e713d06e79 141-152,298-300
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_31d654d2501df0 52-54,58-65
+docs/dsl.md
+  s_6a7400f05901ed::t_32ea3e0f69d4ea 18,147
+docs/features.md
+  s_6a7400f05901ed::t_72260f697eb309 6-7,75-77,86,656-728
+examples/markdown/README.md
+  s_6a7400f05901ed::t_f8432e17e19d62 30-42
+examples/markdown/manual.md
+  s_6a7400f05901ed::t_9a232548f5b8ee 1-5
+examples/markdown/notes.md
+  s_6a7400f05901ed::t_781d411ee73d02 1-27
+examples/markdown/rows.codemod
+  s_6a7400f05901ed::t_518395f92ae107 1-19
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_a129060bf37e33 56
+tests/corpus/markdown/rows_items_links/expected/docs/notes.md
+  s_6a7400f05901ed::t_9d2fe313e5daae 1-26
+tests/corpus/markdown/rows_items_links/find.expected
+  s_6a7400f05901ed::t_b73cd578d8da9a 1-9
+tests/corpus/markdown/rows_items_links/input/docs/notes.md
+  s_6a7400f05901ed::t_7681fdf2d1eb1f 1-27
+tests/corpus/markdown/rows_items_links/rules.expected
+  s_6a7400f05901ed::t_290463d652c39a 1-8
+tests/corpus/markdown/rows_items_links/script
+  s_6a7400f05901ed::t_c49dd2939fb0f5 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bca5ead01cfaf76e56be36b79db18a9cf30b0faa",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
