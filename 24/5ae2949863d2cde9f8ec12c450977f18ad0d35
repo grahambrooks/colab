@@ -1,0 +1,49 @@
+.colab/packs/hygiene.codemod
+  s_6a7400f05901ed::t_33b342d4cc0243 1-13
+.colab/packs/hygiene.tests/keeps-tests-and-other-trees/input/crates/x/src/lib.rs
+  s_6a7400f05901ed::t_f8febfc27045d8 1-12
+.colab/packs/hygiene.tests/keeps-tests-and-other-trees/input/examples/demo.rs
+  s_6a7400f05901ed::t_3cc19bdb3c498a 1-3
+.colab/packs/hygiene.tests/removes-a-dbg/expected/crates/x/src/lib.rs
+  s_6a7400f05901ed::t_bd467e92242bc9 1-4
+.colab/packs/hygiene.tests/removes-a-dbg/input/crates/x/src/lib.rs
+  s_6a7400f05901ed::t_c7ef9c822e3948 1-6
+.github/workflows/ci.yml
+  s_6a7400f05901ed::t_938cf74eb603ab 36-38
+CLAUDE.md
+  s_6a7400f05901ed::t_5da45287f32213 29,66
+colab.toml
+  s_6a7400f05901ed::t_526cf71734af08 1-7
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_b34c9829d73e0b 70,142-144,1032
+crates/colab-cli/src/main.rs
+  s_6a7400f05901ed::t_d7e1fd9d6723e4 20
+crates/colab-cli/src/pack_test.rs
+  s_6a7400f05901ed::t_8564fff72724d2 1-559
+crates/colab-cli/src/packs.rs
+  s_6a7400f05901ed::t_f2df0555c47f1e 92
+docs/cli.md
+  s_6a7400f05901ed::t_0b4f16cb8249c3 383-416,1148
+docs/development-plan.md
+  s_6a7400f05901ed::t_af242c0c23d457 103
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_2622578badc2c1 62
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_53636baae35d68 493-500
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "245ae2949863d2cde9f8ec12c450977f18ad0d35",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
