@@ -1,0 +1,51 @@
+CLAUDE.md
+  s_cabb2715299875::t_ac867efdd14d23 27-30,61-62
+crates/colab-cli/src/cli.rs
+  s_cabb2715299875::t_443c39614da418 98-104,353,356,393-399,589-594,606-608,632,1347,1355,1360-1368,1378,1394-1398,1406,1452,1488-1496,1502,1504,1509,1527-1533,1545,1643
+crates/colab-cli/src/lsp_commands.rs
+  s_cabb2715299875::t_4f76797b1ac9e0 1-776
+crates/colab-cli/src/main.rs
+  s_cabb2715299875::t_1c6996ffe68b24 16
+crates/colab-cli/tests/cli.rs
+  s_cabb2715299875::t_2ff52865c8dc85 2165-2498
+crates/colab-lsp-client/examples/fake_lsp.rs
+  s_cabb2715299875::t_69de6156fc0ff9 15-22,172-180,217-418
+crates/colab-lsp-client/src/actions.rs
+  s_cabb2715299875::t_d0cba71ffda7d4 1-690
+crates/colab-lsp-client/src/lib.rs
+  s_cabb2715299875::t_c275b0126534b0 22,88,215
+crates/colab-lsp-client/src/session.rs
+  s_cabb2715299875::t_c5fe9e4f1bb43e 38-43,73-74,97-98,104-118,139-174,347-359
+crates/colab-mcp/src/lib.rs
+  s_cabb2715299875::t_95b1e8f7d70b75 95-138,168,175-179,184,220-228,247-252,259-264,275-277,374-383,399,404,414,431,1676-1729
+docs/cli.md
+  s_cabb2715299875::t_c74ce6579e268a 250,305,338-425,652-659
+docs/development-plan.md
+  s_cabb2715299875::t_356b803e4a8f1b 87-88,830,832,834,920,963-983
+docs/features.md
+  s_cabb2715299875::t_0123286a6e9f58 344-364
+examples/lsp-actions/Cargo.toml
+  s_cabb2715299875::t_3ad6de6dd5a12f 1-6
+examples/lsp-actions/README.md
+  s_cabb2715299875::t_e18b034f1aa1ef 1-34
+examples/lsp-actions/src/main.rs
+  s_cabb2715299875::t_c96ab88686e514 1-21
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_cabb2715299875::t_2c9795771abc3e 277-299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "009c8817e0f0134beb9341f52f7ee4af05dfca43",
+  "prompts": {},
+  "sessions": {
+    "s_cabb2715299875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a6af2a8-d2cb-4c52-834a-2b6e632d8d65",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
