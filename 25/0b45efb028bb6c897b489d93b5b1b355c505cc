@@ -1,0 +1,53 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_7f1c171c7ab390 93,104
+crates/colab-backends/tests/generalize.rs
+  s_6a7400f05901ed::t_d692c1ee32c104 238-240
+crates/colab-backends/tests/properties.rs
+  s_6a7400f05901ed::t_2b965b978150ea 229,234-238
+crates/colab-lang-swift/src/calls.rs
+  s_6a7400f05901ed::t_b3cbdc59c2e24a 3-7,9-11,20-21,77-94
+crates/colab-lang-swift/src/lib.rs
+  s_6a7400f05901ed::t_299926cdc54093 35-36
+crates/colab-parse-swift/src/names.rs
+  s_6a7400f05901ed::t_380d99bd513d5e 1-8,156,378,382,398,406
+crates/colab-parse-swift/src/parser/expr.rs
+  s_6a7400f05901ed::t_3cd394cf5de00b 266-270,276-277,283-285,291,294-295,298,308-312,315,317-323,326-328,389,391-396,398,403-405,408,413,416-417,419,424,426,647-649,776,781
+crates/colab-rewrite/src/generalize.rs
+  s_6a7400f05901ed::t_ffcfca0e1c99de 404-405
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_c6f3a933e6e008 57-58
+docs/features.md
+  s_6a7400f05901ed::t_ead99e55d78bb7 697-711,730-732
+llms-full.txt
+  s_6a7400f05901ed::t_1daf476c3533eb 3697-3711,3730-3732
+tests/corpus/swift/call_shape/expected/Shape.swift
+  s_6a7400f05901ed::t_6522d2536d0876 1-6
+tests/corpus/swift/call_shape/find.expected
+  s_6a7400f05901ed::t_526847cfc50908 1-2
+tests/corpus/swift/call_shape/input/Shape.swift
+  s_6a7400f05901ed::t_ea63222068e01a 1-6
+tests/corpus/swift/call_shape/rules.expected
+  s_6a7400f05901ed::t_615ab550559f41 1-2
+tests/corpus/swift/call_shape/script
+  s_6a7400f05901ed::t_0824dd7b3ab651 1-7
+tests/parsers/swift.diffs
+  s_6a7400f05901ed::t_4839aa4e729016 4-18,25-33
+tests/samples/summary.txt
+  s_6a7400f05901ed::t_c515fdef78b737 16,35-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "250b45efb028bb6c897b489d93b5b1b355c505cc",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
