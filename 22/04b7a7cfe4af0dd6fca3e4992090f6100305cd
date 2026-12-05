@@ -1,0 +1,71 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_228ec3a7f7ed11 91
+Cargo.lock
+  s_6a7400f05901ed::t_d173062a9f13a0 305,576
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_284b4c18b0c93d 35-36,38
+crates/colab-backends/tests/properties.rs
+  s_6a7400f05901ed::t_a9ed829cc0911a 36-40,153-195,393,431,437,484,492-493,499,502-503
+crates/colab-lang-c/src/lib.rs
+  s_6a7400f05901ed::t_a78f558dbb224d 26
+crates/colab-lang-cpp/src/lib.rs
+  s_6a7400f05901ed::t_0b1a852387db57 29
+crates/colab-lang-csharp/src/lib.rs
+  s_6a7400f05901ed::t_075090c38970f3 24
+crates/colab-lang-go/src/lib.rs
+  s_6a7400f05901ed::t_e121b3e9560257 19
+crates/colab-lang-java/src/lib.rs
+  s_6a7400f05901ed::t_1ad6c86d5d0953 20
+crates/colab-lang-js/src/lib.rs
+  s_6a7400f05901ed::t_12fc9d78e91ca1 26
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_8c3db6e3ffcd8e 22
+crates/colab-lang-php/src/lib.rs
+  s_6a7400f05901ed::t_563f36f54ce6ab 23
+crates/colab-lang-python/src/lib.rs
+  s_6a7400f05901ed::t_c476da0ffa6c4e 19
+crates/colab-lang-ruby/src/lib.rs
+  s_6a7400f05901ed::t_9415dbf831c000 23
+crates/colab-lang-rust/src/lib.rs
+  s_6a7400f05901ed::t_0005989547399b 23
+crates/colab-lang-swift/src/lib.rs
+  s_6a7400f05901ed::t_1f7882b99958e8 23
+crates/colab-lang-ts/src/lib.rs
+  s_6a7400f05901ed::t_8675435e118994 37
+crates/colab-lang-tsx/src/lib.rs
+  s_6a7400f05901ed::t_e66fb28314f2be 21
+crates/colab-rewrite/Cargo.toml
+  s_6a7400f05901ed::t_24c83b4d1c398a 15
+crates/colab-rewrite/src/lib.rs
+  s_6a7400f05901ed::t_8184815f60db7b 33
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_ff33d411fdc04d 8-9,11,166-167,169
+crates/colab-rewrite/src/syntax.rs
+  s_6a7400f05901ed::t_3c1d7abc3ee964 1-57
+crates/colab-syntax/src/fragment.rs
+  s_6a7400f05901ed::t_a1cc189cce58cb 1-266
+crates/colab-syntax/src/lib.rs
+  s_6a7400f05901ed::t_32003400e6a993 21
+crates/colab-syntax/src/pattern_tests.rs
+  s_6a7400f05901ed::t_fbf4a6204658ea 81-149
+docs/development-plan.md
+  s_6a7400f05901ed::t_f55c3fc0cdba0d 368-380
+tests/samples/summary.txt
+  s_6a7400f05901ed::t_267b5107b7012a 5-19,23,25,28,31,34,37,39,41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2204b7a7cfe4af0dd6fca3e4992090f6100305cd",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
