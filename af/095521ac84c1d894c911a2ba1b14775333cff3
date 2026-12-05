@@ -1,0 +1,25 @@
+README.md
+  s_6a7400f05901ed::t_1de7fa55f2167d 181-182
+docs/README.md
+  s_6a7400f05901ed::t_90c2d61fd26dad 12-13
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_5f78ad7ad150ae 1-998
+docs/development-plan.md
+  s_6a7400f05901ed::t_5fa58a512dbeeb 3-4,22,24-29,31,33,35-43,47,49-59,61-66,68,94-97,99-108,110-115,117,132-139,141,143-146,148-157,159,170,172-194,197-205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "af095521ac84c1d894c911a2ba1b14775333cff3",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
