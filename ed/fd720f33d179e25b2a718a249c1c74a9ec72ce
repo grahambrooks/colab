@@ -1,0 +1,21 @@
+Makefile
+  s_6a7400f05901ed::t_d1512bc05d1834 12,14-25
+crates/colab-dsl/src/pipeline.rs
+  s_6a7400f05901ed::t_6d0af0d140e697 21,27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "edfd720f33d179e25b2a718a249c1c74a9ec72ce",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
