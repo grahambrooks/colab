@@ -1,0 +1,45 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_2f69edb21db119 94
+crates/colab-parse-c/src/lib.rs
+  s_6a7400f05901ed::t_e38cffdb1f4615 18-19,22,32-39,42,60,62-69,74,78-79
+crates/colab-parse-csharp/src/lib.rs
+  s_6a7400f05901ed::t_95ed452bf2db98 20-21,23,33,36,51,73-80,85,89
+crates/colab-parse-go/src/lib.rs
+  s_6a7400f05901ed::t_794ca04333033e 18-19,21,31,34,44-50,55,59
+crates/colab-parse-java/src/lib.rs
+  s_6a7400f05901ed::t_36d37847852476 17-18,20,30,33,49-56,61,65
+crates/colab-parse-js/src/lib.rs
+  s_6a7400f05901ed::t_b8a6ae2f6cd6e8 19-20,23,35-41,43,46,70-77,82,86
+crates/colab-parse-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_8366b1fdc217ea 2,5-11,19-20,22,32,35,46-47,51-61,66,70
+crates/colab-parse-php/src/lib.rs
+  s_6a7400f05901ed::t_0ef78524688e4c 19-20,22,32,35,48,50-57,62,66
+crates/colab-parse-python/src/lib.rs
+  s_6a7400f05901ed::t_47b9cab6680172 19-20,22,33,37,53-60,65,69
+crates/colab-parse-swift/src/lib.rs
+  s_6a7400f05901ed::t_9dac73a0adf5fd 20-21,23,33,36,47-48,52-62,67,71
+crates/colab-syntax/src/emit.rs
+  s_6a7400f05901ed::t_41c18e0db25f72 1-458
+crates/colab-syntax/src/lib.rs
+  s_6a7400f05901ed::t_3223190357f33f 21
+docs/development-plan.md
+  s_6a7400f05901ed::t_35295baab2dce5 930-938
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_eb7e3f97ab81f8 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5b969e217d4dfe7a88323712b197311fbda36a3e",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
