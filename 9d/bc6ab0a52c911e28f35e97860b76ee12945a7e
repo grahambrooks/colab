@@ -1,0 +1,49 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_f8ac7a6947d5e2 93,103
+crates/colab-lang-kotlin/src/calls.rs
+  s_6a7400f05901ed::t_5c102089c5edfa 3-8,10-12
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_455ae88097bc32 29-31
+crates/colab-parse-kotlin/src/names.rs
+  s_6a7400f05901ed::t_0392de076205ba 1-7,264,266,268,273,275
+crates/colab-parse-kotlin/src/parser/expr.rs
+  s_6a7400f05901ed::t_3be8675aa274c0 234-235,243-244,247,253-254,258-259,261,265,270-271,274-275,297,302
+crates/colab-rewrite/src/generalize.rs
+  s_6a7400f05901ed::t_3f26b5b0098d10 399-402,418-422
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_633c323d4e2f02 52-56,163-165,171
+docs/development-plan.md
+  s_6a7400f05901ed::t_82d89166c6d41d 1022-1035
+docs/features.md
+  s_6a7400f05901ed::t_22f0f24d26d811 683-695
+llms-full.txt
+  s_6a7400f05901ed::t_eed98d1a901dad 3683-3695
+tests/corpus/kotlin/call_shape/expected/Shape.kt
+  s_6a7400f05901ed::t_a4ead996f7d37a 1-7
+tests/corpus/kotlin/call_shape/find.expected
+  s_6a7400f05901ed::t_3b3ade50ba57b5 1-3
+tests/corpus/kotlin/call_shape/input/Shape.kt
+  s_6a7400f05901ed::t_18dbb7cc4e3f68 1-7
+tests/corpus/kotlin/call_shape/rules.expected
+  s_6a7400f05901ed::t_e5d2c3ff5cfd9f 1-3
+tests/corpus/kotlin/call_shape/script
+  s_6a7400f05901ed::t_7ab50cfa00450f 1-10
+tests/parsers/kotlin.diffs
+  s_6a7400f05901ed::t_f37049a88792cb 4-24,31-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9dbc6ab0a52c911e28f35e97860b76ee12945a7e",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
