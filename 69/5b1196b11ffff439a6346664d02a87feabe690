@@ -1,0 +1,23 @@
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_e3e7503a5ed0d9 674
+crates/colab-mcp/src/tests.rs
+  s_6a7400f05901ed::t_f1c278d2d5a360 1-1240
+docs/development-plan.md
+  s_6a7400f05901ed::t_08434fb5c38f74 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "695b1196b11ffff439a6346664d02a87feabe690",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
