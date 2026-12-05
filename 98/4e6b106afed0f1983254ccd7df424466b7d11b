@@ -1,0 +1,47 @@
+.github/workflows/ci.yml
+  s_6a7400f05901ed::t_ba09581fd0f1e4 60-66
+.github/workflows/packages.yml
+  s_6a7400f05901ed::t_b19f9b7db85701 1-198
+README.md
+  s_6a7400f05901ed::t_309beef22b29b7 85-100,158-159
+crates/colab-cli/src/ci_format.rs
+  s_6a7400f05901ed::t_f1192d08152016 1-430
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_0e07b5fd47e0e1 27,1132,1154-1166,1442,1683-1689
+crates/colab-cli/src/format.rs
+  s_6a7400f05901ed::t_a897454e4fd4cf 38-43,102-106
+crates/colab-cli/src/main.rs
+  s_6a7400f05901ed::t_e98efc504db257 10
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_fae1712671b355 3114-3164
+crates/colab-core/src/render.rs
+  s_6a7400f05901ed::t_99085c22a2499d 684-763,865-884
+crates/colab-core/src/report.rs
+  s_6a7400f05901ed::t_03daae08398d20 146-189
+docs/cli.md
+  s_6a7400f05901ed::t_a03690cf765b1f 16,60,112,115-140
+packaging/README.md
+  s_6a7400f05901ed::t_0c46ffc0c3c40d 1-61
+packaging/build.py
+  s_6a7400f05901ed::t_990b383b138d6f 1-316
+packaging/test_build.py
+  s_6a7400f05901ed::t_61f4ce09c03018 1-107
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_5e95260df837d8 417-422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "984e6b106afed0f1983254ccd7df424466b7d11b",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
