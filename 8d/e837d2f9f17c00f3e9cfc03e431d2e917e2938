@@ -1,0 +1,43 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_401425eecb47d4 95-96,179,182,185,208
+THIRD-PARTY-LICENSES.txt
+  s_6a7400f05901ed::t_53061c3b949931 2536-2670,2851,2853,2881,2883,2911-2913,2915,2943,2945,3857-3864,3868,3870,3898,3900,3902-3907,3909-3910,3912-3918,3922,3924,3952-3980,3982
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_ea309b297f8f2d 83-84
+crates/colab-cli/src/telemetry.rs
+  s_6a7400f05901ed::t_f00f16803ec916 78,434-435,673
+crates/colab-cli/tests/lsp.rs
+  s_6a7400f05901ed::t_7bf938407b0968 1-2
+crates/colab-core/src/telemetry.rs
+  s_6a7400f05901ed::t_6f747dd31f3fc7 2
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_9df99628d23110 49
+docs/architecture.md
+  s_6a7400f05901ed::t_aabf994edd95f0 438,531
+docs/cli.md
+  s_6a7400f05901ed::t_41ab502203532a 6,400,1361
+docs/development-plan.md
+  s_6a7400f05901ed::t_865f48610ce731 104-105,185-192,330-334
+docs/dsl.md
+  s_6a7400f05901ed::t_bd890dadd707be 282,485-486
+docs/operations.md
+  s_6a7400f05901ed::t_8b07a91c2b495c 380,430,443
+llms-full.txt
+  s_6a7400f05901ed::t_4987282137195a 291,494-495,1403,1797,2758,4321,4371,4384
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8de837d2f9f17c00f3e9cfc03e431d2e917e2938",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
