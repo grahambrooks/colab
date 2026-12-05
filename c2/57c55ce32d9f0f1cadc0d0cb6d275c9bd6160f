@@ -1,0 +1,27 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_41cb2277f33271 103
+crates/colab-parse-kotlin/src/parser/expr.rs
+  s_6a7400f05901ed::t_72ed50d36bdd50 1-3,5-11,30,103,105,188-189,194,197-205,294-296,301-304,310-313,318-319
+docs/features.md
+  s_6a7400f05901ed::t_2c890350a48371 668-674
+llms-full.txt
+  s_6a7400f05901ed::t_114872e6e263a2 3668-3674
+tests/parsers/kotlin.diffs
+  s_6a7400f05901ed::t_0c306e3a41278f 4-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c257c55ce32d9f0f1cadc0d0cb6d275c9bd6160f",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
