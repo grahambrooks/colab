@@ -1,0 +1,61 @@
+.github/workflows/ci.yml
+  s_6a7400f05901ed::t_6a18f4c62f8c81 39-40,76-86
+CLAUDE.md
+  s_6a7400f05901ed::t_7b165f0f634083 53-54
+CONTRIBUTING.md
+  s_6a7400f05901ed::t_1c5453457e954e 64
+Makefile
+  s_6a7400f05901ed::t_4302c73eb622dd 7,12,29-34
+README.md
+  s_6a7400f05901ed::t_5fea16bf6da6e4 382-385
+THIRD-PARTY-LICENSES.txt
+  s_6a7400f05901ed::t_a50703ecdebcbc 1-6768
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_62e2c638995925 161-163,1351,1358-1370
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_f951b71b3350ce 507-523
+deny.toml
+  s_6a7400f05901ed::t_aa11c7daa0ff00 1-23
+docs/cli.md
+  s_6a7400f05901ed::t_9e7da4d535cc4c 1064-1081
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_3f83072c42ad19 62
+docs/operations.md
+  s_6a7400f05901ed::t_0a43ff649772de 251-260
+llms-full.txt
+  s_6a7400f05901ed::t_804e8a30bf1308 2143-2160,3580-3589,4001-4004
+scripts/licenses/ast-grep-core.txt
+  s_6a7400f05901ed::t_6c6841904c750d 1-21
+scripts/licenses/tower-lsp-macros.txt
+  s_6a7400f05901ed::t_6aaa3627aebf19 1-25
+scripts/licenses/tree-sitter-cpp.txt
+  s_6a7400f05901ed::t_295fbf9c914d0e 1-21
+scripts/licenses/tree-sitter-java.txt
+  s_6a7400f05901ed::t_d7331d788e613a 1-21
+scripts/licenses/tree-sitter-json.txt
+  s_6a7400f05901ed::t_a32f92dee63632 1-21
+scripts/licenses/tree-sitter-kotlin-ng.txt
+  s_6a7400f05901ed::t_c4471f9b057d76 1-21
+scripts/licenses/tree-sitter-md.txt
+  s_6a7400f05901ed::t_d6001077154ec9 1-21
+scripts/licenses/tree-sitter-ruby.txt
+  s_6a7400f05901ed::t_51baeb8a5efcdf 1-22
+scripts/third-party-licenses.py
+  s_6a7400f05901ed::t_8cd225f7079371 1-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5c3520fd2f7c1c7a1748c923a4d1547e34762e6e",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
