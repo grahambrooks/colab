@@ -1,0 +1,195 @@
+CLAUDE.md
+  s_cabb2715299875::t_6d5dc985686ea8 23-24,51,110
+Cargo.lock
+  s_cabb2715299875::t_30955a3938532b 112-123,166-169,183-206,252-257,569,571-572,1471-1479,1781-1800
+Cargo.toml
+  s_cabb2715299875::t_c814c1c05dd3e3 67
+crates/colab-cli/src/cli.rs
+  s_cabb2715299875::t_36936f15353fd1 90-94,254-323,453-454,1118-1205
+crates/colab-cli/src/discover.rs
+  s_cabb2715299875::t_391476d5aa44a7 120-156
+crates/colab-cli/tests/cli.rs
+  s_cabb2715299875::t_15d12377a909da 1483-1610
+crates/colab-core/src/backend.rs
+  s_cabb2715299875::t_7f573d01875777 64-71,166-176,244-266
+crates/colab-core/src/find.rs
+  s_cabb2715299875::t_358bebb4a4b7bc 1-295
+crates/colab-core/src/lib.rs
+  s_cabb2715299875::t_05d2605c04196e 10,21-22
+crates/colab-core/src/render.rs
+  s_cabb2715299875::t_f024835ca05948 341-511
+crates/colab-core/src/scoped.rs
+  s_cabb2715299875::t_6ab48b9799de7c 98-101
+crates/colab-lang-c/src/lib.rs
+  s_cabb2715299875::t_8e1cb2b7bcdc63 17,92-105,121-124,159-172
+crates/colab-lang-c/src/patterns.rs
+  s_cabb2715299875::t_f066446c8c3661 1-168
+crates/colab-lang-cpp/src/lib.rs
+  s_cabb2715299875::t_fe79c21a92ac86 19,103-116,132-135,180-193
+crates/colab-lang-cpp/src/patterns.rs
+  s_cabb2715299875::t_cd5c3c242d6dfd 1-164
+crates/colab-lang-csharp/src/lib.rs
+  s_cabb2715299875::t_95680d1828ee05 14,98-111,127-130,171-184
+crates/colab-lang-csharp/src/patterns.rs
+  s_cabb2715299875::t_6b8ed18b0d9499 1-173
+crates/colab-lang-go/src/lib.rs
+  s_cabb2715299875::t_71ce30104e1544 9,84-97,121-124,137-150
+crates/colab-lang-go/src/patterns.rs
+  s_cabb2715299875::t_d725de9b36200e 1-122
+crates/colab-lang-java/src/lib.rs
+  s_cabb2715299875::t_fd3e75f4bdac1c 12,84-97,113-116,161-174
+crates/colab-lang-java/src/patterns.rs
+  s_cabb2715299875::t_601a4b805076f9 1-173
+crates/colab-lang-js/src/lib.rs
+  s_cabb2715299875::t_6c400e69a9e0cf 13,79-92,108-111,146-159
+crates/colab-lang-js/src/patterns.rs
+  s_cabb2715299875::t_71b6b4a3a2e455 1-153
+crates/colab-lang-kotlin/src/lib.rs
+  s_cabb2715299875::t_197458a9b39e75 13,97-110,126-129,174-187
+crates/colab-lang-kotlin/src/patterns.rs
+  s_cabb2715299875::t_82713dc8f60dd1 1-153
+crates/colab-lang-php/src/lib.rs
+  s_cabb2715299875::t_0b4e348c0885b1 14,98-111,127-130,171-184
+crates/colab-lang-php/src/patterns.rs
+  s_cabb2715299875::t_4918650c3b1686 1-174
+crates/colab-lang-python/src/lib.rs
+  s_cabb2715299875::t_cf65a859a7103e 10,74-87,103-106,141-154
+crates/colab-lang-python/src/patterns.rs
+  s_cabb2715299875::t_51e6c27bb28377 1-156
+crates/colab-lang-ruby/src/lib.rs
+  s_cabb2715299875::t_74eb6aa7d9047e 14,98-111,127-130,165-178
+crates/colab-lang-ruby/src/patterns.rs
+  s_cabb2715299875::t_e8f127b7accdea 1-153
+crates/colab-lang-rust/src/lib.rs
+  s_cabb2715299875::t_441fda5cd0a879 12,91-104,120-123,165-178
+crates/colab-lang-rust/src/patterns.rs
+  s_cabb2715299875::t_67380ce06926bc 1-160
+crates/colab-lang-swift/src/lib.rs
+  s_cabb2715299875::t_6610e72a4e6ab3 15,90-103,119-122,157-170
+crates/colab-lang-swift/src/patterns.rs
+  s_cabb2715299875::t_a093a1a1bde28e 1-159
+crates/colab-mcp/src/lib.rs
+  s_cabb2715299875::t_fcc993fcc2e03d 12-13,428-429,440-442,639-720,1535-1594
+crates/colab-mcp/src/tools.rs
+  s_cabb2715299875::t_c5beadd26d9c43 124-170
+crates/colab-rewrite/Cargo.toml
+  s_cabb2715299875::t_91e2a4f011f46b 13-17
+crates/colab-rewrite/src/lib.rs
+  s_cabb2715299875::t_1542741520e262 20-21
+crates/colab-rewrite/src/pattern.rs
+  s_cabb2715299875::t_5350ef022c0c38 1-882
+docs/cli.md
+  s_cabb2715299875::t_38375947473a44 195-262,409-410
+docs/development-plan.md
+  s_cabb2715299875::t_608d0fc398ac79 84-86,725,727-728,731-755
+docs/dsl.md
+  s_cabb2715299875::t_7c243e49a28677 166-236,304,486-487
+docs/features.md
+  s_cabb2715299875::t_620e99f9796b51 17,22,27,33,38,42,47,52,56,60,65,69,83-84,88-102
+examples/patterns/README.md
+  s_cabb2715299875::t_a3d8fabf91e863 1-25
+examples/patterns/go/main.go
+  s_cabb2715299875::t_7c07cc4718a47d 1-24
+examples/patterns/go/migrate.codemod
+  s_cabb2715299875::t_0209de6c58b011 1-7
+examples/patterns/js/app.js
+  s_cabb2715299875::t_76ac630c56a7cb 1-11
+examples/patterns/js/cleanup.codemod
+  s_cabb2715299875::t_36cd38aba6a2fb 1-5
+examples/patterns/python/modernise.codemod
+  s_cabb2715299875::t_8d568ae466c680 1-6
+examples/patterns/python/test_math.py
+  s_cabb2715299875::t_c2ddb448796965 1-11
+plugins/claude/colab/README.md
+  s_cabb2715299875::t_30016969e70351 13
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_cabb2715299875::t_91b0b4e3bc0910 3,49-53,64-65,164-209,320-321
+tests/corpus/c/pattern_rewrite/expected/config.c
+  s_cabb2715299875::t_9eef1eb2dc73a5 1-11
+tests/corpus/c/pattern_rewrite/input/config.c
+  s_cabb2715299875::t_488691da877123 1-12
+tests/corpus/c/pattern_rewrite/script
+  s_cabb2715299875::t_38397649553d2c 1-7
+tests/corpus/cpp/pattern_rewrite/expected/index.cpp
+  s_cabb2715299875::t_2f11ee109a77a2 1-12
+tests/corpus/cpp/pattern_rewrite/input/index.cpp
+  s_cabb2715299875::t_5f8f32bf3552a6 1-12
+tests/corpus/cpp/pattern_rewrite/script
+  s_cabb2715299875::t_ca987bf9109545 1-6
+tests/corpus/csharp/pattern_rewrite/expected/CalculatorTests.cs
+  s_cabb2715299875::t_3caa78e4780d2d 1-15
+tests/corpus/csharp/pattern_rewrite/input/CalculatorTests.cs
+  s_cabb2715299875::t_04b3a3f1124cf6 1-16
+tests/corpus/csharp/pattern_rewrite/script
+  s_cabb2715299875::t_c3efe1c64e72d0 1-7
+tests/corpus/go/pattern_rewrite/expected/main.go
+  s_cabb2715299875::t_c9459a5c2c5401 1-24
+tests/corpus/go/pattern_rewrite/input/main.go
+  s_cabb2715299875::t_7265ab827a1adf 1-25
+tests/corpus/go/pattern_rewrite/script
+  s_cabb2715299875::t_922506b4013fe3 1-8
+tests/corpus/java/pattern_rewrite/expected/src/test/java/com/example/CalculatorTest.java
+  s_cabb2715299875::t_86e55167496523 1-13
+tests/corpus/java/pattern_rewrite/input/src/test/java/com/example/CalculatorTest.java
+  s_cabb2715299875::t_77e3b55ee09004 1-14
+tests/corpus/java/pattern_rewrite/script
+  s_cabb2715299875::t_5fafc2631bc9ff 1-7
+tests/corpus/js/pattern_rewrite/expected/src/roles.js
+  s_cabb2715299875::t_dc883ab1024aa7 1-6
+tests/corpus/js/pattern_rewrite/input/src/roles.js
+  s_cabb2715299875::t_9f155c3f2cab1e 1-7
+tests/corpus/js/pattern_rewrite/script
+  s_cabb2715299875::t_8ff8325bd65529 1-7
+tests/corpus/kotlin/pattern_rewrite/expected/Repository.kt
+  s_cabb2715299875::t_c8f82731c5c141 1-14
+tests/corpus/kotlin/pattern_rewrite/input/Repository.kt
+  s_cabb2715299875::t_954e3c7d41c174 1-15
+tests/corpus/kotlin/pattern_rewrite/script
+  s_cabb2715299875::t_aaaadb08ca29bc 1-7
+tests/corpus/php/pattern_rewrite/expected/tests/CartTest.php
+  s_cabb2715299875::t_b6c773585898d1 1-16
+tests/corpus/php/pattern_rewrite/input/tests/CartTest.php
+  s_cabb2715299875::t_834ee72403f485 1-17
+tests/corpus/php/pattern_rewrite/script
+  s_cabb2715299875::t_c29a5fd78e2ecf 1-7
+tests/corpus/python/pattern_rewrite/expected/tests/test_cart.py
+  s_cabb2715299875::t_628a2cc72654e9 1-12
+tests/corpus/python/pattern_rewrite/input/tests/test_cart.py
+  s_cabb2715299875::t_cd3a331696515a 1-13
+tests/corpus/python/pattern_rewrite/script
+  s_cabb2715299875::t_905026278eede7 1-7
+tests/corpus/ruby/pattern_rewrite/expected/spec/cart_spec.rb
+  s_cabb2715299875::t_28c23c5933f5b3 1-10
+tests/corpus/ruby/pattern_rewrite/input/spec/cart_spec.rb
+  s_cabb2715299875::t_c374ea64e4a78d 1-11
+tests/corpus/ruby/pattern_rewrite/script
+  s_cabb2715299875::t_b6e1c1a545bf44 1-7
+tests/corpus/rust/pattern_rewrite/expected/src/cache.rs
+  s_cabb2715299875::t_05f8704a995fca 1-17
+tests/corpus/rust/pattern_rewrite/input/src/cache.rs
+  s_cabb2715299875::t_64f62a4561d5b2 1-18
+tests/corpus/rust/pattern_rewrite/script
+  s_cabb2715299875::t_d88361e7466a50 1-7
+tests/corpus/swift/pattern_rewrite/expected/Sources/Sync.swift
+  s_cabb2715299875::t_ab47646dfa9fdd 1-10
+tests/corpus/swift/pattern_rewrite/input/Sources/Sync.swift
+  s_cabb2715299875::t_4e16137446848d 1-11
+tests/corpus/swift/pattern_rewrite/script
+  s_cabb2715299875::t_c30aae224b852f 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e5edba96120db73f36913a83ec15531679479860",
+  "prompts": {},
+  "sessions": {
+    "s_cabb2715299875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a6af2a8-d2cb-4c52-834a-2b6e632d8d65",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
