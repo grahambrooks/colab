@@ -1,0 +1,25 @@
+README.md
+  s_6a7400f05901ed::t_6279a6fdf0001c 94
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_ed177e222dc172 14,736-739,742
+docs/development-plan.md
+  s_6a7400f05901ed::t_3e72528a90a4d0 33,171
+docs/dsl.md
+  s_6a7400f05901ed::t_e900bcce3acf8f 707-708
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eedaf9fc059c083264969c4fbaed4ddc77968a2f",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
