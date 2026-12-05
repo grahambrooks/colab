@@ -1,0 +1,61 @@
+.github/CODEOWNERS
+  s_6a7400f05901ed::t_7ad0bc0b4e71e9 1-2
+.github/ISSUE_TEMPLATE/bug_report.yml
+  s_6a7400f05901ed::t_ea7e4d42cf9109 1-57
+.github/ISSUE_TEMPLATE/config.yml
+  s_6a7400f05901ed::t_c05684613bac78 1-8
+.github/ISSUE_TEMPLATE/feature_request.yml
+  s_6a7400f05901ed::t_26dd40a890c217 1-20
+.github/ISSUE_TEMPLATE/gap.yml
+  s_6a7400f05901ed::t_34c1fd5532adec 1-33
+.github/PULL_REQUEST_TEMPLATE.md
+  s_6a7400f05901ed::t_126fa185a7f8e8 1-13
+.github/copilot-instructions.md
+  s_6a7400f05901ed::t_72e44400a2b3c4 10
+.github/labeler.yml
+  s_6a7400f05901ed::t_065e38d461327d 1-35
+.github/labels.json
+  s_6a7400f05901ed::t_8f92666a8e98d3 1-19
+.github/workflows/labeler.yml
+  s_6a7400f05901ed::t_9a3c190d751092 1-21
+.github/workflows/labels.yml
+  s_6a7400f05901ed::t_dc68696d6f7791 1-30
+CLAUDE.md
+  s_6a7400f05901ed::t_dbd45b93b7286c 174
+CODE_OF_CONDUCT.md
+  s_6a7400f05901ed::t_34e5c32cac18ac 1-13
+CONTRIBUTING.md
+  s_6a7400f05901ed::t_7c8726020b94b7 1-125
+README.md
+  s_6a7400f05901ed::t_de80f93c7a9296 104-108,194-217,234-241,286-287,303-309,311-314,374-378
+SECURITY.md
+  s_6a7400f05901ed::t_3390ace3d5341e 1-43
+crates/colab-mcp/src/resources.rs
+  s_6a7400f05901ed::t_f3615673e485f8 43-49
+docs/README.md
+  s_6a7400f05901ed::t_fe48a1862e9114 8
+docs/cli.md
+  s_6a7400f05901ed::t_a3e59a7e2075c8 1438,1440-1444
+docs/operations.md
+  s_6a7400f05901ed::t_6fbfd734497e96 1-274
+llms-full.txt
+  s_6a7400f05901ed::t_01d9280abbd31e 2517,2519-2523,3308-3587,3695-3699,3785-3808,3825-3832,3877-3878,3894-3900,3902-3905,3965-3969
+plugins/claude/colab/README.md
+  s_6a7400f05901ed::t_a2bae1334764f5 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90d4431e3da60e5f9cbaba22d2402e7295c8194c",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
