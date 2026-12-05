@@ -1,0 +1,23 @@
+crates/colab-lang-markdown/src/section.rs
+  s_6a7400f05901ed::t_2aae4fece08fbb 33-40,44-67,97-112,114,133-134,139-149,153,155,157,162-163,169,190-191,193,196-199,201,204,207-212,214-221,233,251,254,463-487
+docs/features.md
+  s_6a7400f05901ed::t_41ce8a92492f45 783
+plugins/claude/colab/skills/colab-codemod/references/recipes.md
+  s_6a7400f05901ed::t_071b67066bc1ab 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a28f46fa1544befcb14f91ba266847c02146ff37",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
