@@ -1,0 +1,23 @@
+crates/colab-lang-go/src/struct_tags.rs
+  s_6a7400f05901ed::t_00aec531ec6acd 141
+crates/colab-lang-kotlin/src/calls.rs
+  s_6a7400f05901ed::t_4a86dfc5e5869b 89
+crates/colab-lang-swift/src/calls.rs
+  s_6a7400f05901ed::t_3c7da4c4bbc98f 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8aa7c6f24339aa6d99343134892f34face019255",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
