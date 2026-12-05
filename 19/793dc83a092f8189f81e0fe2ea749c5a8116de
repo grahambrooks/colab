@@ -1,0 +1,41 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_6273171024fcff 123,178
+crates/colab-cli/src/cli/find.rs
+  s_6a7400f05901ed::t_79df18a7e21d96 345-348,350
+crates/colab-dsl/src/ast.rs
+  s_6a7400f05901ed::t_fb2e13aa962724 168-212
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_62f2fa38e52b80 293-295
+crates/colab-dsl/src/compiler/lower.rs
+  s_6a7400f05901ed::t_f6322f04d78d30 131-133
+crates/colab-dsl/src/compiler/syntax.rs
+  s_6a7400f05901ed::t_7dd005ca97642c 23,25,27-28,45-49,51-52
+crates/colab-dsl/src/compiler/tests.rs
+  s_6a7400f05901ed::t_5bad291a9a3c44 492-493,495,497-498,562-591,601,606
+crates/colab-mcp/src/workflows.rs
+  s_6a7400f05901ed::t_e01e8f70cf1931 13-18,20,22-23,156,159,162-163,165-166,174
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_d53babcacb1ec2 62
+docs/dogfooding.md
+  s_6a7400f05901ed::t_fd694cb3216072 141
+docs/dsl.md
+  s_6a7400f05901ed::t_bfe97cf64b3a21 457-462
+llms-full.txt
+  s_6a7400f05901ed::t_80b3fb02c69a8c 466-471,3703
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "19793dc83a092f8189f81e0fe2ea749c5a8116de",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
