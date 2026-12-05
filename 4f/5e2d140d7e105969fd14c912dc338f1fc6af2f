@@ -1,0 +1,19 @@
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_83ab9d588ebd12 3981-3985,4011-4012
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4f5e2d140d7e105969fd14c912dc338f1fc6af2f",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
