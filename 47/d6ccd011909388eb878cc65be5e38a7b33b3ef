@@ -1,0 +1,57 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_12ca6884005acf 86,89,175,179-180
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_309267e4243ee5 20,23,40
+crates/colab-cli/src/cli/bisect.rs
+  s_6a7400f05901ed::t_1e8d55573b1e79 62-63,83-86,221-245,247-251
+crates/colab-cli/src/cli/find.rs
+  s_6a7400f05901ed::t_f67ace52dbbc59 14-20,26-31,48-52
+crates/colab-cli/src/cli/phased.rs
+  s_6a7400f05901ed::t_be720ffd1e54da 2-4,45-47
+crates/colab-cli/src/cli/refactor.rs
+  s_6a7400f05901ed::t_00b6bf13c68ba5 212-221,223,226-240,244
+crates/colab-cli/src/cli/stdin.rs
+  s_6a7400f05901ed::t_32af670608533f 57
+crates/colab-cli/src/cli/targets.rs
+  s_6a7400f05901ed::t_e36ae048664929 6-8,17-33,44
+crates/colab-cli/src/cli/writes.rs
+  s_6a7400f05901ed::t_832a39c6a723cf 1-4,8-9,13-30,34-75,82,84-140
+crates/colab-cli/src/markdown.rs
+  s_6a7400f05901ed::t_97a7c1196aea22 474-480
+crates/colab-dsl/src/lib.rs
+  s_6a7400f05901ed::t_fed3eef32c3361 13
+crates/colab-dsl/src/pipeline.rs
+  s_6a7400f05901ed::t_b503c87f709e63 1-588
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_3bef60ff1d5104 66,70,142-149,363,515-516,547-552,604-605,608,612,616,632,641,703-717,773,777-787,792-797,802-808,810-815,817-818,820,822,845-847,906,1153-1154,1168-1169,1183-1308,1652-1659,1669-1676
+crates/colab-mcp/src/tools.rs
+  s_6a7400f05901ed::t_6bccdebe73ce70 63-67
+docs/architecture.md
+  s_6a7400f05901ed::t_e2957112bb456b 142-145,147,414-427,471-472,485-487
+docs/cli.md
+  s_6a7400f05901ed::t_79521e26e3e82a 1292
+docs/development-plan.md
+  s_6a7400f05901ed::t_e181fb58e6d343 109-110
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_995de6c27680e9 62-63
+docs/operations.md
+  s_6a7400f05901ed::t_6818dac0b98a72 456
+llms-full.txt
+  s_6a7400f05901ed::t_fb7fcb47faa5c5 2444,4002
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47d6ccd011909388eb878cc65be5e38a7b33b3ef",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
