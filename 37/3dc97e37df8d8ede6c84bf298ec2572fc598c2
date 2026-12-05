@@ -1,0 +1,71 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_45e6cea6d43772 23,95
+crates/colab-backends/tests/contracts.rs
+  s_6a7400f05901ed::t_bcbc616ec25ec2 62
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_ac5fa8036da24c 268-276,876-877,883,892-898,1072-1079,1081
+crates/colab-cli/src/language_server.rs
+  s_6a7400f05901ed::t_adf8dfad49d5d3 612-629,698-738,876-899
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_be92d140c2810e 192-265
+crates/colab-cli/src/markdown.rs
+  s_6a7400f05901ed::t_273e256abbc90e 254,257-258,297,319,325-330
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_92a43ebf6714f4 2891-2948
+crates/colab-core/src/backend.rs
+  s_6a7400f05901ed::t_9fcc9db6c26ff7 97-100
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_5d929f68ce8829 25-26
+crates/colab-lang-json/src/key.rs
+  s_6a7400f05901ed::t_096f268aa52a7e 100-111
+crates/colab-lang-markdown/src/block.rs
+  s_6a7400f05901ed::t_6060b1d8f9a3fa 93-114,120-131
+crates/colab-lang-markdown/src/check.rs
+  s_6a7400f05901ed::t_b30da3247d1c54 31-35,38-48,51-52,81-89,108
+crates/colab-lang-markdown/src/lib.rs
+  s_6a7400f05901ed::t_2fb32ec40cf707 34,218-231,363-370
+crates/colab-lang-markdown/src/link.rs
+  s_6a7400f05901ed::t_e3a6febef93809 87-91
+crates/colab-lang-markdown/src/list.rs
+  s_6a7400f05901ed::t_4e69881a6dd58a 117-122,152-209,347-366
+crates/colab-lang-markdown/src/section.rs
+  s_6a7400f05901ed::t_69c22f04c78c56 25
+crates/colab-lang-markdown/src/table.rs
+  s_6a7400f05901ed::t_503f514291d0de 48-49,88-101,131,227-252,262,274-277,308-334,627-647
+crates/colab-lang-markdown/src/text.rs
+  s_6a7400f05901ed::t_ad0f5397562bb5 1-195
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_9798ba42bc9fbf 25-33,110-128
+crates/colab-lang-toml/src/keys.rs
+  s_6a7400f05901ed::t_4d256f66387c24 145-156
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_09bd6a8196869d 521-522,526,531-554,1463-1478
+docs/cli.md
+  s_6a7400f05901ed::t_1f001faa82edaf 53
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_17e532540f16b9 339
+docs/development-plan.md
+  s_6a7400f05901ed::t_bd00688a16959d 33,43-47,209
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_71d7d8fa977c19 54,60-62
+docs/dogfooding.md
+  s_6a7400f05901ed::t_f58fda5dbdc5c5 95,111
+docs/features.md
+  s_6a7400f05901ed::t_173c1370d723aa 73,118,621,647-660,694,710
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "373dc97e37df8d8ede6c84bf298ec2572fc598c2",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
