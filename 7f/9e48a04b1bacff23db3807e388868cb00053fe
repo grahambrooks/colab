@@ -1,0 +1,45 @@
+README.md
+  s_6a7400f05901ed::t_761288142ac771 27,40-41,47,334
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_1cc9aa53373f77 45
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_e39c51fe30ace0 76
+crates/colab-cli/src/lsp_commands/mcp.rs
+  s_6a7400f05901ed::t_db5a8f3e993d72 86,96
+crates/colab-cli/src/symbol_edit.rs
+  s_6a7400f05901ed::t_e4c79409ed9d40 12,69,136
+crates/colab-core/src/symbols.rs
+  s_6a7400f05901ed::t_20e3ff85dbe0da 9
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_67a4e8538b5616 106
+crates/colab-mcp/src/resources.rs
+  s_6a7400f05901ed::t_01f9aa92e9c503 63
+docs/assets/colab-infographic.svg
+  s_6a7400f05901ed::t_8c40174339f802 3,73
+docs/cli.md
+  s_6a7400f05901ed::t_92ef751ce9026c 989,1574
+docs/development-plan.md
+  s_6a7400f05901ed::t_0791356878581c 874-878,915-922
+docs/dsl.md
+  s_6a7400f05901ed::t_301f05c21887a3 1083,1381
+examples/packs/rust/README.md
+  s_6a7400f05901ed::t_17a1e144179340 28
+llms-full.txt
+  s_6a7400f05901ed::t_f70a76e37cd11f 3,1092,1390,2389,2974,4485,4498-4499,4505,4792
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7f9e48a04b1bacff23db3807e388868cb00053fe",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
