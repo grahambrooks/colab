@@ -1,0 +1,71 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_5432b8e5e94ff4 166
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_7da75df026e1ff 1021,1027-1100,1635,1699-1703,2525,2592-2620
+crates/colab-cli/src/discover.rs
+  s_6a7400f05901ed::t_4276d7faf579a3 85-89,152-165,167
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_c8c7087ef6e76c 4126-4180
+crates/colab-core/src/constraint.rs
+  s_6a7400f05901ed::t_011c471ac40767 86-93,465-468
+crates/colab-core/src/facts.rs
+  s_6a7400f05901ed::t_84da9e394040ef 1-118
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_b5a85777fd2527 11
+crates/colab-dsl/src/ast.rs
+  s_6a7400f05901ed::t_d226a25c0cf2ff 32-35,127-137
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_0e17fb83fc4ed9 34-41,91-92,253-255
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_ee0324c57b75f1 161,163-166,174-216,236,281-299,306,321-330,336,341-347,403-408,414-566,1567-1614
+crates/colab-dsl/src/lib.rs
+  s_6a7400f05901ed::t_7b2f23ac865efc 14
+crates/colab-dsl/src/model.rs
+  s_6a7400f05901ed::t_b322facb8104db 22-48,103,105-112,124,339-428,431-432,448-449,451-456,458,465-466,468-473,640
+crates/colab-dsl/tests/corpus.rs
+  s_6a7400f05901ed::t_972bcebd3523b9 144-185
+crates/colab-mcp/src/lib.rs
+  s_6a7400f05901ed::t_7276a88fbaa989 596-604
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_20040c2b4f32b6 1346-1351,1583-1592,1664-1679
+docs/architecture.md
+  s_6a7400f05901ed::t_bbc958061f2199 417-445
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_f1046101138b63 951-983
+docs/development-plan.md
+  s_6a7400f05901ed::t_43b728f7b53317 33,121-122
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_7d920cb4a4dad5 62
+docs/dsl.md
+  s_6a7400f05901ed::t_be0a8b6a569068 31-32,43,570-620,1013
+tests/corpus/go/scan_then/expected/api/store.go
+  s_6a7400f05901ed::t_0ad58b3ca00b08 1-13
+tests/corpus/go/scan_then/expected/app/main.go
+  s_6a7400f05901ed::t_6cc271ee5a6d74 1-10
+tests/corpus/go/scan_then/find.expected
+  s_6a7400f05901ed::t_893eae2568c86b 1-14
+tests/corpus/go/scan_then/input/api/store.go
+  s_6a7400f05901ed::t_8b97481cdb1207 1-11
+tests/corpus/go/scan_then/input/app/main.go
+  s_6a7400f05901ed::t_dbb47ac6484c71 1-10
+tests/corpus/go/scan_then/rules.expected
+  s_6a7400f05901ed::t_4219cb982b82f6 1-2
+tests/corpus/go/scan_then/script
+  s_6a7400f05901ed::t_e04469e94f74a8 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "266b50ea452cf09b61c8fd8571816ba1fbbdc2f4",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
