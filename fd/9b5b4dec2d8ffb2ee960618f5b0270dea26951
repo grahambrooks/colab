@@ -1,0 +1,71 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_3cd8d6d7c36aef 102,127
+Cargo.lock
+  s_6a7400f05901ed::t_c90555f0eb6821 284,473,475,605-611
+Cargo.toml
+  s_6a7400f05901ed::t_5c2d5ba6eb12be 35,83
+README.md
+  s_6a7400f05901ed::t_5d7b896be25c35 348
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_022c84f9dd4a13 49
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_b1a8801c816a8e 3-4,24,41
+crates/colab-backends/tests/swift_parser.rs
+  s_6a7400f05901ed::t_ce613ea8fea52f 1-161
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_2c5cc56808d5ce 1-5,12,23,153
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_0c1479d9811390 32
+crates/colab-lang-swift/Cargo.toml
+  s_6a7400f05901ed::t_af1604c973588b 9,14-15
+crates/colab-lang-swift/src/calls.rs
+  s_6a7400f05901ed::t_0f3968e7b944aa 18-22
+crates/colab-lang-swift/src/imports.rs
+  s_6a7400f05901ed::t_30c75fe14728ef 12,15-16,19-21,24,28-29,34,39,42-45,87,92,141,147,182,194,196-197,201
+crates/colab-lang-swift/src/lib.rs
+  s_6a7400f05901ed::t_2d4e0d9c9222cb 36-38,44-48,119
+crates/colab-lang-swift/src/patterns.rs
+  s_6a7400f05901ed::t_99f424f3d5d307 14
+crates/colab-parse-swift/Cargo.toml
+  s_6a7400f05901ed::t_02bb37d5f089dc 1-15
+crates/colab-parse-swift/src/lexer.rs
+  s_6a7400f05901ed::t_4cf87d8b78b0c3 1-577
+crates/colab-parse-swift/src/lib.rs
+  s_6a7400f05901ed::t_62fe8b0bb3c959 1-258
+crates/colab-parse-swift/src/names.rs
+  s_6a7400f05901ed::t_68f44137091fc1 1-432
+crates/colab-parse-swift/src/parser.rs
+  s_6a7400f05901ed::t_2742b2999072a6 1-917
+crates/colab-parse-swift/src/parser/decl.rs
+  s_6a7400f05901ed::t_89396221ce1e4d 1-1257
+crates/colab-parse-swift/src/parser/expr.rs
+  s_6a7400f05901ed::t_545300061d5590 1-1111
+crates/colab-parse-swift/src/parser/types.rs
+  s_6a7400f05901ed::t_0fcf3762f384a6 1-489
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_1deca00b15013f 70-76,79,199,211-213
+docs/architecture.md
+  s_6a7400f05901ed::t_b442e96572d0bb 65-66
+docs/development-plan.md
+  s_6a7400f05901ed::t_900ee3c38bd93e 809-833
+docs/features.md
+  s_6a7400f05901ed::t_82535746e96da0 687-695
+llms-full.txt
+  s_6a7400f05901ed::t_a4b40f4519be66 3687-3695,4806
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fd9b5b4dec2d8ffb2ee960618f5b0270dea26951",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
