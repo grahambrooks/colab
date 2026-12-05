@@ -1,0 +1,51 @@
+crates/colab-backends/tests/matcher.rs
+  s_6a7400f05901ed::t_2272f5fc0a4d7d 215-219,221
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_a3c3a837345dfa 49-50
+crates/colab-rewrite/src/pattern/rewrite.rs
+  s_6a7400f05901ed::t_727d9e8b4a509d 615-622,668
+crates/colab-rewrite/src/pattern/rule.rs
+  s_6a7400f05901ed::t_649aa0e19dd410 25-26,95,171
+crates/colab-rewrite/src/syntax.rs
+  s_6a7400f05901ed::t_b93404e3892c0f 21,25,85-86,99,101-104,151,245-249,296-300,343-357
+crates/colab-rewrite/src/syntax/check.rs
+  s_6a7400f05901ed::t_bf5e8fcae06ed5 58-72
+crates/colab-rewrite/src/syntax/delete.rs
+  s_6a7400f05901ed::t_935e54ecf9fa69 76,82
+crates/colab-rewrite/src/syntax/rewrite.rs
+  s_6a7400f05901ed::t_5c5fc3178354e5 17-19,183-186,346-359,470-494,520-522,526,573,586,631-640,645,651,680,689-730
+crates/colab-rewrite/src/syntax/rule.rs
+  s_6a7400f05901ed::t_295d5f259b22c4 1-157
+crates/colab-syntax/src/fragment.rs
+  s_6a7400f05901ed::t_c0356c7bcf54d1 105-123
+crates/colab-syntax/src/pattern.rs
+  s_6a7400f05901ed::t_c9da0c60682a10 151-156,277-280,284-289,293-320,536-539,541-545
+crates/colab-syntax/src/pattern_tests.rs
+  s_6a7400f05901ed::t_5981885fa3f0d4 88
+docs/development-plan.md
+  s_6a7400f05901ed::t_be00f8b9ff661a 428-442,444-447
+tests/corpus/go/pattern_let/find.expected
+  s_6a7400f05901ed::t_a4e1287f5bd530 8
+tests/corpus/go/scan_then/find.expected
+  s_6a7400f05901ed::t_4882ec2e15a923 2
+tests/corpus/tsx/button_props/find.expected
+  s_6a7400f05901ed::t_badbc50598139f 6
+tests/samples/summary.txt
+  s_6a7400f05901ed::t_c7e6839ac3a773 9,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "57b40aed4b92b1d69697f6e66ee3fe3c7d1eef6d",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
