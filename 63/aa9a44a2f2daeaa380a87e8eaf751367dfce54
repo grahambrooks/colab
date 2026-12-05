@@ -1,0 +1,25 @@
+crates/colab-lang-markdown/src/list.rs
+  s_6a7400f05901ed::t_1321e9b3c81228 301-302,304
+crates/colab-lang-markdown/src/section.rs
+  s_6a7400f05901ed::t_c594eb003a050a 75,81-85,268-270,272,389-390
+crates/colab-lang-markdown/src/table.rs
+  s_6a7400f05901ed::t_7a7d8ccc4faeba 539-541,543,561-572,611,613
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_e2c11e328d9d80 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63aa9a44a2f2daeaa380a87e8eaf751367dfce54",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
