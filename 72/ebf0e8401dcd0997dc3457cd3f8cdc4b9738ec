@@ -1,0 +1,223 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_2be417acccb4f3 12,144
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_429a061ac5df4f 841-848,1397-1404
+crates/colab-cli/tests/evals.rs
+  s_6a7400f05901ed::t_235b123accc004 1-438
+crates/colab-core/src/backend.rs
+  s_6a7400f05901ed::t_7afb9e3bcc817d 233-239
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_0fd2bf4f51fa6d 16,33
+crates/colab-core/src/prose.rs
+  s_6a7400f05901ed::t_9085c306672f6d 1-113
+crates/colab-dsl/src/ast.rs
+  s_6a7400f05901ed::t_595ae02fefb302 40-42,68,74-75,78-79,88
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_7934fe3bb4f862 41,43,54,148
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_9ad851f1c81106 23,277,316-318,324-328,332-354,372,576,828-856
+crates/colab-lang-c/src/lib.rs
+  s_6a7400f05901ed::t_ced7c9d9a87e39 126-129
+crates/colab-lang-cpp/src/lib.rs
+  s_6a7400f05901ed::t_c87bfdbf7e2552 137-140
+crates/colab-lang-csharp/src/lib.rs
+  s_6a7400f05901ed::t_6193eee47b9350 137-140
+crates/colab-lang-go/src/lib.rs
+  s_6a7400f05901ed::t_9f4cc80fd78be1 130-133
+crates/colab-lang-java/src/lib.rs
+  s_6a7400f05901ed::t_5c8a7b5118ee4a 119-122
+crates/colab-lang-js/src/lib.rs
+  s_6a7400f05901ed::t_be9b21aefd6c35 122-125
+crates/colab-lang-kotlin/src/lib.rs
+  s_6a7400f05901ed::t_6ac7f9deeb915b 131-134
+crates/colab-lang-markdown/src/text.rs
+  s_6a7400f05901ed::t_3d1151466e7faf 110-120,201-208
+crates/colab-lang-php/src/lib.rs
+  s_6a7400f05901ed::t_b1f8b5dde7e479 128-131
+crates/colab-lang-python/src/lib.rs
+  s_6a7400f05901ed::t_2b3e958d70cec7 108-111
+crates/colab-lang-ruby/src/lib.rs
+  s_6a7400f05901ed::t_4a6c43c0a06269 132-135
+crates/colab-lang-rust/src/lib.rs
+  s_6a7400f05901ed::t_8d0116f57c95bc 125-128
+crates/colab-lang-swift/src/lib.rs
+  s_6a7400f05901ed::t_5b309450945bc6 125-128
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_9a2f1fc90d288d 117-128,190-199
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_4668838fb5085a 15,654-686
+docs/development-plan.md
+  s_6a7400f05901ed::t_94ed7346c8ca64 33,43-46,67-75
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_6f929dd77fea7e 55,61-65
+docs/dsl.md
+  s_6a7400f05901ed::t_848042d02bc12d 329-342,504-519
+evals/README.md
+  s_6a7400f05901ed::t_0450ee7d5c41c9 1-50
+evals/results.md
+  s_6a7400f05901ed::t_2b7fb8f66109e5 1-15
+evals/tasks/config-rollout/colab.sh
+  s_6a7400f05901ed::t_9745e5f9d39515 1
+evals/tasks/config-rollout/expected/admin/package.json
+  s_6a7400f05901ed::t_91b43b1cf20a71 1-4
+evals/tasks/config-rollout/expected/crates/a/Cargo.toml
+  s_6a7400f05901ed::t_341db89bfab1ef 1-8
+evals/tasks/config-rollout/expected/crates/b/Cargo.toml
+  s_6a7400f05901ed::t_1d951276cbe9b3 1-5
+evals/tasks/config-rollout/expected/web/package.json
+  s_6a7400f05901ed::t_483e87caa0b7ce 1-8
+evals/tasks/config-rollout/input/admin/package.json
+  s_6a7400f05901ed::t_5155e56d4ebdfe 1-4
+evals/tasks/config-rollout/input/crates/a/Cargo.toml
+  s_6a7400f05901ed::t_b955fccd16a370 1-7
+evals/tasks/config-rollout/input/crates/b/Cargo.toml
+  s_6a7400f05901ed::t_3965a3a8d651b3 1-5
+evals/tasks/config-rollout/input/web/package.json
+  s_6a7400f05901ed::t_33877c7b1de92c 1-7
+evals/tasks/config-rollout/meta
+  s_6a7400f05901ed::t_f9409f5edec506 1
+evals/tasks/config-rollout/task.md
+  s_6a7400f05901ed::t_a3f539a32ec31c 1-5
+evals/tasks/docs-upkeep/colab.sh
+  s_6a7400f05901ed::t_04038f562e5c45 1
+evals/tasks/docs-upkeep/docs.codemod
+  s_6a7400f05901ed::t_61f0e3ffacbd61 1-8
+evals/tasks/docs-upkeep/expected/CHANGELOG.md
+  s_6a7400f05901ed::t_856beaa43a9666 1-7
+evals/tasks/docs-upkeep/expected/README.md
+  s_6a7400f05901ed::t_2717bbd5950740 1-3
+evals/tasks/docs-upkeep/expected/docs/guide.md
+  s_6a7400f05901ed::t_a916788f1da1a1 1-9
+evals/tasks/docs-upkeep/expected/docs/roadmap.md
+  s_6a7400f05901ed::t_dbdc0008997f71 1-8
+evals/tasks/docs-upkeep/input/CHANGELOG.md
+  s_6a7400f05901ed::t_9be2bd537ca8a3 1-6
+evals/tasks/docs-upkeep/input/README.md
+  s_6a7400f05901ed::t_d984cd140f18c6 1-3
+evals/tasks/docs-upkeep/input/docs/guide.md
+  s_6a7400f05901ed::t_e7d58903827023 1-9
+evals/tasks/docs-upkeep/input/docs/roadmap.md
+  s_6a7400f05901ed::t_cb9f30bad2f6fc 1-8
+evals/tasks/docs-upkeep/meta
+  s_6a7400f05901ed::t_a28b429862d559 1
+evals/tasks/docs-upkeep/task.md
+  s_6a7400f05901ed::t_91927578ecf39a 1-6
+evals/tasks/extract-function/colab.sh
+  s_6a7400f05901ed::t_bee4cf9c686df0 1-3
+evals/tasks/extract-function/expected/src/main.rs
+  s_6a7400f05901ed::t_5d20602210ee1e 1-13
+evals/tasks/extract-function/input/Cargo.lock
+  s_6a7400f05901ed::t_b72730d423e2e1 1-7
+evals/tasks/extract-function/input/Cargo.toml
+  s_6a7400f05901ed::t_da2a404c40109b 1-4
+evals/tasks/extract-function/input/src/main.rs
+  s_6a7400f05901ed::t_b3b0586cf625ea 1-8
+evals/tasks/extract-function/meta
+  s_6a7400f05901ed::t_c3f92a9fadd070 1-2
+evals/tasks/extract-function/task.md
+  s_6a7400f05901ed::t_4adf621432c276 1-4
+evals/tasks/go-errors-migration/colab.sh
+  s_6a7400f05901ed::t_d5c2943b26c4bf 1
+evals/tasks/go-errors-migration/expected/README.md
+  s_6a7400f05901ed::t_cdcd3e7bc61d7c 1-7
+evals/tasks/go-errors-migration/expected/api/api.go
+  s_6a7400f05901ed::t_d97bb966de1a29 1-16
+evals/tasks/go-errors-migration/expected/store/store.go
+  s_6a7400f05901ed::t_71b94779226a54 1-18
+evals/tasks/go-errors-migration/input/README.md
+  s_6a7400f05901ed::t_bd8cc35167bf77 1-7
+evals/tasks/go-errors-migration/input/api/api.go
+  s_6a7400f05901ed::t_2bb07274b886c1 1-12
+evals/tasks/go-errors-migration/input/api/api_test.go
+  s_6a7400f05901ed::t_3a22747d0f3a04 1-11
+evals/tasks/go-errors-migration/input/store/store.go
+  s_6a7400f05901ed::t_17c809b3806c69 1-19
+evals/tasks/go-errors-migration/meta
+  s_6a7400f05901ed::t_b2670a4bf43c42 1
+evals/tasks/go-errors-migration/migrate.codemod
+  s_6a7400f05901ed::t_321ed54fc48111 1-9
+evals/tasks/go-errors-migration/task.md
+  s_6a7400f05901ed::t_d34ca02bc01013 1-6
+evals/tasks/move-file-with-history/colab.sh
+  s_6a7400f05901ed::t_ac1d7c042ce959 1
+evals/tasks/move-file-with-history/expected/src/helpers.rs
+  s_6a7400f05901ed::t_41b9387ca77485 1-3
+evals/tasks/move-file-with-history/expected/src/main.rs
+  s_6a7400f05901ed::t_c263c957ac8680 1-5
+evals/tasks/move-file-with-history/input/Cargo.lock
+  s_6a7400f05901ed::t_a3d3d745af4bf2 1-7
+evals/tasks/move-file-with-history/input/Cargo.toml
+  s_6a7400f05901ed::t_7454e254da5be8 1-4
+evals/tasks/move-file-with-history/input/src/main.rs
+  s_6a7400f05901ed::t_33cdbbe0141619 1-5
+evals/tasks/move-file-with-history/input/src/util.rs
+  s_6a7400f05901ed::t_b7fde1a17c7356 1-3
+evals/tasks/move-file-with-history/meta
+  s_6a7400f05901ed::t_5f2d8810c2580e 1-3
+evals/tasks/move-file-with-history/task.md
+  s_6a7400f05901ed::t_5af86e1fd1ccfd 1-4
+evals/tasks/rename-across-code-and-docs/colab.sh
+  s_6a7400f05901ed::t_92a8f3edb8799f 1
+evals/tasks/rename-across-code-and-docs/expected/README.md
+  s_6a7400f05901ed::t_96483731af89b7 1-11
+evals/tasks/rename-across-code-and-docs/expected/cmd/main.go
+  s_6a7400f05901ed::t_073c5a3f32da87 1-8
+evals/tasks/rename-across-code-and-docs/expected/config/config.go
+  s_6a7400f05901ed::t_2d0b39a32ae89e 1-8
+evals/tasks/rename-across-code-and-docs/input/README.md
+  s_6a7400f05901ed::t_2e8572b056e06f 1-11
+evals/tasks/rename-across-code-and-docs/input/cmd/main.go
+  s_6a7400f05901ed::t_338f96db40e2db 1-8
+evals/tasks/rename-across-code-and-docs/input/config/config.go
+  s_6a7400f05901ed::t_0e5a96b46808b3 1-8
+evals/tasks/rename-across-code-and-docs/meta
+  s_6a7400f05901ed::t_d0decfc8c04622 1
+evals/tasks/rename-across-code-and-docs/task.md
+  s_6a7400f05901ed::t_92b8fbdfa8c97b 1-4
+evals/tasks/rust-edition-2024/colab.sh
+  s_6a7400f05901ed::t_d4cd1a1ff4811a 1-2
+evals/tasks/rust-edition-2024/expected/Cargo.toml
+  s_6a7400f05901ed::t_13d5db7ef01972 1-7
+evals/tasks/rust-edition-2024/expected/src/lib.rs
+  s_6a7400f05901ed::t_3192bd3a3f7c92 1-34
+evals/tasks/rust-edition-2024/input/Cargo.toml
+  s_6a7400f05901ed::t_f32ec66a2ea853 1-7
+evals/tasks/rust-edition-2024/input/src/lib.rs
+  s_6a7400f05901ed::t_2026c7925bde92 1-34
+evals/tasks/rust-edition-2024/meta
+  s_6a7400f05901ed::t_4e530db82a4304 1
+evals/tasks/rust-edition-2024/task.md
+  s_6a7400f05901ed::t_1f91a50ba0a6e6 1-4
+examples/packs/README.md
+  s_6a7400f05901ed::t_4c74a7649690df 21
+examples/packs/rust/README.md
+  s_6a7400f05901ed::t_a310da063330d2 1-40
+examples/packs/rust/edition-2021-to-2024.codemod
+  s_6a7400f05901ed::t_585039cd70c3c6 1,3-5,7-36
+tests/corpus/rust/edition_2024/expected/src/lib.rs
+  s_6a7400f05901ed::t_889c6cd1d93abd 1-34
+tests/corpus/rust/edition_2024/find.expected
+  s_6a7400f05901ed::t_0c09f91551fe9b 1-14
+tests/corpus/rust/edition_2024/input/src/lib.rs
+  s_6a7400f05901ed::t_4789780ed32136 1-34
+tests/corpus/rust/edition_2024/rules.expected
+  s_6a7400f05901ed::t_ea2ab35c55e1ea 1-9
+tests/corpus/rust/edition_2024/script
+  s_6a7400f05901ed::t_e15f6074de6eee 1-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "72ebf0e8401dcd0997dc3457cd3f8cdc4b9738ec",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
