@@ -1,0 +1,25 @@
+Cargo.lock
+  s_6a7400f05901ed::t_2c24d2aa87bc0b 376,382,830,853-863,1942,1997
+crates/colab-cli/Cargo.toml
+  s_6a7400f05901ed::t_100c8ae5921b19 35-36
+crates/colab-cli/src/language_server.rs
+  s_6a7400f05901ed::t_088c9f0f2a29c3 84-86,89-94,158,264-270,551-556,561-570,587-594,596,601-656,1233-1318
+docs/cli.md
+  s_6a7400f05901ed::t_5f64987a183900 883-885
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63ff37474f13cda1792d3711809f7d7448635930",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
