@@ -1,0 +1,67 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_538f9f80743b09 91,96,98,101,182,188
+README.md
+  s_6a7400f05901ed::t_e53e09ff742d54 9-11,373
+crates/colab-backends/src/lib.rs
+  s_6a7400f05901ed::t_bad1e4b106d8f1 51
+crates/colab-backends/tests/contracts.rs
+  s_6a7400f05901ed::t_b8fbc81a6f36f9 427,557
+crates/colab-backends/tests/properties.rs
+  s_6a7400f05901ed::t_47e6f6e46da2e4 234
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_929e76b5aaaaf2 165
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_fbb5187b9016cf 489,520
+crates/colab-mcp/src/tools.rs
+  s_6a7400f05901ed::t_847665ea62aba2 261
+crates/colab-rewrite/src/calls.rs
+  s_6a7400f05901ed::t_85841ef8eedd9b 55
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_52420ef9ab49e9 57,95-96
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_cecf3907d43bbd 118-119,206-207,209
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_2ad3118d9a10c6 48,108
+docs/assets/colab-infographic.svg
+  s_6a7400f05901ed::t_0be57d0346da8a 130-131
+docs/cli.md
+  s_6a7400f05901ed::t_acc470f8e114c9 859
+docs/conformance.md
+  s_6a7400f05901ed::t_421018c3b321b1 10-27
+docs/development-plan.md
+  s_6a7400f05901ed::t_7ae6d8961adf15 569,577-579
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_fdf847bcf1a190 62
+docs/dsl.md
+  s_6a7400f05901ed::t_e16473d3654b0f 351,354-358,385-386,820,1006,1257
+docs/features.md
+  s_6a7400f05901ed::t_0cbf2396f59b17 15
+docs/operations.md
+  s_6a7400f05901ed::t_b758949b541ce7 34
+examples/polyglot/README.md
+  s_6a7400f05901ed::t_2fb2361686d3d5 1,4,14,17,29,31,37,40,67
+examples/polyglot/rename-logger.colab
+  s_6a7400f05901ed::t_ee44a91cf42234 1,5
+llms-full.txt
+  s_6a7400f05901ed::t_787352ee536bae 360,363-367,394-395,829,1015,1266,2259,3015,4003,4442-4444,4806
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_d4b77159cf5a70 157-158
+plugins/claude/colab/skills/colab-codemod/references/troubleshooting.md
+  s_6a7400f05901ed::t_563b33a88df7a8 53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "12ace5824a7d8026e39034d214b8f9e2073215a6",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
