@@ -1,0 +1,121 @@
+.github/ISSUE_TEMPLATE/bug_report.yml
+  s_6a7400f05901ed::t_f0f676fd020585 26,36
+CLAUDE.md
+  s_6a7400f05901ed::t_5935f294e805cb 57,87,165
+CONTRIBUTING.md
+  s_6a7400f05901ed::t_5b559038945e33 95
+README.md
+  s_6a7400f05901ed::t_e6f09a5fb53c78 8,23,27,86,123,137,145,181,247-251,254
+colab.toml
+  s_6a7400f05901ed::t_91bd9a1a7dc02d 7
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_4869845821474f 59,1135,1191,1234,1578
+crates/colab-cli/src/config.rs
+  s_6a7400f05901ed::t_2aa421eefe525a 19,40,43,211,261,269,288,299
+crates/colab-cli/src/fleet.rs
+  s_6a7400f05901ed::t_04fdd70656cd7b 6,654,657
+crates/colab-cli/src/git_packs.rs
+  s_6a7400f05901ed::t_9bc5dc00868386 186
+crates/colab-cli/src/language_server.rs
+  s_6a7400f05901ed::t_03d2687a97adb3 1,5,221,238,528,1004,1015,1017,1020,1029-1030,1038-1040,1063,1300,1337
+crates/colab-cli/src/pack_test.rs
+  s_6a7400f05901ed::t_f5e9fd04a26101 3,7,37,88,113,169,175,486,565,580
+crates/colab-cli/src/packs.rs
+  s_6a7400f05901ed::t_b9bc87913f9257 1,28,37,53,114,117,162-163,169,171-172
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_fb0413eb7c74e2 60,86,107-135,139,164,189,241,270,316,351,392,422,562,587,610,635,669,702,717,747,867,898,930,961,990,1049,1076,1121,1173,1205,1252,1295,1325,1474,1740,1760,3057,3068,3913,3962,4015,4020,4184,4195,4213,4336,4339
+crates/colab-cli/tests/evals.rs
+  s_6a7400f05901ed::t_348d2edc23f181 291
+crates/colab-core/src/backend.rs
+  s_6a7400f05901ed::t_6a73efc5f5cdb4 90
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_93fbdc6c875c1c 22
+crates/colab-core/src/script_file.rs
+  s_6a7400f05901ed::t_ecbfaf8fe84062 1-69
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_c7b51aaf8c004c 209
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_030c3760efd44e 1123,1130,1222,1240-1241,1244,1274-1277,1776
+crates/colab-mcp/src/tools.rs
+  s_6a7400f05901ed::t_eacc2ffb2b2cf8 11
+docs/architecture.md
+  s_6a7400f05901ed::t_0f786a2cf8bd0d 3,83
+docs/assets/colab-infographic.svg
+  s_6a7400f05901ed::t_c2dd8e7f208f08 3,63,98,109
+docs/cli.md
+  s_6a7400f05901ed::t_053bb8607b0357 37,178,181,184,293,309,335,392,419,458,479,575,584,608,1059,1084-1085,1108,1124,1134,1146,1162,1422,1425,1428,1431,1434,1439,1442,1445,1448
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_018048c4a4e36e 62
+docs/dsl.md
+  s_6a7400f05901ed::t_e28e0a5efe0cba 18,182-187,196,198,373,926,1002
+docs/operations.md
+  s_6a7400f05901ed::t_738b1497afba35 121,126
+evals/README.md
+  s_6a7400f05901ed::t_b4a89f1870ab7e 46
+evals/tasks/docs-upkeep/colab.sh
+  s_6a7400f05901ed::t_5a6defac7277e1 1
+evals/tasks/go-errors-migration/colab.sh
+  s_6a7400f05901ed::t_96d3c09071d134 1
+evals/tasks/repo-conventions-fix/input/colab.toml
+  s_6a7400f05901ed::t_b39a695e91e074 8
+evals/tasks/rust-edition-2024/colab.sh
+  s_6a7400f05901ed::t_a1d87d94ca0012 1
+examples/config/repo_migration/README.md
+  s_6a7400f05901ed::t_3082f4b52768cf 9,17,22
+examples/conflicts/README.md
+  s_6a7400f05901ed::t_4e8cbde74c679a 8,12,15,19
+examples/markdown/README.md
+  s_6a7400f05901ed::t_aecc9366dfe4a7 22,37,52,55
+examples/packs/README.md
+  s_6a7400f05901ed::t_579e12b80e1169 3,5,11-12,25-29,33
+examples/packs/go/README.md
+  s_6a7400f05901ed::t_652afcb86ef739 1,16-17
+examples/packs/java/README.md
+  s_6a7400f05901ed::t_466e181b39c6be 1,12-13
+examples/packs/js/README.md
+  s_6a7400f05901ed::t_1f3b95e47115e7 1,16-17
+examples/packs/python/README.md
+  s_6a7400f05901ed::t_a2cf454d1c03f4 1,16-17
+examples/packs/rust/README.md
+  s_6a7400f05901ed::t_250d316e515422 1,13-14
+examples/patterns/README.md
+  s_6a7400f05901ed::t_d2ba61b3bcae42 9,12-14,19-20,24,29-30,34,37-38,41,45,61
+examples/patterns/named/hygiene.colab
+  s_6a7400f05901ed::t_816aa3e708c364 2,4
+examples/polyglot/README.md
+  s_6a7400f05901ed::t_11b76ae2bccc83 9,23-24,41
+examples/rust/rename_crate/README.md
+  s_6a7400f05901ed::t_b413a7b1c8d29c 8,23
+examples/rust/scoped_rename/README.md
+  s_6a7400f05901ed::t_724c9c93b835cd 14,27,41
+llms-full.txt
+  s_6a7400f05901ed::t_eb040683b60bcd 27,191-196,205,207,382,935,1011,1121,1262,1265,1268,1377,1393,1419,1476,1503,1542,1563,1659,1668,1692,2143,2168-2169,2192,2208,2218,2230,2246,2506,2509,2512,2515,2518,2523,2526,2529,2532,3455,3460,3632,3647,3651,3710,3747,3761,3769,3805,3871-3875,3878
+plugins/claude/colab/README.md
+  s_6a7400f05901ed::t_755e0db975b38d 12
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_22bac6476a6fea 3,80,83,86,384,388,391,394,416,420,450
+plugins/claude/colab/skills/colab-codemod/references/recipes.md
+  s_6a7400f05901ed::t_4f9b4ed5880f9f 159,161,461,473
+plugins/claude/colab/skills/colab-codemod/references/troubleshooting.md
+  s_6a7400f05901ed::t_2acbbc165619b1 166,177,185
+tests/corpus/go/include_directive/script
+  s_6a7400f05901ed::t_f9a1af201f02cc 3
+tests/corpus/go/named_patterns/script
+  s_6a7400f05901ed::t_ffd392bf03d12c 2,4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cb7ce6f1f0e7b5f369e6b72a2a42c0b21f0f7dd6",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
