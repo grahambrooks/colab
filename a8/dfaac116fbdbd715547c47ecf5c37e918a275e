@@ -1,0 +1,21 @@
+crates/colab-backends/tests/engines.rs
+  s_6a7400f05901ed::t_13137d9df3fd66 196,198,205
+crates/colab-rewrite/src/syntax.rs
+  s_6a7400f05901ed::t_2ae54fd583a0fe 230-339
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a8dfaac116fbdbd715547c47ecf5c37e918a275e",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
