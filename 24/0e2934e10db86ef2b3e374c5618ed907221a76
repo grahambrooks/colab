@@ -1,0 +1,25 @@
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_ea93b5934ddffd 22-24,31,91-93,155-210
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_f0c66c40a19139 56-60,76-78
+docs/dsl.md
+  s_6a7400f05901ed::t_470ba25636d3c4 283-290,376-377
+llms-full.txt
+  s_6a7400f05901ed::t_915652762a82b3 292-299,385-386,1975,1978-1981
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "240e2934e10db86ef2b3e374c5618ed907221a76",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
