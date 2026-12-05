@@ -1,0 +1,14 @@
+THIRD-PARTY-LICENSES.txt
+  h_37b3b27dede911 98,1749,3000
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "007e7bc2a18648f8dc4f71444356f263f985e2ad",
+  "prompts": {},
+  "humans": {
+    "h_37b3b27dede911": {
+      "author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
