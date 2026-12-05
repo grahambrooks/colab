@@ -1,0 +1,31 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_cff459bda69a47 31
+crates/colab-cli/src/agent.rs
+  s_6a7400f05901ed::t_6528bf3741a33d 16-22,69-73,131-213,481-482,522-533,574-602,649-650,652,656-661,664-669,678-686,690-698,710
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_a40daef233c6f3 4445-4547
+docs/cli.md
+  s_6a7400f05901ed::t_289fdabf0f9520 533,561-585
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_6a2cac7406d72d 62
+docs/operations.md
+  s_6a7400f05901ed::t_2d3a1ea0bc8712 60,244-245,249-250
+llms-full.txt
+  s_6a7400f05901ed::t_609df383fc8a77 1671,1699-1723,3585,3769-3770,3774-3775,3844-3852
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "405e865c05d7e075bc082a01f9a7178909d92102",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
