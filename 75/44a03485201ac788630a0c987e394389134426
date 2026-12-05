@@ -1,0 +1,27 @@
+crates/colab-cli/tests/find.rs
+  s_6a7400f05901ed::t_31c70fefe52f4e 82-108
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_5d8b90bf982eb7 564-583
+docs/development-plan.md
+  s_6a7400f05901ed::t_93780c86d483bf 155,158
+docs/features.md
+  s_6a7400f05901ed::t_f7d8b4b5f0ad68 452-456
+llms-full.txt
+  s_6a7400f05901ed::t_8c9a3007597e13 2754,2757-2761,3369-3373
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7544a03485201ac788630a0c987e394389134426",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
