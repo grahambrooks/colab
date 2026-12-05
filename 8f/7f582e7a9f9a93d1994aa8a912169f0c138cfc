@@ -1,0 +1,21 @@
+docs/operations.md
+  s_6a7400f05901ed::t_e5ab0c52f65187 198-207,209-210,215,217-219,221,229,234-235,239-251,256-265,278
+llms-full.txt
+  s_6a7400f05901ed::t_094e725b10b725 3723-3732,3734-3735,3740,3742-3744,3746,3754,3759-3760,3764-3776,3781-3790,3803
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8f7f582e7a9f9a93d1994aa8a912169f0c138cfc",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
