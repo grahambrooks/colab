@@ -1,0 +1,79 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_c9fbd2ad274cad 190,201,226
+tests/corpus/csharp/cast_and_is/expected/Rules.cs
+  s_6a7400f05901ed::t_00834d0d15dc0f 1-10
+tests/corpus/csharp/cast_and_is/find.expected
+  s_6a7400f05901ed::t_073e75bf36cd46 1-5
+tests/corpus/csharp/cast_and_is/input/Rules.cs
+  s_6a7400f05901ed::t_08910e64026304 1-10
+tests/corpus/csharp/cast_and_is/rules.expected
+  s_6a7400f05901ed::t_730e7659b5a3af 1-2
+tests/corpus/csharp/cast_and_is/script
+  s_6a7400f05901ed::t_c971f417cb1770 1-6
+tests/corpus/java/case_group/expected/Rules.java
+  s_6a7400f05901ed::t_ced369eb695c57 1-10
+tests/corpus/java/case_group/find.expected
+  s_6a7400f05901ed::t_707a093721f5c2 1-2
+tests/corpus/java/case_group/input/Rules.java
+  s_6a7400f05901ed::t_ce5ef148dfaaa0 1-11
+tests/corpus/java/case_group/rules.expected
+  s_6a7400f05901ed::t_1de3f03e95c431 1
+tests/corpus/java/case_group/script
+  s_6a7400f05901ed::t_4bde05946c8e02 1-5
+tests/corpus/kotlin/prefix_and_lambda/expected/Rules.kt
+  s_6a7400f05901ed::t_55d749d5fee023 1-6
+tests/corpus/kotlin/prefix_and_lambda/find.expected
+  s_6a7400f05901ed::t_e788606818df89 1-5
+tests/corpus/kotlin/prefix_and_lambda/input/Rules.kt
+  s_6a7400f05901ed::t_d1a7a3c0cd3c65 1-6
+tests/corpus/kotlin/prefix_and_lambda/rules.expected
+  s_6a7400f05901ed::t_545c8d10ca8376 1-3
+tests/corpus/kotlin/prefix_and_lambda/script
+  s_6a7400f05901ed::t_d44d841f964fe9 1-9
+tests/corpus/php/dangling_else/expected/rules.php
+  s_6a7400f05901ed::t_6ce554d8a94d0a 1-5
+tests/corpus/php/dangling_else/find.expected
+  s_6a7400f05901ed::t_5f48d467237a7d 1-2
+tests/corpus/php/dangling_else/input/rules.php
+  s_6a7400f05901ed::t_9ffa754ee80de8 1-5
+tests/corpus/php/dangling_else/rules.expected
+  s_6a7400f05901ed::t_bce3ec4e85465e 1
+tests/corpus/php/dangling_else/script
+  s_6a7400f05901ed::t_dd1bc8d337a04b 1-5
+tests/corpus/swift/operator_precedence/expected/Rules.swift
+  s_6a7400f05901ed::t_1ebae0b494a7da 1-9
+tests/corpus/swift/operator_precedence/find.expected
+  s_6a7400f05901ed::t_5a52b8575619b0 1-9
+tests/corpus/swift/operator_precedence/input/Rules.swift
+  s_6a7400f05901ed::t_3bf8cab0b6bbb3 1-9
+tests/corpus/swift/operator_precedence/rules.expected
+  s_6a7400f05901ed::t_4b700d27693e36 1-3
+tests/corpus/swift/operator_precedence/script
+  s_6a7400f05901ed::t_542a4441ffcd38 1-9
+tests/parsers/csharp.diffs
+  s_6a7400f05901ed::t_98e0648776d533 4-9
+tests/parsers/java.diffs
+  s_6a7400f05901ed::t_8ab42ae43e1299 4-6
+tests/parsers/kotlin.diffs
+  s_6a7400f05901ed::t_fd638ce66165ec 4-9
+tests/parsers/php.diffs
+  s_6a7400f05901ed::t_71f2a612c3e896 4-9
+tests/parsers/swift.diffs
+  s_6a7400f05901ed::t_3b499be7217383 4-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4accffb692e43bed8fd73fc115b919c1db94fe7b",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
