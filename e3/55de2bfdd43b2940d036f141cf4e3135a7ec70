@@ -1,0 +1,31 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_575acbd8ad7fe1 171
+crates/colab-cli/src/language_server.rs
+  s_6a7400f05901ed::t_49b0486b095afc 1156-1187
+crates/colab-cli/src/language_server/workspace.rs
+  s_6a7400f05901ed::t_a1bd32e9dd9adb 235-245
+docs/cli.md
+  s_6a7400f05901ed::t_3154f28e6a20af 393
+docs/development-plan.md
+  s_6a7400f05901ed::t_0361b203c894a0 74
+docs/dsl.md
+  s_6a7400f05901ed::t_f0a6862fd816b4 337-339
+llms-full.txt
+  s_6a7400f05901ed::t_d50c63d9967b9a 346-348,1612
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e355de2bfdd43b2940d036f141cf4e3135a7ec70",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
