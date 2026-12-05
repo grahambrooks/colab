@@ -1,0 +1,53 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_43af07007b8f60 46-47,88,175
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_c39257d5b448bb 138-143,1065-1066
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_6ff52ef725dce1 555-574,576-577,581,589,596-721,730-735,751-752,889-897,962-973,998-999,1257-1283
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_e08a85d27adbb5 3927-4020
+crates/colab-core/src/run.rs
+  s_6a7400f05901ed::t_e87ec32c61f75a 28-30,90-111
+crates/colab-core/src/semantic.rs
+  s_6a7400f05901ed::t_9127085d2e7190 37-46,54-56,73-112,123-124,155-159,161-167,177,183-217,246-295
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_0378d7151cb0be 95-97,256-258
+crates/colab-lsp-client/examples/fake_lsp.rs
+  s_6a7400f05901ed::t_ad6438d738ed67 32-39,120-209,304-306,526-686
+crates/colab-lsp-client/src/actions.rs
+  s_6a7400f05901ed::t_0e27a967440f25 384,387-522,524-525,528
+crates/colab-lsp-client/src/semantic.rs
+  s_6a7400f05901ed::t_962f748a125591 20-30,91-103,108-109,147-197,199-298,300-316,319,325-326,328-402
+crates/colab-lsp-client/src/session.rs
+  s_6a7400f05901ed::t_85013508b593a9 260-317
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_3b3c209cba5135 506-513,516-522
+crates/colab-rewrite/src/pattern/check.rs
+  s_6a7400f05901ed::t_5a4bbf42c0cbb4 411-424,485-486,493-507
+docs/cli.md
+  s_6a7400f05901ed::t_957dd39ccf3b98 921-950,1268-1269
+docs/development-plan.md
+  s_6a7400f05901ed::t_98bfba92c24478 107,125-129
+docs/dsl.md
+  s_6a7400f05901ed::t_b4e267ed3c9537 46-48,348-350,403,416-426,450-461,470-478,1076
+llms-full.txt
+  s_6a7400f05901ed::t_75ee316cdc6ecf 55-57,357-359,412,425-435,459-470,479-487,1085,2059-2088,2406-2407
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_7cf276cccbaaf1 200-204
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "34697a04e88288d2e6984a69bf060c932888f943",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
