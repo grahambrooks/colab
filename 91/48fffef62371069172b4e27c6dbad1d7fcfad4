@@ -1,0 +1,63 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_49f007fb9ff5cc 155
+crates/colab-cli/src/discover.rs
+  s_6a7400f05901ed::t_3933e22f9521b3 138-148
+crates/colab-cli/src/lsp_commands.rs
+  s_6a7400f05901ed::t_66f0cc069ff176 743-750
+crates/colab-core/src/constraint.rs
+  s_6a7400f05901ed::t_4377c117ebe799 215-227,236-237,246,265,271,328-351,388-391
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_e39a812db61853 30
+crates/colab-dsl/src/ast.rs
+  s_6a7400f05901ed::t_306169eb49c602 32-39
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_0de20d99993eee 34-36,135,234
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_9e9b78b3a54edd 160,225-228,234,261,265,268,290-323,325,327-336,340-390,396-397,1361-1396
+crates/colab-rewrite/src/derive.rs
+  s_6a7400f05901ed::t_c8e30a09840328 80-81
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_c8b049c8ea4bae 455,602-641,646,804-806,861-864,888,893,895-897,900-908,911,943-953,956-965,967-968,970-996,1046-1072,1225-1227,1235-1239,1263-1290,1294-1295,1331-1332,1335,1348-1359,1392,1398,1405,1419-1420,1425,1428,1621-1622,1659-1664,2311-2325,2495-2539
+docs/completed-milestones.md
+  s_6a7400f05901ed::t_fee2e4370d0055 839-871
+docs/development-plan.md
+  s_6a7400f05901ed::t_1b7ffc26aae6c8 33,44-49,225
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_c65d19ab3082e4 62
+docs/dsl.md
+  s_6a7400f05901ed::t_887e30408748c4 30,54,341-344,415,430-462,898
+examples/patterns/README.md
+  s_6a7400f05901ed::t_07064433fbd13c 40-42,58
+examples/patterns/rewriters/client-v2.codemod
+  s_6a7400f05901ed::t_0502d2eda1c150 1-14
+examples/patterns/rewriters/db.js
+  s_6a7400f05901ed::t_f00f41e06ab2ec 1-13
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_a5887c50b3cce2 199-201
+tests/corpus/js/pattern_rewriters/expected/db.js
+  s_6a7400f05901ed::t_a34b02abb0aa7c 1-13
+tests/corpus/js/pattern_rewriters/find.expected
+  s_6a7400f05901ed::t_d31f77f2bbb522 1-4
+tests/corpus/js/pattern_rewriters/input/db.js
+  s_6a7400f05901ed::t_007b80cb22cf95 1-13
+tests/corpus/js/pattern_rewriters/rules.expected
+  s_6a7400f05901ed::t_b96b49b40302f2 1
+tests/corpus/js/pattern_rewriters/script
+  s_6a7400f05901ed::t_cfe481027d1462 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9148fffef62371069172b4e27c6dbad1d7fcfad4",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
