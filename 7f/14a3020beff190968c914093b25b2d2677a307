@@ -1,0 +1,31 @@
+crates/colab-cli/src/cli.rs
+  s_6a7400f05901ed::t_d6c87d5f331940 1170,1385-1388,1390,1394,1396-1401,1403,1691,1933-1934,1936,1940
+crates/colab-cli/src/format.rs
+  s_6a7400f05901ed::t_caf8afb243387a 88-94,274-275,283,289-295,334-342
+crates/colab-cli/src/review.rs
+  s_6a7400f05901ed::t_17898ec161b813 63-65,69-87,151-161,194,202,216,224,229-230,234-237,241,329
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_28d27e19cec2b7 3340-3350
+crates/colab-core/src/render.rs
+  s_6a7400f05901ed::t_257c7c9e5a8885 759-791,798,810,815-832,934-957
+docs/cli.md
+  s_6a7400f05901ed::t_ee8ab8c5873003 104-107,407-411
+docs/development-plan.md
+  s_6a7400f05901ed::t_f85ccc3d4b4d6d 107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7f14a3020beff190968c914093b25b2d2677a307",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
