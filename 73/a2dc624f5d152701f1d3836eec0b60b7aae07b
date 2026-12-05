@@ -1,0 +1,73 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_8219a4f4e5f0bb 155,157
+crates/colab-cli/src/discover.rs
+  s_6a7400f05901ed::t_cf48da7b0641fc 115-117
+crates/colab-cli/src/language_server.rs
+  s_6a7400f05901ed::t_78a95c4c6d8f04 710-712,925,943
+crates/colab-core/src/constraint.rs
+  s_6a7400f05901ed::t_73b4948dce0b2e 73-248,273-279,284-285,290-297,301-316
+crates/colab-core/src/lib.rs
+  s_6a7400f05901ed::t_23f1855fa03b69 30
+crates/colab-dsl/src/ast.rs
+  s_6a7400f05901ed::t_4ff5b30a0d41f1 19-21,52-53,81-104
+crates/colab-dsl/src/codemod.lalrpop
+  s_6a7400f05901ed::t_e2cc43446a4cd7 9-10,41,46,83-109,189
+crates/colab-dsl/src/compiler.rs
+  s_6a7400f05901ed::t_aefaff2f6cf4af 18,22-23,299-330,344-345,359-361,685,1154-1200
+crates/colab-rewrite/src/derive.rs
+  s_6a7400f05901ed::t_327674c6804ff4 1-214
+crates/colab-rewrite/src/lib.rs
+  s_6a7400f05901ed::t_3eb934cba56635 21
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_bf7b0ff2104a4e 166-167,422,440,443,593,681,736-737,747-753,764-774,779-781,785-878,990-1044,1127,1334-1340,1491,1493-1494,1817-1910
+docs/development-plan.md
+  s_6a7400f05901ed::t_c2ec537ffc8e8c 108
+docs/dogfood-log.md
+  s_6a7400f05901ed::t_1936aebd4cda51 62
+docs/dsl.md
+  s_6a7400f05901ed::t_b3ab007a582754 29,42-44,270-275,323-367,807
+examples/patterns/README.md
+  s_6a7400f05901ed::t_da9cbe43ddfa0d 22-25,37
+examples/patterns/go-let/getters.codemod
+  s_6a7400f05901ed::t_55366830295a8e 1-14
+examples/patterns/go-let/user.go
+  s_6a7400f05901ed::t_7a1683a9a1c420 1-19
+plugins/claude/colab/skills/colab-codemod/SKILL.md
+  s_6a7400f05901ed::t_bb1d977035c872 195-200
+tests/corpus/go/pattern_let/expected/user.go
+  s_6a7400f05901ed::t_ea35c9181506d9 1-19
+tests/corpus/go/pattern_let/find.expected
+  s_6a7400f05901ed::t_c3898e51d45378 1-18
+tests/corpus/go/pattern_let/input/user.go
+  s_6a7400f05901ed::t_f48623212e2311 1-19
+tests/corpus/go/pattern_let/rules.expected
+  s_6a7400f05901ed::t_51da48fee3c7c4 1-2
+tests/corpus/go/pattern_let/script
+  s_6a7400f05901ed::t_53ba7f48ea3ca4 1-14
+tests/corpus/python/pattern_let/expected/client.py
+  s_6a7400f05901ed::t_0b4b9858b5ce5b 1-5
+tests/corpus/python/pattern_let/find.expected
+  s_6a7400f05901ed::t_96ed8562817615 1-8
+tests/corpus/python/pattern_let/input/client.py
+  s_6a7400f05901ed::t_a4b038fef0570d 1-5
+tests/corpus/python/pattern_let/rules.expected
+  s_6a7400f05901ed::t_d90d63c1d76285 1
+tests/corpus/python/pattern_let/script
+  s_6a7400f05901ed::t_c53dd5f1152af6 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "73a2dc624f5d152701f1d3836eec0b60b7aae07b",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
