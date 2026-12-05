@@ -1,0 +1,77 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_4bce042fc02359 14,91,180
+README.md
+  s_6a7400f05901ed::t_694fcaaec68e7d 335-336
+THIRD-PARTY-LICENSES.txt
+  s_6a7400f05901ed::t_ec49cd0c882f18 1075-1076,1078-1080,1082-1090,2486-2524
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_8d9675a2eb28ce 36
+crates/colab-cli/tests/cli.rs
+  s_6a7400f05901ed::t_cbb4e39b292381 543
+crates/colab-dsl/src/compiler/lower.rs
+  s_6a7400f05901ed::t_4c0ca2aab8d983 19
+crates/colab-lang-c/src/patterns.rs
+  s_6a7400f05901ed::t_128084fc2a93b7 12-13,40
+crates/colab-lang-cpp/src/patterns.rs
+  s_6a7400f05901ed::t_7151db5fe3db1e 12-13,40
+crates/colab-lang-csharp/src/patterns.rs
+  s_6a7400f05901ed::t_63a0b37c633350 12-13
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_9d829460d067f0 12-13
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_4f9f2c90e8d17b 13-14
+crates/colab-lang-ts/src/patterns.rs
+  s_6a7400f05901ed::t_9944012393bfff 46-48
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_95d45912a50eef 5-10,12,23-28,31,40,43,120-125,128-129
+crates/colab-rewrite/src/pattern/compile.rs
+  s_6a7400f05901ed::t_caa4839cc940b9 1-3
+crates/colab-rewrite/src/pattern/parse.rs
+  s_6a7400f05901ed::t_4bfd6430cec8e5 1-3
+crates/colab-rewrite/src/pattern/rewrite.rs
+  s_6a7400f05901ed::t_59389b7145a100 1-4,8-10,216-219,225,239-240,378
+crates/colab-rewrite/src/pattern/tests.rs
+  s_6a7400f05901ed::t_baf3524878e595 2-4,7-64,721
+crates/colab-rewrite/src/pattern/tree.rs
+  s_6a7400f05901ed::t_f61cdfbac3c550 110-133,142-143,145-146,148-149
+crates/colab-rewrite/src/syntax.rs
+  s_6a7400f05901ed::t_19684aa34cbd59 1-7,108,305
+crates/colab-rewrite/src/syntax/check.rs
+  s_6a7400f05901ed::t_c3d559a372db9d 1-3,228-229,231,310-314
+crates/colab-rewrite/src/syntax/delete.rs
+  s_6a7400f05901ed::t_a68137b41e85b7 1-2
+crates/colab-rewrite/src/syntax/rewrite.rs
+  s_6a7400f05901ed::t_70a5ec86ed51bc 1-2,16,394,415
+crates/colab-syntax/src/builder.rs
+  s_6a7400f05901ed::t_3b6d8d1b5abdbc 34,45,49-54,185
+crates/colab-syntax/src/from_tree_sitter.rs
+  s_6a7400f05901ed::t_5ee42056087727 51-55
+crates/colab-syntax/src/lib.rs
+  s_6a7400f05901ed::t_03225cc8dda27d 102-128,187-188,213-216,218-222
+crates/colab-syntax/src/pattern.rs
+  s_6a7400f05901ed::t_c53aa45cf0fcaa 2
+docs/architecture.md
+  s_6a7400f05901ed::t_80e106290db427 34-38
+docs/development-plan.md
+  s_6a7400f05901ed::t_040136ea0adc7c 441-458
+docs/operations.md
+  s_6a7400f05901ed::t_bf085cb27b8bd2 229-232
+llms-full.txt
+  s_6a7400f05901ed::t_d090b2107aa618 4170-4173,4741-4742
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ca48c111bbc60549df941c91985598797dd5801a",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
