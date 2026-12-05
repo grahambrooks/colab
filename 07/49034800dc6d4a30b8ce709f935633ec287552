@@ -1,0 +1,69 @@
+crates/colab-lang-c/src/patterns.rs
+  s_6a7400f05901ed::t_f92ee122b9b6af 22
+crates/colab-lang-cpp/src/patterns.rs
+  s_6a7400f05901ed::t_77d9518c7a1a09 21
+crates/colab-lang-csharp/src/patterns.rs
+  s_6a7400f05901ed::t_ae6e5632981942 19
+crates/colab-lang-go/src/patterns.rs
+  s_6a7400f05901ed::t_84114c21a1ce62 17
+crates/colab-lang-java/src/patterns.rs
+  s_6a7400f05901ed::t_5396b83139ce26 19
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_1f33c97019c256 15
+crates/colab-lang-kotlin/src/patterns.rs
+  s_6a7400f05901ed::t_249016937d4dc9 14
+crates/colab-lang-markdown/src/lib.rs
+  s_6a7400f05901ed::t_42465aa99d8d2d 347
+crates/colab-lang-php/src/patterns.rs
+  s_6a7400f05901ed::t_4e41909b0f8b43 23-25
+crates/colab-lang-python/src/patterns.rs
+  s_6a7400f05901ed::t_8424739b43c7a1 14
+crates/colab-lang-ruby/src/patterns.rs
+  s_6a7400f05901ed::t_7fa8ee578ff732 14
+crates/colab-lang-rust/src/patterns.rs
+  s_6a7400f05901ed::t_6b10f0ed98fced 19,65-68,85-89,156-171
+crates/colab-lang-swift/src/patterns.rs
+  s_6a7400f05901ed::t_52b2b57b3b2703 14
+crates/colab-lang-ts/src/patterns.rs
+  s_6a7400f05901ed::t_b6304907a12c6e 26-28
+crates/colab-lang-tsx/src/patterns.rs
+  s_6a7400f05901ed::t_6944c11bb79e2e 24-26
+crates/colab-rewrite/src/generalize.rs
+  s_6a7400f05901ed::t_75563d783cd6a3 23,27-31,76-77,87,92,94,173,176-177,184,218,224,243,246-249,252,287,295,300-301,375,378,389,391,396,399-400,409,413,418,486-487,496,500-501,505
+crates/colab-rewrite/src/language.rs
+  s_6a7400f05901ed::t_c126aab12a647c 137-140,142,254-257
+crates/colab-rewrite/src/pattern.rs
+  s_6a7400f05901ed::t_9b7dec407d2c1e 59-79,83-84
+crates/colab-rewrite/src/pattern/delete.rs
+  s_6a7400f05901ed::t_ddf778aea311f6 3-4,7-37,42-43,45,51,56-59,62-64,68,72-73,101-112,115
+crates/colab-rewrite/src/pattern/parse.rs
+  s_6a7400f05901ed::t_a6a1f02721951a 1-3,27,30-34,38-39,41,43,46,50
+crates/colab-rewrite/src/pattern/rule.rs
+  s_6a7400f05901ed::t_31eadeae6a2b24 171-174
+crates/colab-rewrite/src/pattern/tests.rs
+  s_6a7400f05901ed::t_1193b0f8924b40 68,83,628,699,979,982
+crates/colab-rewrite/src/pattern/tree.rs
+  s_6a7400f05901ed::t_b6167942669219 2-3,6,14-20,24-30,42-55,68-80,82-89,91,118,120,144
+crates/colab-rewrite/src/syntax.rs
+  s_6a7400f05901ed::t_40e4ddef628832 15,44,46-62,69-71,609
+crates/colab-rewrite/src/syntax/delete.rs
+  s_6a7400f05901ed::t_1f68a6775c366a 36-39,57
+crates/colab-rewrite/src/syntax/rewrite.rs
+  s_6a7400f05901ed::t_a1f11637ef54fb 186-187,332-343,347-348,365,587,601,615,617-618
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0749034800dc6d4a30b8ce709f935633ec287552",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
