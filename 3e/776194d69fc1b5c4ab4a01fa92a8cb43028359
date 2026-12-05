@@ -1,0 +1,57 @@
+CLAUDE.md
+  s_6a7400f05901ed::t_cc2714f93fb0d4 97,115
+Cargo.lock
+  s_6a7400f05901ed::t_b2ff8ec44029c1 276,399,401,543-549
+Cargo.toml
+  s_6a7400f05901ed::t_cfca35f0ebc7d7 30,73
+crates/colab-backends/Cargo.toml
+  s_6a7400f05901ed::t_36b2c0ddc4f6d3 44
+crates/colab-backends/tests/common/mod.rs
+  s_6a7400f05901ed::t_4d8094a52424a0 25-26,34
+crates/colab-backends/tests/js_parser.rs
+  s_6a7400f05901ed::t_ea5cebeb99159a 1-162
+crates/colab-backends/tests/syntax_tree.rs
+  s_6a7400f05901ed::t_da2b660f1e0ea7 24-27,164
+crates/colab-lang-js/Cargo.toml
+  s_6a7400f05901ed::t_45106ef2c42335 14-15
+crates/colab-lang-js/src/imports.rs
+  s_6a7400f05901ed::t_9a55669c9e7b5e 3-4,16-22,73-76,98,101,103,105-106,111-112,122-123,130-134,137,140-141,145-146,164,178-182,188-189,244,303,309,455,467,469-471
+crates/colab-lang-js/src/lib.rs
+  s_6a7400f05901ed::t_c6b587eedc675e 121
+crates/colab-lang-js/src/patterns.rs
+  s_6a7400f05901ed::t_46488f0bc39775 15
+crates/colab-parse-js/Cargo.toml
+  s_6a7400f05901ed::t_bd7b200839a929 1-15
+crates/colab-parse-js/src/lexer.rs
+  s_6a7400f05901ed::t_fd10a1f5cf44c3 1-675
+crates/colab-parse-js/src/lib.rs
+  s_6a7400f05901ed::t_5817ce49bc21c9 1-259
+crates/colab-parse-js/src/names.rs
+  s_6a7400f05901ed::t_a9353c3324f802 1-403
+crates/colab-parse-js/src/parser.rs
+  s_6a7400f05901ed::t_52ff5f9bc3a104 1-2223
+docs/architecture.md
+  s_6a7400f05901ed::t_18df7e6c078aca 53-54
+docs/development-plan.md
+  s_6a7400f05901ed::t_4efed302e8594d 578-583,670-684
+docs/features.md
+  s_6a7400f05901ed::t_3fdeb14b23d9ce 433-440
+llms-full.txt
+  s_6a7400f05901ed::t_25b726354ff35a 3433-3440
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3e776194d69fc1b5c4ab4a01fa92a8cb43028359",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
