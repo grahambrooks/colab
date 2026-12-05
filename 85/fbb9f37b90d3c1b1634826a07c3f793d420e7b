@@ -1,0 +1,35 @@
+.claude/skills/colab-extend/SKILL.md
+  s_cabb2715299875::t_63c3c77e8279ea 12-16
+.gitignore
+  s_cabb2715299875::t_4f2c2a5038ebfa 19-21
+CLAUDE.md
+  s_cabb2715299875::t_309ca38d9a7fe9 99-114
+crates/colab-cli/src/main.rs
+  s_cabb2715299875::t_390286c90d1e13 60-62
+crates/colab-core/src/walker.rs
+  s_cabb2715299875::t_501802a37e0d0c 34,290,354
+crates/colab-rewrite/src/pattern.rs
+  s_cabb2715299875::t_41e25244f87871 479,484-509,882-890
+docs/dogfood-log.md
+  s_cabb2715299875::t_97e16f1cd51030 1-12
+docs/dogfooding.md
+  s_cabb2715299875::t_e61c573fb35f88 1-134
+scripts/dogfood.sh
+  s_cabb2715299875::t_b9f312476505b8 1-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "85fbb9f37b90d3c1b1634826a07c3f793d420e7b",
+  "prompts": {},
+  "sessions": {
+    "s_cabb2715299875": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4a6af2a8-d2cb-4c52-834a-2b6e632d8d65",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
