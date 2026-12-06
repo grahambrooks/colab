@@ -65,7 +65,7 @@ lalrpop-util 0.23.2             Apache-2.0 OR MIT
 libc 0.2.191                    MIT OR Apache-2.0
 lock_api 0.4.14                 MIT OR Apache-2.0
 log 0.4.35                      MIT OR Apache-2.0
-memchr 2.8.3                    Unlicense OR MIT
+memchr 2.8.4                    Unlicense OR MIT
 memoffset 0.9.1                 MIT
 miow 0.6.1                      MIT OR Apache-2.0
 new_debug_unreachable 1.0.6     MIT
@@ -102,7 +102,7 @@ scopeguard 1.2.0                MIT OR Apache-2.0
 serde 1.0.229                   MIT OR Apache-2.0
 serde_core 1.0.229              MIT OR Apache-2.0
 serde_derive 1.0.229            MIT OR Apache-2.0
-serde_json 1.0.154              MIT OR Apache-2.0
+serde_json 1.0.156              MIT OR Apache-2.0
 sha3 0.12.0                     MIT OR Apache-2.0
 similar 3.2.1                   Apache-2.0
 siphasher 1.0.4                 MIT OR Apache-2.0
@@ -145,7 +145,7 @@ Shipped by ignore 0.4.35 (COPYING)
 Shipped by jiff 1.1.0 (COPYING)
 Shipped by jiff-core 1.1.0 (COPYING)
 Shipped by jiff-static 1.1.0 (COPYING)
-Shipped by memchr 2.8.3 (COPYING)
+Shipped by memchr 2.8.4 (COPYING)
 Shipped by same-file 1.0.6 (COPYING)
 Shipped by walkdir 2.5.1 (COPYING)
 Shipped by winapi-util 0.1.11 (COPYING)
@@ -162,7 +162,7 @@ Shipped by ignore 0.4.35 (LICENSE-MIT)
 Shipped by jiff 1.1.0 (LICENSE-MIT)
 Shipped by jiff-core 1.1.0 (LICENSE-MIT)
 Shipped by jiff-static 1.1.0 (LICENSE-MIT)
-Shipped by memchr 2.8.3 (LICENSE-MIT)
+Shipped by memchr 2.8.4 (LICENSE-MIT)
 Shipped by walkdir 2.5.1 (LICENSE-MIT)
 
 The MIT License (MIT)
@@ -195,7 +195,7 @@ Shipped by ignore 0.4.35 (UNLICENSE)
 Shipped by jiff 1.1.0 (UNLICENSE)
 Shipped by jiff-core 1.1.0 (UNLICENSE)
 Shipped by jiff-static 1.1.0 (UNLICENSE)
-Shipped by memchr 2.8.3 (UNLICENSE)
+Shipped by memchr 2.8.4 (UNLICENSE)
 Shipped by same-file 1.0.6 (UNLICENSE)
 Shipped by walkdir 2.5.1 (UNLICENSE)
 Shipped by winapi-util 0.1.11 (UNLICENSE)
@@ -1751,7 +1751,7 @@ Shipped by rustc-literal-escaper 0.0.8 (LICENSE-MIT)
 Shipped by serde 1.0.229 (LICENSE-MIT)
 Shipped by serde_core 1.0.229 (LICENSE-MIT)
 Shipped by serde_derive 1.0.229 (LICENSE-MIT)
-Shipped by serde_json 1.0.154 (LICENSE-MIT)
+Shipped by serde_json 1.0.156 (LICENSE-MIT)
 Shipped by smol_str 0.3.7 (LICENSE-MIT)
 Shipped by syn 3.0.10 (LICENSE-MIT)
 Shipped by text-size 1.1.1 (LICENSE-MIT)
@@ -3002,7 +3002,7 @@ Shipped by rustc-literal-escaper 0.0.8 (LICENSE-APACHE)
 Shipped by serde 1.0.229 (LICENSE-APACHE)
 Shipped by serde_core 1.0.229 (LICENSE-APACHE)
 Shipped by serde_derive 1.0.229 (LICENSE-APACHE)
-Shipped by serde_json 1.0.154 (LICENSE-APACHE)
+Shipped by serde_json 1.0.156 (LICENSE-APACHE)
 Shipped by syn 3.0.10 (LICENSE-APACHE)
 Shipped by thin-vec 0.2.21 (LICENSE-APACHE)
 Shipped by unicode-ident 1.0.27 (LICENSE-APACHE)
