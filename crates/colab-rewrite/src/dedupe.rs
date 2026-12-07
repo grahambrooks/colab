@@ -678,7 +678,64 @@ fn analyse_parsed(
 }
 
 /// Snap `range` inward to the whole children of the nearest container.
+/// Detectors in Simian's manner skip lines holding only closing brackets,
+/// so a whole function's run ends before its `}`, and they report code,
+/// not the doc comments and attributes a parser counts as part of the
+/// item. If the run snaps to nothing as given, it's tried again through
+/// the closing brackets and blank lines after it, and from the start of
+/// the declaration it begins in, if only comments and attributes come
+/// before the run there.
 fn snap<'t>(
+    flow: &FlowKinds,
+    p: &'t Parsed<'_>,
+    index: usize,
+    range: Range<usize>,
+) -> Result<Snapped<'t>, Refusal> {
+    let first = snap_once(flow, p, index, range.clone());
+    if first.is_ok() {
+        return first;
+    }
+    let text = p.tree.text().as_bytes();
+    let mut end = range.end;
+    while end < text.len() && (text[end].is_ascii_whitespace() || b"})];,".contains(&text[end])) {
+        end += 1;
+    }
+    // Up to the last bracket: a node covering the run ends there.
+    while end > range.end && text[end - 1].is_ascii_whitespace() {
+        end -= 1;
+    }
+    let mut start = range.start;
+    let declaration = p.tree.root().covering(start..end).filter(|n| {
+        let kind = n.kind_name();
+        flow.functions.contains(&kind) || flow.types.contains(&kind)
+    });
+    if let Some(d) = declaration {
+        let preamble = |c: &Node<'_>| {
+            c.is_extra()
+                || c.is_trivia()
+                || c.kind_name() == "doc_comment"
+                || c.kind_name() == flow.attribute
+        };
+        let code = d
+            .children()
+            .find(|c| !preamble(c))
+            .map_or(d.start(), |c| c.start());
+        if d.start() < start
+            && code >= start
+            && text[d.start()..start]
+                .iter()
+                .any(|b| !b.is_ascii_whitespace())
+        {
+            start = d.start();
+        }
+    }
+    if (start, end) == (range.start, range.end) {
+        return first;
+    }
+    snap_once(flow, p, index, start..end).or(first)
+}
+
+fn snap_once<'t>(
     flow: &FlowKinds,
     p: &'t Parsed<'_>,
     index: usize,
@@ -763,10 +820,11 @@ fn describe(s: &Snapped<'_>) -> String {
     format!("{} ({})", kinds.len(), kinds.join(", "))
 }
 
-/// The significant children: tokens and nodes, comments left out.
+/// The significant children: tokens and nodes, comments left out (doc
+/// comments too, which Rust's parser makes children of their item).
 fn significant<'t>(n: Node<'t>) -> Vec<Node<'t>> {
     n.children()
-        .filter(|c| !c.is_extra() && !c.is_trivia())
+        .filter(|c| !c.is_extra() && !c.is_trivia() && c.kind_name() != "doc_comment")
         .collect()
 }
 
@@ -1590,6 +1648,30 @@ mod tests {
         let other = BODY.replace("total * 10", "total * 20");
         let differs = analyse_rust(&places(&other), 6);
         assert_eq!(differs.refusal.unwrap().reason, "differs");
+    }
+
+    #[test]
+    fn a_run_stopping_before_a_functions_closing_brace_is_the_whole_function() {
+        // Simian and mimeo skip lines holding only `}`: the run reported
+        // for a whole function ends on its last statement. And they report
+        // code: b's run starts below its doc comment, which the parser
+        // counts as part of the function (and which changes nothing).
+        let item = |name: &str| format!("fn {name}() {{\n{BODY}\n}}\n");
+        let source = format!("{}\n/// Doc.\n/// More.\n{}", item("a"), item("b"));
+        let n = u32::try_from(BODY.lines().count()).unwrap_or(u32::MAX);
+        let places: Vec<DuplicatePlace> = [(1, n + 1), (n + 6, 2 * n + 6)]
+            .into_iter()
+            .map(|(start_line, end_line)| DuplicatePlace {
+                path: "src/lib.rs".into(),
+                source: source.clone(),
+                start_line,
+                end_line,
+            })
+            .collect();
+        let a = analyse_rust(&places, 6);
+        assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{a:#?}");
+        assert_eq!(a.shape, Some("items"));
+        assert_eq!(a.snapped, [(1, n + 2), (n + 4, 2 * n + 7)]);
     }
 }
 
