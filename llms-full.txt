@@ -2612,9 +2612,16 @@ differently can be lined up).
 
 Where the shared code should go, and whether a language server's extract
 applies, are left to the caller (Atrium asks its own language servers).
-Rust is supported; other languages report `unsupported_language` until
-their backend gives the analysis its kind table
-(`colab_rewrite::dedupe::FlowKinds`).
+Rust, Go, Python, Swift, JavaScript and TypeScript (and their JSX) are
+supported; other languages report `unsupported_language` until their
+backend gives the analysis its kind table
+(`colab_rewrite::dedupe::FlowKinds`). Free variables are the enclosing
+function's own (its parameters and earlier locals, including a local
+called as a function): a package, module or file-level name stays
+reachable from a shared function in the same file, so it is not a
+parameter. Tests are known by attribute (`#[test]`, `@Test`), folder
+(`tests`) or file name (`_test.go`, `test_*.py`, `*Tests.swift`,
+`*.test.ts`).
 
 ### `colab schema`
 

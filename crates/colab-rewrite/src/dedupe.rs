@@ -52,18 +52,30 @@ pub struct FlowKinds {
     /// Bodies of their own (closures, nested functions): not looked into
     /// for exits or writes.
     pub nested_bodies: &'static [&'static str],
-    /// Binary expressions; one whose operator is in `assign_ops` assigns
-    /// its `left` field.
+    /// Kinds that start with a keyword deciding what they are: `return` or
+    /// `throw` (an exit), `break` or `continue` (a loop exit). Swift's
+    /// `control_transfer_statement`.
+    pub keyword_exits: &'static [&'static str],
+    /// Assignments: one of these kinds holding an operator token in
+    /// `assign_ops` assigns its first `assign_targets` field.
     pub binary: &'static [&'static str],
     pub assign_ops: &'static [&'static str],
+    pub assign_targets: &'static [&'static str],
+    /// `x++`, `x--`: these kinds write their first named child.
+    pub increments: &'static [&'static str],
     /// A `&mut x`: this kind, holding a `mutable_marker` token.
     pub references: &'static [&'static str],
     pub mutable_marker: &'static str,
     /// Fields under which identifiers are declared (`let` patterns,
-    /// closure and function parameters).
+    /// closure and function parameters): `field`, or `kind.field` when
+    /// the field means a declaration only in that kind (Go's
+    /// `short_var_declaration.left`, where an assignment's `left` writes).
     pub binding_fields: &'static [&'static str],
-    /// A variable read: a path of one segment.
+    /// A variable read: Rust's path of one segment, or an identifier.
     pub value_paths: &'static [&'static str],
+    /// Kinds that are values though they aren't `*_literal` or
+    /// `*_expression`: `nil`, `true`, Python's `integer`, TS's `number`.
+    pub values: &'static [&'static str],
     /// Nodes that are names (a declaration's, a method's, a field's):
     /// never a parameter.
     pub name_kinds: &'static [&'static str],
@@ -79,7 +91,15 @@ pub struct FlowKinds {
     /// An attribute on an item, and the texts in one that mark tests.
     pub attribute: &'static str,
     pub test_markers: &'static [&'static str],
+    /// Whether a file, by its name, holds tests (`_test.go`).
+    pub test_file: fn(&str) -> bool,
 }
+
+/// The assignment operators the C family shares.
+const ASSIGN_OPS: &[&str] = &[
+    "=", "+=", "-=", "*=", "/=", "%=", "<<=", ">>=", "&=", "|=", "^=", "&^=", "**=", "//=", "@=",
+    "??=", "||=", "&&=", ">>>=",
+];
 
 /// Rust, on rust-analyzer's parser (colab's own trees for Rust).
 pub static RUST_FLOW: FlowKinds = FlowKinds {
@@ -89,14 +109,16 @@ pub static RUST_FLOW: FlowKinds = FlowKinds {
     loop_exits: &["break_expr", "continue_expr"],
     loops: &["loop_expr", "while_expr", "for_expr"],
     nested_bodies: &["closure_expr", "fn"],
+    keyword_exits: &[],
     binary: &["bin_expr"],
-    assign_ops: &[
-        "=", "+=", "-=", "*=", "/=", "%=", "<<=", ">>=", "&=", "|=", "^=",
-    ],
+    assign_ops: ASSIGN_OPS,
+    assign_targets: &["left"],
+    increments: &[],
     references: &["ref_expr"],
     mutable_marker: "mut_kw",
     binding_fields: &["pattern", "parameters"],
     value_paths: &["path_expr"],
+    values: &[],
     name_kinds: &["name", "name_ref"],
     identifier: "ident",
     macros: &["macro_call"],
@@ -105,6 +127,172 @@ pub static RUST_FLOW: FlowKinds = FlowKinds {
     types: &["impl", "trait"],
     attribute: "attr",
     test_markers: &["cfg(test)", "#[test]", "tokio::test"],
+    test_file: |_| false,
+};
+
+/// Go, on colab's Go parser.
+pub static GO_FLOW: FlowKinds = FlowKinds {
+    statement_containers: &["statement_list"],
+    item_containers: &["source_file"],
+    returns: &["return_statement"],
+    loop_exits: &["break_statement", "continue_statement"],
+    loops: &["for_statement"],
+    nested_bodies: &["func_literal", "function_declaration", "method_declaration"],
+    keyword_exits: &[],
+    binary: &["assignment_statement"],
+    assign_ops: ASSIGN_OPS,
+    assign_targets: &["left"],
+    increments: &["inc_statement", "dec_statement"],
+    references: &[],
+    mutable_marker: "",
+    binding_fields: &[
+        "short_var_declaration.left",
+        "range_clause.left",
+        "var_spec.name",
+        "const_spec.name",
+        "parameters",
+        "receiver",
+    ],
+    value_paths: &["identifier"],
+    values: &["nil", "true", "false", "iota"],
+    name_kinds: &["field_identifier", "type_identifier", "package_identifier"],
+    identifier: "identifier",
+    macros: &[],
+    token_trees: &[],
+    functions: &["function_declaration", "method_declaration"],
+    types: &[],
+    attribute: "",
+    test_markers: &[],
+    test_file: |name| name.ends_with("_test.go"),
+};
+
+/// Python, on colab's Python parser. An assignment declares (Python has
+/// no separate declaration); `+=` writes.
+pub static PYTHON_FLOW: FlowKinds = FlowKinds {
+    statement_containers: &["block", "module"],
+    item_containers: &[],
+    returns: &["return_statement"],
+    loop_exits: &["break_statement", "continue_statement"],
+    loops: &["for_statement", "while_statement"],
+    nested_bodies: &["lambda", "function_definition", "class_definition"],
+    keyword_exits: &[],
+    binary: &["augmented_assignment"],
+    assign_ops: ASSIGN_OPS,
+    assign_targets: &["left"],
+    increments: &[],
+    references: &[],
+    mutable_marker: "",
+    binding_fields: &["assignment.left", "for_statement.left", "parameters"],
+    value_paths: &["identifier"],
+    values: &[
+        "integer",
+        "float",
+        "string",
+        "true",
+        "false",
+        "none",
+        "concatenated_string",
+    ],
+    name_kinds: &[],
+    identifier: "identifier",
+    macros: &[],
+    token_trees: &[],
+    functions: &["function_definition"],
+    types: &["class_definition"],
+    attribute: "decorator",
+    test_markers: &["pytest"],
+    test_file: |name| {
+        name.ends_with(".py") && (name.starts_with("test_") || name.ends_with("_test.py"))
+    },
+};
+
+/// Swift, on colab's Swift parser.
+pub static SWIFT_FLOW: FlowKinds = FlowKinds {
+    statement_containers: &["statements"],
+    item_containers: &["source_file", "class_body"],
+    // `try` propagates an error out of the run, as Rust's `?` does.
+    returns: &["try_expression"],
+    loop_exits: &[],
+    loops: &["for_statement", "while_statement", "repeat_while_statement"],
+    nested_bodies: &["lambda_literal", "function_declaration"],
+    keyword_exits: &["control_transfer_statement"],
+    binary: &["assignment"],
+    assign_ops: ASSIGN_OPS,
+    assign_targets: &["target"],
+    increments: &[],
+    references: &[],
+    mutable_marker: "",
+    binding_fields: &[
+        "bound_identifier",
+        "lambda_parameter.name",
+        "parameter.name",
+    ],
+    value_paths: &["simple_identifier"],
+    values: &["nil"],
+    name_kinds: &["type_identifier", "user_type"],
+    identifier: "simple_identifier",
+    macros: &[],
+    token_trees: &[],
+    functions: &["function_declaration"],
+    types: &["class_declaration", "protocol_declaration"],
+    attribute: "attribute",
+    test_markers: &["@Test", "@Suite"],
+    test_file: |name| name.ends_with("Tests.swift") || name.ends_with("Test.swift"),
+};
+
+/// JavaScript and TypeScript (and their JSX), on colab's JS parser.
+pub static JS_FLOW: FlowKinds = FlowKinds {
+    statement_containers: &["statement_block", "program"],
+    item_containers: &["class_body"],
+    returns: &["return_statement"],
+    loop_exits: &["break_statement", "continue_statement"],
+    loops: &[
+        "for_statement",
+        "for_in_statement",
+        "while_statement",
+        "do_statement",
+    ],
+    nested_bodies: &[
+        "arrow_function",
+        "function_declaration",
+        "function_expression",
+        "method_definition",
+        "generator_function_declaration",
+    ],
+    keyword_exits: &[],
+    binary: &["assignment_expression", "augmented_assignment_expression"],
+    assign_ops: ASSIGN_OPS,
+    assign_targets: &["left"],
+    increments: &["update_expression"],
+    references: &[],
+    mutable_marker: "",
+    binding_fields: &[
+        "variable_declarator.name",
+        "for_in_statement.left",
+        "pattern",
+        "parameters",
+    ],
+    value_paths: &["identifier"],
+    values: &[
+        "number",
+        "string",
+        "true",
+        "false",
+        "null",
+        "undefined",
+        "this",
+        "template_string",
+        "regex",
+    ],
+    name_kinds: &["property_identifier", "type_identifier"],
+    identifier: "identifier",
+    macros: &[],
+    token_trees: &[],
+    functions: &["function_declaration", "method_definition"],
+    types: &["class_declaration"],
+    attribute: "decorator",
+    test_markers: &[],
+    test_file: |name| name.contains(".test.") || name.contains(".spec."),
 };
 
 /// Text shown as evidence is cut to this many characters.
@@ -431,8 +619,17 @@ fn analyse_parsed(
     // 4. Free variables, outputs, what the fallback can't move.
     if statements {
         let own = declared(flow, &first.nodes);
-        for read in free_reads(flow, &first.nodes, &outer, &own) {
-            let name = read_name(flow, read).unwrap_or_default().to_string();
+        // Only names the enclosing function declares (parameters, earlier
+        // locals) are its variables; a package, module or file-level name
+        // is reachable from the shared function too.
+        let locals = function_locals(flow, first);
+        for read in free_reads(flow, &first.nodes, &outer, &own, &locals) {
+            let name = free_name(flow, read, &locals)
+                .unwrap_or_default()
+                .to_string();
+            if !locals.contains(&name) {
+                continue;
+            }
             // The same read in every place, through the comparison's map.
             let mut nodes = vec![read];
             nodes.extend((1..parsed.len()).filter_map(|k| corr[k].get(&read.id()).copied()));
@@ -534,8 +731,14 @@ fn snap<'t>(
             vec![p.evidence(index, span)],
         )));
     }
+    // Whole functions or types at a file's top level are declarations, even
+    // where that level also holds statements (a Python module).
+    let declarations = nodes.iter().all(|n| {
+        let kind = n.kind_name();
+        flow.functions.contains(&kind) || flow.types.contains(&kind)
+    });
     Ok(Snapped {
-        statements: flow.statement_containers.contains(&node.kind_name()),
+        statements: flow.statement_containers.contains(&node.kind_name()) && !declarations,
         container: node,
         nodes,
         range: span,
@@ -590,11 +793,52 @@ fn lift<'t>(n: Node<'t>, tops: &HashSet<usize>) -> Node<'t> {
     let mut n = n;
     while !tops.contains(&n.id()) {
         match n.parent() {
-            Some(p) if significant(p).len() == 1 => n = p,
+            // A string's contents stand for the string, quotes and all.
+            Some(p) if significant(p).len() == 1 || is_string(p) => n = p,
             _ => break,
         }
     }
     n
+}
+
+/// A string or other literal whose contents sit between delimiters.
+fn is_string(n: Node<'_>) -> bool {
+    let kind = n.kind_name();
+    kind.ends_with("literal") || kind.contains("string")
+}
+
+/// Whether `n` sits in a field that declares (`flow.binding_fields`).
+fn is_binding(flow: &FlowKinds, n: Node<'_>) -> bool {
+    let Some(field) = n.field_name() else {
+        return false;
+    };
+    flow.binding_fields.iter().any(|b| match b.split_once('.') {
+        Some((kind, f)) => f == field && n.parent().is_some_and(|p| p.kind_name() == kind),
+        None => *b == field,
+    })
+}
+
+/// The node an assignment or increment writes.
+fn write_target<'t>(flow: &FlowKinds, n: Node<'t>) -> Option<Node<'t>> {
+    if flow.increments.contains(&n.kind_name()) {
+        return n.named_children().find(|c| !c.is_extra() && !c.is_trivia());
+    }
+    if !is_assignment(flow, n) {
+        return None;
+    }
+    flow.assign_targets.iter().find_map(|f| n.child_by_field(f))
+}
+
+/// What a keyword-led statement does, by its keyword: `return`, `throw`,
+/// `break`, `continue`.
+fn keyword(flow: &FlowKinds, n: Node<'_>) -> Option<&'static str> {
+    if !flow.keyword_exits.contains(&n.kind_name()) {
+        return None;
+    }
+    let first = n.children().find(|c| !c.is_extra() && !c.is_trivia())?;
+    ["return", "throw", "break", "continue"]
+        .into_iter()
+        .find(|k| first.text() == *k)
 }
 
 fn contains(outer: Node<'_>, inner: Node<'_>) -> bool {
@@ -611,14 +855,17 @@ fn is_assignment(flow: &FlowKinds, n: Node<'_>) -> bool {
 /// Why a difference can't be a parameter, if it can't.
 fn blocking(flow: &FlowKinds, nodes: &[Node<'_>]) -> Option<String> {
     for n in nodes {
+        if is_binding(flow, *n) {
+            return Some("the copies declare different names".into());
+        }
         if let Some(field) = n.field_name() {
             if NAME_FIELDS.contains(&field) {
                 return Some(format!("a name differs (its `{field}`)"));
             }
-            if flow.binding_fields.contains(&field) {
-                return Some("the copies declare different names".into());
-            }
-            if field == "left" && n.parent().is_some_and(|p| is_assignment(flow, p)) {
+            if n.parent()
+                .and_then(|p| write_target(flow, p))
+                .is_some_and(|t| t.id() == n.id())
+            {
                 return Some("the copies assign different variables".into());
             }
         }
@@ -635,6 +882,7 @@ fn blocking(flow: &FlowKinds, nodes: &[Node<'_>]) -> Option<String> {
             return Some("a macro call's arguments differ".into());
         }
         let value = kind == flow.identifier
+            || flow.values.contains(&kind)
             || kind == "literal"
             || kind.ends_with("_literal")
             || kind.ends_with("_expr")
@@ -650,9 +898,7 @@ fn blocking(flow: &FlowKinds, nodes: &[Node<'_>]) -> Option<String> {
 fn declared(flow: &FlowKinds, nodes: &[Node<'_>]) -> HashSet<String> {
     let mut out = HashSet::new();
     for n in nodes.iter().flat_map(colab_syntax::Node::descendants) {
-        if n.field_name()
-            .is_some_and(|f| flow.binding_fields.contains(&f))
-        {
+        if is_binding(flow, n) {
             for d in n.descendants() {
                 if d.kind_name() == flow.identifier {
                     out.insert(d.text().to_string());
@@ -721,6 +967,34 @@ fn read_name<'t>(flow: &FlowKinds, n: Node<'t>) -> Option<&'t str> {
     (plain && name != "self").then_some(name)
 }
 
+/// The names declared in the function (or closure) around the run, outside
+/// the run: its parameters and locals. Empty at file level: a file's own
+/// names (imports, globals) are reachable from a function in that file.
+fn function_locals(flow: &FlowKinds, s: &Snapped<'_>) -> HashSet<String> {
+    let mut up = s.nodes[0].parent();
+    let function = loop {
+        let Some(p) = up else {
+            return HashSet::new();
+        };
+        let kind = p.kind_name();
+        if flow.functions.contains(&kind) || flow.nested_bodies.contains(&kind) {
+            break p;
+        }
+        up = p.parent();
+    };
+    let mut out = HashSet::new();
+    for n in function.descendants() {
+        if is_binding(flow, n) && !(s.range.start <= n.start() && n.end() <= s.range.end) {
+            for d in n.descendants() {
+                if d.kind_name() == flow.identifier {
+                    out.insert(d.text().to_string());
+                }
+            }
+        }
+    }
+    out
+}
+
 /// Every read of a variable the run doesn't declare, outside the holes,
 /// in order: one parameter per name, each read marked.
 fn free_reads<'t>(
@@ -728,31 +1002,56 @@ fn free_reads<'t>(
     nodes: &[Node<'t>],
     holes: &[Node<'t>],
     declared: &HashSet<String>,
+    locals: &HashSet<String>,
 ) -> Vec<Node<'t>> {
     nodes
         .iter()
         .flat_map(colab_syntax::Node::descendants)
         .filter(|n| {
-            read_name(flow, *n).is_some_and(|name| !declared.contains(name))
+            free_name(flow, *n, locals).is_some_and(|name| !declared.contains(name))
                 && !holes.iter().any(|h| contains(*h, *n))
         })
         .collect()
+}
+
+/// The variable `n` reads: a read by name, or a callee that is one of the
+/// function's own locals (Go's `row(rows.Scan)` where `row` is a
+/// parameter holding a function).
+fn free_name<'t>(flow: &FlowKinds, n: Node<'t>, locals: &HashSet<String>) -> Option<&'t str> {
+    read_name(flow, n).or_else(|| {
+        (flow.value_paths.contains(&n.kind_name())
+            && n.field_name() == Some("function")
+            && locals.contains(n.text()))
+        .then(|| n.text())
+    })
 }
 
 /// Locals the run's own statements declare that the rest of the block
 /// reads.
 fn outputs(flow: &FlowKinds, s: &Snapped<'_>) -> Vec<String> {
     let mut own: Vec<String> = Vec::new();
-    for n in &s.nodes {
+    // A statement's own declarations: Rust's `let` pattern is its child,
+    // Python's assignment target and TS's declarator lie deeper, but never
+    // inside a nested block or body (those are scoped to it).
+    fn bindings<'t>(flow: &FlowKinds, n: Node<'t>, out: &mut Vec<Node<'t>>) {
         for c in n.children() {
-            if c.field_name()
-                .is_some_and(|f| flow.binding_fields.contains(&f))
-            {
-                for d in c.descendants() {
-                    if d.kind_name() == flow.identifier && !own.iter().any(|o| o == d.text()) {
-                        own.push(d.text().to_string());
-                    }
-                }
+            let kind = c.kind_name();
+            if flow.statement_containers.contains(&kind) || flow.nested_bodies.contains(&kind) {
+                continue;
+            }
+            if is_binding(flow, c) {
+                out.push(c);
+            } else {
+                bindings(flow, c, out);
+            }
+        }
+    }
+    for n in &s.nodes {
+        let mut found = Vec::new();
+        bindings(flow, *n, &mut found);
+        for d in found.iter().flat_map(colab_syntax::Node::descendants) {
+            if d.kind_name() == flow.identifier && !own.iter().any(|o| o == d.text()) {
+                own.push(d.text().to_string());
             }
         }
     }
@@ -785,11 +1084,15 @@ fn flow_findings(
     for top in &s.nodes {
         visit(flow, *top, &mut |n| {
             let kind = n.kind_name();
+            let word = keyword(flow, n);
+            let loop_exit =
+                flow.loop_exits.contains(&kind) || matches!(word, Some("break" | "continue"));
             if flow.returns.contains(&kind)
-                || flow.loop_exits.contains(&kind) && !inside_loop(flow, n, *top)
+                || matches!(word, Some("return" | "throw"))
+                || loop_exit && !inside_loop(flow, n, *top)
             {
                 exits.push(p.evidence(index, n.range()));
-            } else if is_assignment(flow, n) && outer(n.child_by_field("left"))
+            } else if outer(write_target(flow, n))
                 || flow.references.contains(&kind)
                     && n.children().any(|c| c.kind_name() == flow.mutable_marker)
                     && outer(n.child_by_field("value"))
@@ -908,18 +1211,34 @@ fn scope(flow: &FlowKinds, parsed: &[Parsed<'_>], snapped: &[Snapped<'_>]) -> &'
     }
 }
 
-/// Whether `n` is test code: in an item carrying a test attribute (its
-/// own child, or a sibling just before it), or in a `tests` folder.
+/// Whether `n` is test code: in a `tests` folder or a test file by name
+/// (`_test.go`), or in an item carrying a test attribute (its own child or
+/// grandchild, as Swift's sit in its modifiers, or a sibling just before
+/// it).
 fn in_test(flow: &FlowKinds, p: &Parsed<'_>, n: Node<'_>) -> bool {
-    if p.place.path.components().any(|c| c.as_os_str() == "tests") {
+    if p.place
+        .path
+        .components()
+        .any(|c| c.as_os_str().eq_ignore_ascii_case("tests"))
+        || p.place
+            .path
+            .file_name()
+            .and_then(|f| f.to_str())
+            .is_some_and(flow.test_file)
+    {
         return true;
     }
     let marks = |a: Node<'_>| {
-        a.kind_name() == flow.attribute && flow.test_markers.iter().any(|m| a.text().contains(m))
+        !flow.attribute.is_empty()
+            && a.kind_name() == flow.attribute
+            && flow.test_markers.iter().any(|m| a.text().contains(m))
     };
     let mut up = Some(n);
     while let Some(item) = up {
-        if item.children().any(marks) {
+        if item
+            .children()
+            .any(|c| marks(c) || c.kind_name() == "modifiers" && c.children().any(marks))
+        {
             return true;
         }
         let mut before = item.prev_sibling();
@@ -948,7 +1267,9 @@ mod tests {
     /// Two copies of a body (each a function body's statements), in
     /// functions `a` and `b` of one file, as places.
     fn set(first: &str, second: &str) -> Vec<DuplicatePlace> {
-        let source = format!("fn a() {{\n{first}\n}}\n\nfn b() {{\n{second}\n}}\n");
+        // The variables the bodies read are the functions' parameters.
+        let params = "items: &[Item], lsp: &mut Lsp, x: X";
+        let source = format!("fn a({params}) {{\n{first}\n}}\n\nfn b({params}) {{\n{second}\n}}\n");
         let lines = |body: &str, at: u32| {
             (
                 at,
@@ -1218,5 +1539,210 @@ mod tests {
         let other = BODY.replace("total * 10", "total * 20");
         let differs = analyse_rust(&places(&other), 6);
         assert_eq!(differs.refusal.unwrap().reason, "differs");
+    }
+}
+
+/// The same behaviour in each language colab's own parsers read: one
+/// table of copies per language, the same expectations for all.
+#[cfg(test)]
+mod languages {
+    use super::*;
+
+    struct Lang {
+        parser: &'static dyn SourceParser,
+        flow: &'static FlowKinds,
+        path: &'static str,
+        prelude: &'static str,
+        /// The functions' first lines (`{}` is the name) and last line.
+        open: &'static str,
+        close: &'static str,
+        /// Seven lines reading `items` and `rate`, declaring `total` and
+        /// `tax`, using `log` (a package, not a variable) and calling `send`.
+        body: &'static str,
+        /// A line that returns early, and one that writes `count` (declared
+        /// nowhere in the run).
+        exit: &'static str,
+        write: &'static str,
+    }
+
+    const GO: Lang = Lang {
+        parser: &colab_parse_go::PARSER,
+        flow: &GO_FLOW,
+        path: "p/x.go",
+        prelude: "package p\n\n",
+        open: "func {}(items []Item, rate int, count int) {",
+        close: "}",
+        body: "\ttotal := 0\n\tfor _, i := range items {\n\t\ttotal += i.n * rate\n\t}\n\ttax := total / 100\n\tlog.Println(\"order\", tax)\n\tsend(total + tax)",
+        exit: "\tif tax == 0 {\n\t\treturn\n\t}",
+        write: "\tcount++",
+    };
+    const PYTHON: Lang = Lang {
+        parser: &colab_parse_python::PARSER,
+        flow: &PYTHON_FLOW,
+        path: "p/x.py",
+        prelude: "import log\n\n",
+        open: "def {}(items, rate, count):",
+        close: "",
+        body: "    total = 0\n    for i in items:\n        total += i.n * rate\n    tax = total / 100\n    log.info(\"order\", tax)\n    x = tax\n    send(total + tax)",
+        exit: "    if tax == 0:\n        return",
+        write: "    count += 1",
+    };
+    const SWIFT: Lang = Lang {
+        parser: &colab_parse_swift::PARSER,
+        flow: &SWIFT_FLOW,
+        path: "Sources/X.swift",
+        prelude: "import Foundation\n\n",
+        open: "func {}(items: [Item], rate: Int, count: Int) {",
+        close: "}",
+        body: "    var total = 0\n    for i in items {\n        total += i.n * rate\n    }\n    let tax = total / 100\n    log.info(\"order\", tax)\n    send(total + tax)",
+        exit: "    if tax == 0 { return }",
+        write: "    count += 1",
+    };
+    const TS: Lang = Lang {
+        parser: &colab_parse_js::TS_PARSER,
+        flow: &JS_FLOW,
+        path: "src/x.ts",
+        prelude: "import { log } from \"log\";\n\n",
+        open: "function {}(items: Item[], rate: number, count: number) {",
+        close: "}",
+        body: "  let total = 0;\n  for (const i of items) {\n    total += i.n * rate;\n  }\n  const tax = total / 100;\n  log.info(\"order\", tax);\n  send(total + tax);",
+        exit: "  if (tax === 0) { return; }",
+        write: "  count++;",
+    };
+    const ALL: [(&str, Lang); 4] = [("go", GO), ("python", PYTHON), ("swift", SWIFT), ("ts", TS)];
+
+    /// Two functions, `a` holding `first` and `b` holding `second`, as
+    /// places at their bodies' lines.
+    fn pair(l: &Lang, first: &str, second: &str) -> DuplicateAnalysis {
+        let mut source = l.prelude.to_string();
+        let mut spans = Vec::new();
+        for (name, body) in [("a", first), ("b", second)] {
+            source += &l.open.replace("{}", name);
+            source.push('\n');
+            let start = u32::try_from(source.lines().count()).unwrap_or(u32::MAX) + 1;
+            source += body;
+            source.push('\n');
+            spans.push((
+                start,
+                start + u32::try_from(body.lines().count()).unwrap_or(u32::MAX) - 1,
+            ));
+            source += l.close;
+            source += "\n\n";
+        }
+        let places: Vec<DuplicatePlace> = spans
+            .into_iter()
+            .map(|(start_line, end_line)| DuplicatePlace {
+                path: l.path.into(),
+                source: source.clone(),
+                start_line,
+                end_line,
+            })
+            .collect();
+        analyse(l.parser, l.flow, &places, 6)
+    }
+
+    #[test]
+    fn identical_copies_are_candidates_whose_parameters_are_the_functions_own() {
+        for (name, l) in ALL {
+            let a = pair(&l, l.body, l.body);
+            assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{name}: {a:#?}");
+            assert_eq!(a.scope, "same_file", "{name}");
+            let params: Vec<&str> = a.parameters.iter().map(|p| p.name.as_str()).collect();
+            // `log` is a package or module, not a parameter.
+            assert_eq!(params, ["items", "rate"], "{name}: {a:#?}");
+            assert!(a.fallback_blockers.is_empty(), "{name}: {a:#?}");
+        }
+    }
+
+    #[test]
+    fn a_number_that_differs_is_a_parameter() {
+        for (name, l) in ALL {
+            let a = pair(&l, l.body, &l.body.replace("/ 100", "/ 200"));
+            assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{name}: {a:#?}");
+            assert_eq!(a.parameters[0].values, ["100", "200"], "{name}: {a:#?}");
+        }
+    }
+
+    #[test]
+    fn a_callee_differing_only_in_case_blocks() {
+        for (name, l) in ALL {
+            let a = pair(&l, l.body, &l.body.replace("send(", "Send("));
+            let r = a
+                .refusal
+                .as_ref()
+                .unwrap_or_else(|| panic!("{name}: {a:#?}"));
+            assert_eq!(r.reason, "differs", "{name}");
+            let texts: Vec<&str> = r.evidence.iter().map(|e| e.text.as_str()).collect();
+            assert_eq!(texts, ["send", "Send"], "{name}");
+        }
+    }
+
+    #[test]
+    fn an_early_return_and_an_outer_write_need_a_language_server() {
+        for (name, l) in ALL {
+            let body = format!("{}\n{}\n{}", l.body, l.exit, l.write);
+            let a = pair(&l, &body, &body);
+            assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{name}: {a:#?}");
+            let reasons: Vec<&str> = a.fallback_blockers.iter().map(|f| f.reason).collect();
+            assert_eq!(reasons, ["early_exit", "mutates_outer"], "{name}: {a:#?}");
+        }
+    }
+
+    /// A Python module's own two runs: `first` at lines 2.., `second` after.
+    fn python_module(first: &str, second: &str) -> DuplicateAnalysis {
+        let source = format!("import re\n{first}\n\n{second}\n");
+        let n = u32::try_from(first.lines().count()).unwrap_or(u32::MAX);
+        let m = u32::try_from(second.lines().count()).unwrap_or(u32::MAX);
+        let places: Vec<DuplicatePlace> = [(2, n + 1), (n + 3, n + 2 + m)]
+            .into_iter()
+            .map(|(start_line, end_line)| DuplicatePlace {
+                path: "p/x.py".into(),
+                source: source.clone(),
+                start_line,
+                end_line,
+            })
+            .collect();
+        analyse(&colab_parse_python::PARSER, &PYTHON_FLOW, &places, 6)
+    }
+
+    #[test]
+    fn python_module_level_functions_are_declarations_and_its_names_no_parameters() {
+        let def = |name: &str| {
+            format!(
+                "def {name}(text):\n    parts = re.split(\",\", text)\n    out = []\n    for p in parts:\n        out.append(p.strip())\n    return out"
+            )
+        };
+        let a = python_module(&def("one"), &def("two"));
+        assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{a:#?}");
+        assert_eq!(a.shape, Some("items"));
+        assert_eq!(a.item_names, ["one", "two"]);
+
+        // Statements at module level: `re` and `text` are the module's own.
+        let run = "text = load()\nparts = re.split(\",\", text)\nout = []\nfor p in parts:\n    out.append(p.strip())\nsave(out)";
+        let a = python_module(run, run);
+        assert_eq!(a.shape, Some("statements"), "{a:#?}");
+        assert!(a.parameters.is_empty(), "{a:#?}");
+    }
+
+    #[test]
+    fn a_local_called_as_a_function_is_a_parameter_too() {
+        let mut go = GO;
+        go.open = "func {}(items []Item, rate int, each func(int)) {";
+        let body = go.body.replace("send(", "each(");
+        let a = pair(&go, &body, &body);
+        let params: Vec<&str> = a.parameters.iter().map(|p| p.name.as_str()).collect();
+        // `each` is the function's parameter; `send` (in GO's own body) isn't.
+        assert_eq!(params, ["items", "rate", "each"], "{a:#?}");
+    }
+
+    #[test]
+    fn test_files_are_known_by_name() {
+        assert!((GO_FLOW.test_file)("x_test.go") && !(GO_FLOW.test_file)("x.go"));
+        assert!((PYTHON_FLOW.test_file)("test_x.py") && (PYTHON_FLOW.test_file)("x_test.py"));
+        assert!((SWIFT_FLOW.test_file)("XTests.swift") && !(SWIFT_FLOW.test_file)("X.swift"));
+        assert!((JS_FLOW.test_file)("x.test.ts") && (JS_FLOW.test_file)("x.spec.js"));
+        let mut go = GO;
+        go.path = "p/x_test.go";
+        assert!(pair(&go, go.body, go.body).in_tests);
     }
 }

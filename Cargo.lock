@@ -615,8 +615,10 @@ version = "2026.12.3"
 dependencies = [
  "colab-core",
  "colab-parse-go",
+ "colab-parse-js",
  "colab-parse-python",
  "colab-parse-rust",
+ "colab-parse-swift",
  "colab-syntax",
  "regex",
  "similar",

@@ -60,6 +60,21 @@ mod tests {
     }
 
     #[test]
+    fn a_path_finds_the_backend_named_by_its_extension_first() {
+        let r = registry();
+        let lang = |p: &str| {
+            r.for_path(std::path::Path::new(p))
+                .map(colab_core::LanguageBackend::lang)
+        };
+        // JavaScript's fence names hold `ts` and `tsx` too, and it registers first.
+        assert_eq!(lang("a/x.tsx"), Some("tsx"));
+        assert_eq!(lang("a/x.ts"), Some("ts"));
+        assert_eq!(lang("a/x.jsx"), Some("js"));
+        assert_eq!(lang("a/x.rs"), Some("rust"));
+        assert_eq!(lang("a/x.unknown"), None);
+    }
+
+    #[test]
     fn language_names_are_unique_and_sorted() {
         let langs = registry().languages();
         let mut sorted = langs.clone();

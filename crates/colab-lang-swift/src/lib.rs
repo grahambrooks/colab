@@ -128,6 +128,14 @@ impl LanguageBackend for SwiftBackend {
         LANG.generalize(before, after)
     }
 
+    fn analyse_duplicates(
+        &self,
+        places: &[colab_core::DuplicatePlace],
+        threshold: u32,
+    ) -> Result<colab_core::DuplicateAnalysis> {
+        LANG.analyse_duplicates(&colab_rewrite::dedupe::SWIFT_FLOW, places, threshold)
+    }
+
     fn declarations(&self, source: &str) -> Option<Vec<colab_core::symbols::Declaration>> {
         Some(LANG.declarations(source))
     }

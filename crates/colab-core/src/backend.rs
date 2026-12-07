@@ -442,12 +442,18 @@ impl BackendRegistry {
     }
 
     /// The backend that reads `path`, by its extension: the one named by
-    /// it, or whose fence names hold it (`rs` for Rust).
+    /// it first (`tsx`, though JavaScript's fence names hold `tsx` too),
+    /// else one whose fence names hold it (`rs` for Rust).
     pub fn for_path(&self, path: &Path) -> Option<&dyn LanguageBackend> {
         let ext = path.extension()?.to_str()?;
         self.backends
             .iter()
-            .find(|b| b.lang() == ext || b.fence_names().contains(&ext))
+            .find(|b| b.lang() == ext)
+            .or_else(|| {
+                self.backends
+                    .iter()
+                    .find(|b| b.fence_names().contains(&ext))
+            })
             .map(std::convert::AsRef::as_ref)
     }
 }
