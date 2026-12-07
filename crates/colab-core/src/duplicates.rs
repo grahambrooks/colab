@@ -120,6 +120,73 @@ pub struct DuplicateAnalysis {
     /// `mutates_outer`, `too_many_outputs`. A language server's extract
     /// may still handle them.
     pub fallback_blockers: Vec<DuplicateFinding>,
+    /// Where each difference and each free variable is in each place, for
+    /// showing the copies side by side. Every difference found, even past
+    /// the first that blocks.
+    pub marks: Vec<DuplicateMark>,
+    /// For each place, the 1-based line each snapped statement (or item)
+    /// starts on: copies laid out differently align at these.
+    pub anchors: Vec<Vec<u32>>,
+}
+
+impl DuplicateAnalysis {
+    /// A set refused before any comparison: no places snapped, no marks.
+    pub fn refused(verdict: DuplicateVerdict, reason: &'static str, detail: String) -> Self {
+        Self {
+            verdict,
+            refusal: Some(DuplicateFinding {
+                reason,
+                detail,
+                evidence: Vec::new(),
+            }),
+            scope: "multi_file",
+            shape: None,
+            snapped: Vec::new(),
+            enclosing: Vec::new(),
+            in_tests: false,
+            parameters: Vec::new(),
+            returns: Vec::new(),
+            item_names: Vec::new(),
+            fallback_blockers: Vec::new(),
+            marks: Vec::new(),
+            anchors: Vec::new(),
+        }
+    }
+}
+
+/// What a mark is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DuplicateMarkKind {
+    /// A value that differs between the places: a parameter.
+    Parameter,
+    /// A variable the run reads but doesn't declare: a parameter too, the
+    /// same in every place.
+    Free,
+    /// A difference that can't be a parameter.
+    Blocking,
+}
+
+impl DuplicateMarkKind {
+    /// The wire name.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Parameter => "parameter",
+            Self::Free => "free",
+            Self::Blocking => "blocking",
+        }
+    }
+}
+
+/// One marked span in one place.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateMark {
+    /// Index into the set's places.
+    pub place: usize,
+    /// Bytes of that place's source.
+    pub range: std::ops::Range<usize>,
+    pub kind: DuplicateMarkKind,
+    /// The parameter's name, or why the difference blocks.
+    pub label: String,
 }
 
 /// The fixed hint for a reason: what would have to change for the set to

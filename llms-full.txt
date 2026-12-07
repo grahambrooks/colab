@@ -2603,6 +2603,13 @@ Each set gets one verdict:
 - `navigate_only`: `test_and_production` (some places are tests, some
   aren't), `cross_language` or `unsupported_language`.
 
+For showing the copies side by side, `--format json` also gives each set
+`marks` (every difference, past the first that blocks, and every free
+variable: `place`, byte `start` and `end` in that place's file, `kind`
+`parameter` / `free` / `blocking`, and a `label`) and `anchors` (per
+place, the line each snapped statement starts on, so copies laid out
+differently can be lined up).
+
 Where the shared code should go, and whether a language server's extract
 applies, are left to the caller (Atrium asks its own language servers).
 Rust is supported; other languages report `unsupported_language` until

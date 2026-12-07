@@ -440,6 +440,16 @@ impl BackendRegistry {
     pub fn languages(&self) -> Vec<&'static str> {
         self.backends.iter().map(|b| b.lang()).collect()
     }
+
+    /// The backend that reads `path`, by its extension: the one named by
+    /// it, or whose fence names hold it (`rs` for Rust).
+    pub fn for_path(&self, path: &Path) -> Option<&dyn LanguageBackend> {
+        let ext = path.extension()?.to_str()?;
+        self.backends
+            .iter()
+            .find(|b| b.lang() == ext || b.fence_names().contains(&ext))
+            .map(std::convert::AsRef::as_ref)
+    }
 }
 
 /// What `colab ast` is asked to print.

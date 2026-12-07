@@ -29,8 +29,8 @@ use std::ops::Range;
 use std::rc::Rc;
 
 use colab_core::{
-    DuplicateAnalysis, DuplicateEvidence, DuplicateFinding, DuplicateParameter, DuplicatePlace,
-    DuplicateVerdict,
+    DuplicateAnalysis, DuplicateEvidence, DuplicateFinding, DuplicateMark, DuplicateMarkKind,
+    DuplicateParameter, DuplicatePlace, DuplicateVerdict,
 };
 use colab_syntax::{Node, SourceParser, Tree};
 
@@ -214,19 +214,8 @@ pub fn analyse(
             }
         })
         .collect();
-    let mut out = DuplicateAnalysis {
-        verdict: DuplicateVerdict::Blocked,
-        refusal: None,
-        scope: "multi_file",
-        shape: None,
-        snapped: Vec::new(),
-        enclosing: Vec::new(),
-        in_tests: false,
-        parameters: Vec::new(),
-        returns: Vec::new(),
-        item_names: Vec::new(),
-        fallback_blockers: Vec::new(),
-    };
+    let mut out = DuplicateAnalysis::refused(DuplicateVerdict::Blocked, "", String::new());
+    out.refusal = None;
     match analyse_parsed(flow, &parsed, threshold, &mut out) {
         Ok(()) => out.verdict = DuplicateVerdict::Candidate,
         Err((verdict, f)) => {
@@ -268,6 +257,8 @@ fn analyse_parsed(
         let (from, _) = p.line_col(s.range.start);
         let (to, _) = p.line_col(s.range.end.saturating_sub(1).max(s.range.start));
         out.snapped.push((from, to));
+        out.anchors
+            .push(s.nodes.iter().map(|n| p.line_col(n.start()).0).collect());
         snapped.push(s);
     }
     out.enclosing = snapped
@@ -366,6 +357,19 @@ fn analyse_parsed(
         }
     }
     let mut params: Vec<DuplicateParameter> = Vec::new();
+    // The first difference that blocks is the refusal; every difference
+    // is marked, so the copies can be shown with all of them.
+    let mut refusal: Option<DuplicateFinding> = None;
+    let mark = |out: &mut DuplicateAnalysis, nodes: &[Node<'_>], kind, label: &str| {
+        for (place, n) in nodes.iter().enumerate() {
+            out.marks.push(DuplicateMark {
+                place,
+                range: n.range(),
+                kind,
+                label: label.to_string(),
+            });
+        }
+    };
     for hole in &outer {
         let mut nodes: Vec<Node<'_>> = vec![*hole];
         nodes.extend((1..parsed.len()).map(|k| corr[k][&hole.id()]));
@@ -387,30 +391,53 @@ fn analyse_parsed(
             Some("the declarations differ in a value: keeping one would lose the other's".into())
         };
         if let Some(why) = why {
-            let evidence = nodes
-                .iter()
-                .enumerate()
-                .map(|(i, n)| parsed[i].evidence(i, n.range()))
-                .collect();
-            return Err(blocked(finding("differs", why, evidence)));
+            mark(out, &nodes, DuplicateMarkKind::Blocking, &why);
+            if refusal.is_none() {
+                let evidence = nodes
+                    .iter()
+                    .enumerate()
+                    .map(|(i, n)| parsed[i].evidence(i, n.range()))
+                    .collect();
+                refusal = Some(finding("differs", why, evidence));
+            }
+            continue;
         }
         let values: Vec<String> = nodes.iter().map(|n| n.text().to_string()).collect();
-        if !params.iter().any(|p| p.values == values) {
-            params.push(DuplicateParameter {
-                name: format!("p{}", params.len() + 1),
-                values,
-            });
-        }
+        // The same values in two holes are one parameter, marked twice.
+        let name = match params.iter().find(|p| p.values == values) {
+            Some(p) => p.name.clone(),
+            None => {
+                let name = format!("p{}", params.len() + 1);
+                params.push(DuplicateParameter {
+                    name: name.clone(),
+                    values,
+                });
+                name
+            }
+        };
+        mark(out, &nodes, DuplicateMarkKind::Parameter, &name);
+    }
+    if let Some(f) = refusal {
+        return Err(blocked(f));
     }
 
     // 4. Free variables, outputs, what the fallback can't move.
     if statements {
         let own = declared(flow, &first.nodes);
-        for name in free_variables(flow, &first.nodes, &outer, &own) {
-            params.push(DuplicateParameter {
-                values: vec![name.clone(); parsed.len()],
-                name,
-            });
+        for read in free_reads(flow, &first.nodes, &outer, &own) {
+            let name = read_name(flow, read).unwrap_or_default().to_string();
+            // The same read in every place, through the comparison's map.
+            let mut nodes = vec![read];
+            nodes.extend((1..parsed.len()).filter_map(|k| corr[k].get(&read.id()).copied()));
+            if nodes.len() == parsed.len() {
+                mark(out, &nodes, DuplicateMarkKind::Free, &name);
+            }
+            if !params.iter().any(|p| p.name == name) {
+                params.push(DuplicateParameter {
+                    values: vec![name.clone(); parsed.len()],
+                    name,
+                });
+            }
         }
         out.returns = outputs(flow, first);
         if out.returns.len() > 1 {
@@ -687,25 +714,22 @@ fn read_name<'t>(flow: &FlowKinds, n: Node<'t>) -> Option<&'t str> {
     (plain && name != "self").then_some(name)
 }
 
-fn free_variables(
+/// Every read of a variable the run doesn't declare, outside the holes,
+/// in order: one parameter per name, each read marked.
+fn free_reads<'t>(
     flow: &FlowKinds,
-    nodes: &[Node<'_>],
-    holes: &[Node<'_>],
+    nodes: &[Node<'t>],
+    holes: &[Node<'t>],
     declared: &HashSet<String>,
-) -> Vec<String> {
-    let mut out: Vec<String> = Vec::new();
-    for n in nodes.iter().flat_map(colab_syntax::Node::descendants) {
-        let Some(name) = read_name(flow, n) else {
-            continue;
-        };
-        if holes.iter().any(|h| contains(*h, n)) {
-            continue;
-        }
-        if !declared.contains(name) && !out.iter().any(|o| o == name) {
-            out.push(name.to_string());
-        }
-    }
-    out
+) -> Vec<Node<'t>> {
+    nodes
+        .iter()
+        .flat_map(colab_syntax::Node::descendants)
+        .filter(|n| {
+            read_name(flow, *n).is_some_and(|name| !declared.contains(name))
+                && !holes.iter().any(|h| contains(*h, *n))
+        })
+        .collect()
 }
 
 /// Locals the run's own statements declare that the rest of the block
@@ -975,6 +999,74 @@ mod tests {
         let a = analyse_rust(&set(&body, &body), 6);
         let names: Vec<&str> = a.parameters.iter().map(|p| p.name.as_str()).collect();
         assert_eq!(names, ["items", "lsp", "x"], "{a:#?}");
+    }
+
+    /// Each mark of `kind` as (place, text).
+    fn marked(
+        a: &DuplicateAnalysis,
+        places: &[DuplicatePlace],
+        kind: DuplicateMarkKind,
+    ) -> Vec<(usize, String, String)> {
+        a.marks
+            .iter()
+            .filter(|m| m.kind == kind)
+            .map(|m| {
+                (
+                    m.place,
+                    places[m.place].source[m.range.clone()].to_string(),
+                    m.label.clone(),
+                )
+            })
+            .collect()
+    }
+
+    #[test]
+    fn values_and_free_variables_are_marked_in_every_place() {
+        let other = BODY.replace("total * 10", "total * 20");
+        let places = set(BODY, &other);
+        let a = analyse_rust(&places, 6);
+        assert_eq!(
+            marked(&a, &places, DuplicateMarkKind::Parameter),
+            [(0, "10".into(), "p1".into()), (1, "20".into(), "p1".into())]
+        );
+        assert_eq!(
+            marked(&a, &places, DuplicateMarkKind::Free),
+            [
+                (0, "items".into(), "items".into()),
+                (1, "items".into(), "items".into())
+            ]
+        );
+        // Every statement starts a line: six anchors in each place.
+        assert_eq!(a.anchors[0], (2..=7).collect::<Vec<u32>>());
+        assert_eq!(a.anchors[1], (11..=16).collect::<Vec<u32>>());
+    }
+
+    #[test]
+    fn every_difference_is_marked_though_the_first_blocks() {
+        let other = BODY
+            .replace("send(grand)", "Send(grand)")
+            .replace("total + tax", "total - tax");
+        let places = set(BODY, &other);
+        let a = analyse_rust(&places, 6);
+        assert_eq!(a.refusal.as_ref().unwrap().reason, "differs");
+        let texts: Vec<String> = marked(&a, &places, DuplicateMarkKind::Blocking)
+            .into_iter()
+            .map(|(_, t, _)| t)
+            .collect();
+        assert_eq!(texts, ["+", "-", "send", "Send"], "{a:#?}");
+    }
+
+    #[test]
+    fn copies_wrapped_differently_are_the_same_and_anchor_per_statement() {
+        let wrapped = BODY.replace(
+            "let tax = total * 10 / 100;",
+            "let tax =\n        total * 10 / 100;",
+        );
+        let a = analyse_rust(&set(BODY, &wrapped), 6);
+        assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{a:#?}");
+        assert_eq!(a.anchors[0], [2, 3, 4, 5, 6, 7]);
+        // The second copy's statements after the wrapped one start a line later.
+        assert_eq!(a.anchors[1], [11, 12, 14, 15, 16, 17]);
     }
 
     #[test]

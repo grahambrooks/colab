@@ -98,44 +98,15 @@ fn parse_input(value: &Value) -> Result<(Vec<InputSet>, Option<u32>)> {
     Ok((out, threshold))
 }
 
-/// The backend for `path`: the one whose fence names hold its extension.
-fn backend_for<'r>(
-    backends: &'r BackendRegistry,
-    path: &Path,
-) -> Option<&'r dyn colab_core::LanguageBackend> {
-    let ext = path.extension()?.to_str()?;
-    backends.languages().into_iter().find_map(|lang| {
-        let b = backends.get(lang)?;
-        (lang == ext || b.fence_names().contains(&ext)).then_some(b)
-    })
-}
-
-/// A refusal made here, before any backend sees the set.
 fn refused(verdict: DuplicateVerdict, reason: &'static str, detail: String) -> DuplicateAnalysis {
-    DuplicateAnalysis {
-        verdict,
-        refusal: Some(DuplicateFinding {
-            reason,
-            detail,
-            evidence: Vec::new(),
-        }),
-        scope: "multi_file",
-        shape: None,
-        snapped: Vec::new(),
-        enclosing: Vec::new(),
-        in_tests: false,
-        parameters: Vec::new(),
-        returns: Vec::new(),
-        item_names: Vec::new(),
-        fallback_blockers: Vec::new(),
-    }
+    DuplicateAnalysis::refused(verdict, reason, detail)
 }
 
 fn analyse_set(backends: &BackendRegistry, set: &InputSet, threshold: u32) -> DuplicateAnalysis {
     let langs: Vec<Option<&str>> = set
         .places
         .iter()
-        .map(|(p, _, _)| backend_for(backends, p).map(colab_core::LanguageBackend::lang))
+        .map(|(p, _, _)| backends.for_path(p).map(colab_core::LanguageBackend::lang))
         .collect();
     if langs.iter().any(|l| *l != langs[0]) {
         return refused(
@@ -144,7 +115,7 @@ fn analyse_set(backends: &BackendRegistry, set: &InputSet, threshold: u32) -> Du
             "the places are in different languages".into(),
         );
     }
-    let Some(backend) = backend_for(backends, &set.places[0].0) else {
+    let Some(backend) = backends.for_path(&set.places[0].0) else {
         return refused(
             DuplicateVerdict::NavigateOnly,
             "unsupported_language",
@@ -213,6 +184,14 @@ fn analysis_json(index: usize, set: &InputSet, a: &DuplicateAnalysis) -> Value {
         "returns": a.returns,
         "itemNames": a.item_names,
         "fallbackBlockers": a.fallback_blockers.iter().map(|f| finding_json(f, set)).collect::<Vec<_>>(),
+        "anchors": a.anchors,
+        "marks": a.marks.iter().map(|m| json!({
+            "place": m.place,
+            "start": m.range.start,
+            "end": m.range.end,
+            "kind": m.kind.as_str(),
+            "label": m.label,
+        })).collect::<Vec<_>>(),
     })
 }
 
