@@ -131,6 +131,15 @@ impl LanguageBackend for PythonBackend {
         LANG.analyse_duplicates(&colab_rewrite::dedupe::PYTHON_FLOW, places, threshold)
     }
 
+    fn plan_duplicate_extract(
+        &self,
+        places: &[colab_core::DuplicatePlace],
+        extracted: &[String],
+        name: &str,
+    ) -> Result<colab_core::DuplicatePlan> {
+        LANG.plan_duplicate_extract(&colab_rewrite::dedupe::PYTHON_FLOW, places, extracted, name)
+    }
+
     fn declarations(&self, source: &str) -> Option<Vec<colab_core::symbols::Declaration>> {
         Some(LANG.declarations(source))
     }

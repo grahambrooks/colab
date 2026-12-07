@@ -357,6 +357,24 @@ impl SourceLanguage {
         ))
     }
 
+    /// For `LanguageBackend::plan_duplicate_extract`, with the language's
+    /// [`crate::dedupe::FlowKinds`].
+    pub fn plan_duplicate_extract(
+        &self,
+        flow: &crate::dedupe::FlowKinds,
+        places: &[colab_core::DuplicatePlace],
+        extracted: &[String],
+        name: &str,
+    ) -> Result<colab_core::DuplicatePlan> {
+        Ok(crate::dedupe_plan::plan(
+            (self.pattern)().syntax.parser(),
+            flow,
+            places,
+            extracted,
+            name,
+        ))
+    }
+
     /// For `LanguageBackend::generalize` (`colab.generalize`).
     pub fn generalize(&self, before: &str, after: &str) -> Result<Vec<colab_core::Generalized>> {
         crate::generalize::generalize(&(self.pattern)(), before, after)

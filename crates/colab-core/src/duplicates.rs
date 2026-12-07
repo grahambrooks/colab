@@ -189,6 +189,54 @@ pub struct DuplicateMark {
     pub label: String,
 }
 
+/// One edit to the set's file: bytes of its text as it was, and what
+/// replaces them.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateEdit {
+    pub range: std::ops::Range<usize>,
+    pub text: String,
+}
+
+/// The plan for extracting one set (phase R1, within one file): each place
+/// becomes a call, and the shared function is added once. Built from a
+/// language server's own extract at every place
+/// ([`LanguageBackend::plan_duplicate_extract`](crate::LanguageBackend::plan_duplicate_extract)),
+/// so the server decides the signature, borrows and returns; the plan
+/// checks every place agrees on them.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicatePlan {
+    /// Against the file's text as it was, in order, not overlapping.
+    pub edits: Vec<DuplicateEdit>,
+    /// The shared function as it will read, named as asked.
+    pub function: String,
+    /// Each place's call as it will read, its whole lines, in the places'
+    /// order.
+    pub calls: Vec<String>,
+    /// The whole file after the edits.
+    pub result: String,
+    /// Why it can't be planned: `multi_file`, `extract_failed`,
+    /// `signatures_differ`, `overlap`, `not_syntactic`. With a refusal the
+    /// other fields are empty.
+    pub refusal: Option<DuplicateFinding>,
+}
+
+impl DuplicatePlan {
+    /// A plan refused, with the reason and one sentence.
+    pub fn refused(reason: &'static str, detail: String) -> Self {
+        Self {
+            edits: Vec::new(),
+            function: String::new(),
+            calls: Vec::new(),
+            result: String::new(),
+            refusal: Some(DuplicateFinding {
+                reason,
+                detail,
+                evidence: Vec::new(),
+            }),
+        }
+    }
+}
+
 /// The fixed hint for a reason: what would have to change for the set to
 /// be extracted. Never written per case.
 pub fn unblock_hint(reason: &str) -> &'static str {
@@ -209,6 +257,18 @@ pub fn unblock_hint(reason: &str) -> &'static str {
         "test_and_production" => "some copies are tests and some aren't: extract within one side",
         "unsupported_language" => "colab can't analyse this language's duplicates yet",
         "cross_language" => "the copies are in different languages: no one function can serve both",
+        "multi_file" => {
+            "extracting across files comes later: this step plans copies within one file"
+        }
+        "extract_failed" => {
+            "the language server's extract didn't add exactly one function at a copy: \
+             try that copy's extract by hand"
+        }
+        "signatures_differ" => {
+            "the language server gives the copies different functions (a type, a borrow or a \
+             return differs): they need different signatures"
+        }
+        "overlap" => "the copies' edits overlap",
         "early_exit" => {
             "a `return`, `?`, `break` or `continue` leaves the run: only a language server's \
              extract can move it"

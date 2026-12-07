@@ -363,6 +363,23 @@ pub trait LanguageBackend: Send + Sync {
         )))
     }
 
+    /// The plan for extracting one set within one file
+    /// ([`crate::DuplicatePlan`]): `extracted[k]` is the file's text after
+    /// the language server's own extract at place `k`, each adding one
+    /// function; `name` is what the shared function is called. Backends
+    /// without the analysis keep the default, which says so.
+    fn plan_duplicate_extract(
+        &self,
+        _places: &[crate::DuplicatePlace],
+        _extracted: &[String],
+        _name: &str,
+    ) -> Result<crate::DuplicatePlan> {
+        Err(crate::Error::UnsupportedOperation(format!(
+            "`{}` cannot plan a duplicate's extract yet",
+            self.lang()
+        )))
+    }
+
     /// Debugging aid behind `colab ast`: the printed syntax tree of a
     /// snippet ([`AstInput::Source`]) or of a compiled `pattern`
     /// ([`AstInput::Pattern`]). Backends without a source grammar keep the

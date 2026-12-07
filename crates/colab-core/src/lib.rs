@@ -37,8 +37,8 @@ pub use backend::{
 };
 pub use constraint::{Constraint, Relation, Rewriter, Stop, Test, Transform, TransformArg, Var};
 pub use duplicates::{
-    DuplicateAnalysis, DuplicateEvidence, DuplicateFinding, DuplicateMark, DuplicateMarkKind,
-    DuplicateParameter, DuplicatePlace, DuplicateVerdict,
+    DuplicateAnalysis, DuplicateEdit, DuplicateEvidence, DuplicateFinding, DuplicateMark,
+    DuplicateMarkKind, DuplicateParameter, DuplicatePlace, DuplicatePlan, DuplicateVerdict,
 };
 pub use error::{Error, ParseDetail, Result};
 pub use fences::{Fence, FenceLocator, FencedOperation};

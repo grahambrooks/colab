@@ -618,12 +618,11 @@ fn analyse_parsed(
 
     // 4. Free variables, outputs, what the fallback can't move.
     if statements {
-        let own = declared(flow, &first.nodes);
         // Only names the enclosing function declares (parameters, earlier
         // locals) are its variables; a package, module or file-level name
         // is reachable from the shared function too.
         let locals = function_locals(flow, first);
-        for read in free_reads(flow, &first.nodes, &outer, &own, &locals) {
+        for read in free_reads(flow, &first.nodes, &outer, &locals) {
             let name = free_name(flow, read, &locals)
                 .unwrap_or_default()
                 .to_string();
@@ -995,23 +994,61 @@ fn function_locals(flow: &FlowKinds, s: &Snapped<'_>) -> HashSet<String> {
     out
 }
 
-/// Every read of a variable the run doesn't declare, outside the holes,
-/// in order: one parameter per name, each read marked.
+/// Every read of a variable no declaration in the run is in force for,
+/// outside the holes, in order: one parameter per name, each read marked.
 fn free_reads<'t>(
     flow: &FlowKinds,
     nodes: &[Node<'t>],
     holes: &[Node<'t>],
-    declared: &HashSet<String>,
     locals: &HashSet<String>,
 ) -> Vec<Node<'t>> {
+    // The run's own declarations, each with the node that declares it.
+    let mut bindings: Vec<(&str, Node<'t>)> = Vec::new();
+    for b in nodes.iter().flat_map(colab_syntax::Node::descendants) {
+        if is_binding(flow, b) {
+            for d in b.descendants() {
+                if d.kind_name() == flow.identifier {
+                    bindings.push((d.text(), b));
+                }
+            }
+        }
+    }
     nodes
         .iter()
         .flat_map(colab_syntax::Node::descendants)
         .filter(|n| {
-            free_name(flow, *n, locals).is_some_and(|name| !declared.contains(name))
-                && !holes.iter().any(|h| contains(*h, *n))
+            free_name(flow, *n, locals).is_some_and(|name| {
+                !bindings
+                    .iter()
+                    .any(|(declared, b)| *declared == name && binds(flow, *b, *n))
+            }) && !holes.iter().any(|h| contains(*h, *n))
         })
         .collect()
+}
+
+/// Whether declaration `b` is in force where `read` is: it comes first,
+/// and the read isn't in its own declaration's value (Rust's
+/// `let total = total * 2` and Python's `x = x + 1` read the outer
+/// variable). A loop's variable or a closure's parameter is in force in
+/// its body.
+fn binds(flow: &FlowKinds, b: Node<'_>, read: Node<'_>) -> bool {
+    if b.end() > read.start() {
+        return false;
+    }
+    // The statement declaring it: the ancestor that sits in a block.
+    let mut stmt = b;
+    let mut scoped = false;
+    while let Some(p) = stmt.parent() {
+        let kind = stmt.kind_name();
+        scoped |= flow.loops.contains(&kind)
+            || flow.nested_bodies.contains(&kind)
+            || flow.functions.contains(&kind);
+        if flow.statement_containers.contains(&p.kind_name()) {
+            break;
+        }
+        stmt = p;
+    }
+    scoped || !contains(stmt, read)
 }
 
 /// The variable `n` reads: a read by name, or a callee that is one of the
@@ -1722,6 +1759,33 @@ mod languages {
         let a = python_module(run, run);
         assert_eq!(a.shape, Some("statements"), "{a:#?}");
         assert!(a.parameters.is_empty(), "{a:#?}");
+    }
+
+    #[test]
+    fn a_read_in_a_declarations_own_value_is_the_outer_variable() {
+        // `x` is a parameter and the run redeclares it from itself: the read
+        // on the right is the parameter, so it must be passed.
+        let mut py = PYTHON;
+        py.open = "def {}(items, rate, x):";
+        let body = format!("    x = x + 1\n{}\n    send(x)", py.body);
+        let a = pair(&py, &body, &body);
+        let params: Vec<&str> = a.parameters.iter().map(|p| p.name.as_str()).collect();
+        assert_eq!(params, ["x", "items", "rate"], "python: {a:#?}");
+
+        let rust = Lang {
+            parser: &colab_parse_rust::PARSER,
+            flow: &RUST_FLOW,
+            path: "src/lib.rs",
+            prelude: "",
+            open: "fn {}(items: &[Item], rate: u64, total: u64) {",
+            close: "}",
+            body: "    let total = total * 2;\n    let mut sum = 0;\n    for i in items {\n        sum += i.n * rate;\n    }\n    send(sum + total);",
+            exit: "",
+            write: "",
+        };
+        let a = pair(&rust, rust.body, rust.body);
+        let params: Vec<&str> = a.parameters.iter().map(|p| p.name.as_str()).collect();
+        assert_eq!(params, ["total", "items", "rate"], "rust: {a:#?}");
     }
 
     #[test]
