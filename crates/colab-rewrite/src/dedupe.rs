@@ -238,6 +238,13 @@ fn analyse_parsed(
     threshold: u32,
     out: &mut DuplicateAnalysis,
 ) -> Result<(), Refusal> {
+    // The file-level scope first, so a set refused before snapping still
+    // says whether its copies share a file; snapping narrows it.
+    out.scope = if parsed.iter().all(|p| p.place.path == parsed[0].place.path) {
+        "same_file"
+    } else {
+        "multi_file"
+    };
     // 1. Snap.
     let mut snapped: Vec<Snapped<'_>> = Vec::new();
     for (i, p) in parsed.iter().enumerate() {
@@ -1183,6 +1190,8 @@ mod tests {
         let mut places = set(BODY, BODY);
         places[1].end_line = 999;
         let a = analyse_rust(&places, 6);
+        // Refused before snapping, it still knows the copies share a file.
+        assert_eq!(a.scope, "same_file");
         assert_eq!(a.refusal.unwrap().reason, "stale");
     }
 
