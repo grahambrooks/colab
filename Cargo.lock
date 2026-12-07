@@ -462,6 +462,7 @@ dependencies = [
  "colab-core",
  "colab-parse-rust",
  "colab-rewrite",
+ "colab-syntax",
  "toml_edit",
 ]
 

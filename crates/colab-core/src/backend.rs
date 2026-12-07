@@ -380,6 +380,40 @@ pub trait LanguageBackend: Send + Sync {
         )))
     }
 
+    /// The plan for merging whole functions identical but for their names,
+    /// within one file, by forwarding: the function at place `keep` stays,
+    /// each other copy's body calls it. Backends without the analysis keep
+    /// the default, which says so.
+    fn plan_duplicate_forward(
+        &self,
+        _places: &[crate::DuplicatePlace],
+        _keep: usize,
+    ) -> Result<crate::DuplicatePlan> {
+        Err(crate::Error::UnsupportedOperation(format!(
+            "`{}` cannot plan a duplicate's merge yet",
+            self.lang()
+        )))
+    }
+
+    /// The plan for merging a function repeated in files of one crate by
+    /// re-export: the copy at `keep` stays, each other becomes a `use` of
+    /// it. `roots` are the crate roots of the files' package (Rust's
+    /// `src/lib.rs`, `src/main.rs`, `src/bin/*.rs`); `read` gives a file's
+    /// text, `None` if there's no such file. Backends without it keep the
+    /// default, which says so.
+    fn plan_duplicate_reexport(
+        &self,
+        _places: &[crate::DuplicatePlace],
+        _keep: usize,
+        _roots: &[PathBuf],
+        _read: &dyn Fn(&Path) -> Option<String>,
+    ) -> Result<crate::DuplicatePlan> {
+        Err(crate::Error::UnsupportedOperation(format!(
+            "`{}` cannot merge copies across files yet",
+            self.lang()
+        )))
+    }
+
     /// Debugging aid behind `colab ast`: the printed syntax tree of a
     /// snippet ([`AstInput::Source`]) or of a compiled `pattern`
     /// ([`AstInput::Pattern`]). Backends without a source grammar keep the

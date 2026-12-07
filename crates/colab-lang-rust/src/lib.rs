@@ -12,6 +12,7 @@ mod calls;
 pub mod deps;
 mod own;
 mod patterns;
+pub mod reexport;
 mod symbols;
 pub mod uses;
 
@@ -159,6 +160,24 @@ impl LanguageBackend for RustBackend {
         name: &str,
     ) -> Result<colab_core::DuplicatePlan> {
         LANG.plan_duplicate_extract(&colab_rewrite::dedupe::RUST_FLOW, places, extracted, name)
+    }
+
+    fn plan_duplicate_forward(
+        &self,
+        places: &[colab_core::DuplicatePlace],
+        keep: usize,
+    ) -> Result<colab_core::DuplicatePlan> {
+        LANG.plan_duplicate_forward(&colab_rewrite::dedupe::RUST_FLOW, places, keep)
+    }
+
+    fn plan_duplicate_reexport(
+        &self,
+        places: &[colab_core::DuplicatePlace],
+        keep: usize,
+        roots: &[std::path::PathBuf],
+        read: &dyn Fn(&std::path::Path) -> Option<String>,
+    ) -> Result<colab_core::DuplicatePlan> {
+        Ok(reexport::plan(places, keep, roots, read))
     }
 
     fn declarations(&self, source: &str) -> Option<Vec<colab_core::symbols::Declaration>> {

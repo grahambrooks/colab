@@ -218,6 +218,24 @@ pub struct DuplicatePlan {
     /// `signatures_differ`, `overlap`, `not_syntactic`. With a refusal the
     /// other fields are empty.
     pub refusal: Option<DuplicateFinding>,
+    /// A plan across files (a merge by re-export): each file's edits and
+    /// text after them; `edits` and `result` stay empty then.
+    pub files: Vec<DuplicateFileEdits>,
+    /// For each place, the byte ranges in its file of every name its copy
+    /// refers to (callees, paths, types, macros, methods), in the same
+    /// order for every place: the caller asks a language server where each
+    /// resolves and refuses if copies resolve the same text differently.
+    pub resolve: Vec<Vec<std::ops::Range<usize>>>,
+}
+
+/// One file's part of a plan across files.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateFileEdits {
+    pub path: PathBuf,
+    /// Against the file's text as it was, in order, not overlapping.
+    pub edits: Vec<DuplicateEdit>,
+    /// The whole file after the edits.
+    pub result: String,
 }
 
 impl DuplicatePlan {
@@ -233,6 +251,8 @@ impl DuplicatePlan {
                 detail,
                 evidence: Vec::new(),
             }),
+            files: Vec::new(),
+            resolve: Vec::new(),
         }
     }
 }
@@ -269,6 +289,14 @@ pub fn unblock_hint(reason: &str) -> &'static str {
              return differs): they need different signatures"
         }
         "overlap" => "the copies' edits overlap",
+        "rule" => {
+            "the change would break a tropism rule or close a dependency cycle: keep the other \
+             copy instead, or change the rule"
+        }
+        "resolves_differently" => {
+            "the copies' text names different items in their files (a helper, a type, a \
+             trait): they look the same but aren't"
+        }
         "early_exit" => {
             "a `return`, `?`, `break` or `continue` leaves the run: only a language server's \
              extract can move it"

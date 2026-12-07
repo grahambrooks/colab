@@ -145,6 +145,14 @@ impl LanguageBackend for SwiftBackend {
         LANG.plan_duplicate_extract(&colab_rewrite::dedupe::SWIFT_FLOW, places, extracted, name)
     }
 
+    fn plan_duplicate_forward(
+        &self,
+        places: &[colab_core::DuplicatePlace],
+        keep: usize,
+    ) -> Result<colab_core::DuplicatePlan> {
+        LANG.plan_duplicate_forward(&colab_rewrite::dedupe::SWIFT_FLOW, places, keep)
+    }
+
     fn declarations(&self, source: &str) -> Option<Vec<colab_core::symbols::Declaration>> {
         Some(LANG.declarations(source))
     }

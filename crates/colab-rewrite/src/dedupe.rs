@@ -93,7 +93,16 @@ pub struct FlowKinds {
     pub test_markers: &'static [&'static str],
     /// Whether a file, by its name, holds tests (`_test.go`).
     pub test_file: fn(&str) -> bool,
+    /// Merging whole functions by forwarding: for a copy (a function node)
+    /// and the kept function's name, the range of its body and the body
+    /// that calls the kept one instead, or why it can't. `None`: not
+    /// written for this language yet.
+    pub forward: Option<Forward>,
 }
+
+/// See [`FlowKinds::forward`]: `(function, kept name, source)` to `(body
+/// range, new body)`.
+pub type Forward = fn(Node<'_>, &str, &str) -> Result<(Range<usize>, String), String>;
 
 /// The assignment operators the C family shares.
 const ASSIGN_OPS: &[&str] = &[
@@ -128,6 +137,7 @@ pub static RUST_FLOW: FlowKinds = FlowKinds {
     attribute: "attr",
     test_markers: &["cfg(test)", "#[test]", "tokio::test"],
     test_file: |_| false,
+    forward: Some(crate::dedupe_plan::rust_forward),
 };
 
 /// Go, on colab's Go parser.
@@ -164,6 +174,7 @@ pub static GO_FLOW: FlowKinds = FlowKinds {
     attribute: "",
     test_markers: &[],
     test_file: |name| name.ends_with("_test.go"),
+    forward: None,
 };
 
 /// Python, on colab's Python parser. An assignment declares (Python has
@@ -204,6 +215,7 @@ pub static PYTHON_FLOW: FlowKinds = FlowKinds {
     test_file: |name| {
         name.ends_with(".py") && (name.starts_with("test_") || name.ends_with("_test.py"))
     },
+    forward: None,
 };
 
 /// Swift, on colab's Swift parser.
@@ -238,6 +250,7 @@ pub static SWIFT_FLOW: FlowKinds = FlowKinds {
     attribute: "attribute",
     test_markers: &["@Test", "@Suite"],
     test_file: |name| name.ends_with("Tests.swift") || name.ends_with("Test.swift"),
+    forward: None,
 };
 
 /// JavaScript and TypeScript (and their JSX), on colab's JS parser.
@@ -293,6 +306,7 @@ pub static JS_FLOW: FlowKinds = FlowKinds {
     attribute: "decorator",
     test_markers: &[],
     test_file: |name| name.contains(".test.") || name.contains(".spec."),
+    forward: None,
 };
 
 /// Text shown as evidence is cut to this many characters.

@@ -247,6 +247,241 @@ pub fn plan(
         calls: shown,
         result,
         refusal: None,
+        files: Vec::new(),
+        resolve: Vec::new(),
+    }
+}
+
+/// The leading whitespace of the line `at` is on.
+fn indent_at(source: &str, at: usize) -> String {
+    let line_start = source[..at].rfind('\n').map_or(0, |i| i + 1);
+    source[line_start..]
+        .chars()
+        .take_while(|c| *c == ' ' || *c == '\t')
+        .collect()
+}
+
+/// Rust's forward (`FlowKinds::forward`): the copy's body becomes a call
+/// to the kept function with the copy's own parameters: `self.kept(a, b)`
+/// for a method taking `self`, `Self::kept(a)` for an associated function,
+/// `kept(a)` for a free one; `.await` when async, inside `unsafe { }` when
+/// unsafe. A parameter that's a pattern (`(b, c): (u8, u8)`) can't be
+/// passed on by name, so it refuses.
+pub fn rust_forward(
+    function: Node<'_>,
+    kept: &str,
+    source: &str,
+) -> Result<(Range<usize>, String), String> {
+    let body = function
+        .child_by_field("body")
+        .ok_or("the function has no body")?;
+    let mut receiver = None;
+    let mut args: Vec<&str> = Vec::new();
+    if let Some(params) = function.child_by_field("parameters") {
+        for p in params.named_children() {
+            match p.kind_name() {
+                "self_param" => receiver = Some("self."),
+                "param" => {
+                    let pattern = p
+                        .child_by_field("pattern")
+                        .ok_or("a parameter has no name")?;
+                    let name = (pattern.kind_name() == "ident_pat")
+                        .then(|| pattern.child_by_field("name"))
+                        .flatten()
+                        .ok_or_else(|| {
+                            format!(
+                                "the parameter `{}` is a pattern, not a name",
+                                pattern.text()
+                            )
+                        })?;
+                    args.push(name.text());
+                }
+                _ => {}
+            }
+        }
+    }
+    let in_impl = function
+        .parent()
+        .is_some_and(|p| p.kind_name() == "assoc_item_list");
+    let callee = match (receiver, in_impl) {
+        (Some(r), _) => format!("{r}{kept}"),
+        (None, true) => format!("Self::{kept}"),
+        (None, false) => kept.to_string(),
+    };
+    let has = |kind: &str| function.children().any(|c| c.kind_name() == kind);
+    let mut call = format!("{callee}({})", args.join(", "));
+    if has("async_kw") {
+        call += ".await";
+    }
+    if has("unsafe_kw") {
+        call = format!("unsafe {{ {call} }}");
+    }
+    let indent = indent_at(source, function.start());
+    Ok((body.range(), format!("{{\n{indent}    {call}\n{indent}}}")))
+}
+
+/// The function each place holds: exactly one, whole, within its lines.
+fn place_functions<'t>(
+    flow: &FlowKinds,
+    root: Node<'t>,
+    source: &str,
+    places: &[DuplicatePlace],
+) -> Result<Vec<Node<'t>>, String> {
+    places
+        .iter()
+        .enumerate()
+        .map(|(k, place)| {
+            let lines = line_span(source, place.start_line, place.end_line);
+            let found: Vec<Node<'t>> = root
+                .descendants()
+                .filter(|n| flow.functions.contains(&n.kind_name()))
+                .filter(|n| lines.start <= n.start() && n.end() <= lines.end)
+                .filter(|n| {
+                    // Not a function nested in another inside the copy.
+                    !n.parent().is_some_and(|p| {
+                        let mut up = Some(p);
+                        while let Some(a) = up {
+                            if flow.functions.contains(&a.kind_name()) && lines.start <= a.start() {
+                                return true;
+                            }
+                            up = a.parent();
+                        }
+                        false
+                    })
+                })
+                .collect();
+            match found.as_slice() {
+                [one] => Ok(*one),
+                [] => Err(format!("copy {} holds no whole function", k + 1)),
+                _ => Err(format!(
+                    "copy {} holds {} functions: merge one at a time",
+                    k + 1,
+                    found.len()
+                )),
+            }
+        })
+        .collect()
+}
+
+/// Applies non-overlapping `edits` (sorted here) to `source`.
+fn apply_edits(source: &str, edits: &mut [DuplicateEdit]) -> Option<String> {
+    edits.sort_by_key(|e| (e.range.start, e.range.end));
+    if edits.windows(2).any(|w| w[0].range.end > w[1].range.start) {
+        return None;
+    }
+    let mut out = String::with_capacity(source.len());
+    let mut at = 0;
+    for e in edits.iter() {
+        out.push_str(&source[at..e.range.start]);
+        out.push_str(&e.text);
+        at = e.range.end;
+    }
+    out.push_str(&source[at..]);
+    Some(out)
+}
+
+/// The plan for merging whole functions identical but for their names
+/// (phase R1, within one file) by forwarding: the function at place `keep`
+/// stays as it is, and every other copy's body becomes a call to it, with
+/// that copy's own parameters. No caller changes, and public functions
+/// keep their names. Each place must hold exactly one function.
+pub fn plan_forward(
+    parser: &'static dyn SourceParser,
+    flow: &FlowKinds,
+    places: &[DuplicatePlace],
+    keep: usize,
+) -> DuplicatePlan {
+    let Some(forward) = flow.forward else {
+        return DuplicatePlan::refused(
+            "extract_failed",
+            "merging by forwarding isn't written for this language yet".into(),
+        );
+    };
+    if places.len() < 2 || keep >= places.len() {
+        return DuplicatePlan::refused("extract_failed", "a merge needs two or more copies".into());
+    }
+    let source = &places[0].source;
+    if places
+        .iter()
+        .any(|p| p.path != places[0].path || p.source != *source)
+    {
+        return DuplicatePlan::refused("multi_file", "the copies are in more than one file".into());
+    }
+    let tree = crate::syntax::parse_cached(parser, source);
+    let functions = match place_functions(flow, tree.root(), source, places) {
+        Ok(f) => f,
+        Err(why) => return DuplicatePlan::refused("extract_failed", why),
+    };
+    fn name<'t>(f: Node<'t>) -> &'t str {
+        f.child_by_field("name").map_or("", |n| n.text())
+    }
+    let kept = name(functions[keep]);
+    // Same-named methods of two types (`impl A { fn total }`, `impl B {
+    // fn total }`) or functions in two modules: a forward written as
+    // `self.total()` or `total()` would call the copy itself, for ever.
+    // Forwarding needs the copies side by side in one scope.
+    let scope = |f: Node<'_>| f.parent().map(|p| p.id());
+    if functions
+        .iter()
+        .any(|f| scope(*f) != scope(functions[keep]))
+    {
+        return DuplicatePlan::refused(
+            "extract_failed",
+            "the copies are in different types or modules: a forward would call itself".into(),
+        );
+    }
+    // Identical but for the name, checked here again on the text.
+    let shape = |f: Node<'_>| rename(f.text(), name(f), "\u{0}");
+    if let Some(k) = functions
+        .iter()
+        .position(|f| shape(*f) != shape(functions[keep]))
+    {
+        return DuplicatePlan::refused(
+            "signatures_differ",
+            format!(
+                "copy {} differs from copy {} in more than its name",
+                k + 1,
+                keep + 1
+            ),
+        );
+    }
+    let mut edits = Vec::new();
+    let mut calls = Vec::new();
+    for (k, f) in functions.iter().enumerate() {
+        if k == keep {
+            continue;
+        }
+        match forward(*f, kept, source) {
+            Ok((range, body)) => {
+                calls.push(format!("{}{}", &source[f.start()..range.start], body));
+                edits.push(DuplicateEdit { range, text: body });
+            }
+            Err(why) => {
+                return DuplicatePlan::refused("extract_failed", format!("copy {}: {why}", k + 1));
+            }
+        }
+    }
+    let Some(result) = apply_edits(source, &mut edits) else {
+        return DuplicatePlan::refused("overlap", "the copies' edits overlap".into());
+    };
+    if crate::syntax::parse_cached(parser, &result)
+        .root()
+        .descendants()
+        .any(|n| n.is_error() || n.is_missing())
+    {
+        return DuplicatePlan::refused(
+            "not_syntactic",
+            "the planned file has a syntax error".into(),
+        );
+    }
+    DuplicatePlan {
+        edits,
+        function: functions[keep].text().to_string(),
+        calls,
+        result,
+        refusal: None,
+        files: Vec::new(),
+        resolve: Vec::new(),
     }
 }
 
@@ -417,6 +652,110 @@ pub fn b(items: &[Item], rate: u64) {
         let f = p.result.find("fn order_total(").unwrap();
         let b = p.result.find("pub fn b(").unwrap();
         assert!(a < f && f < b, "{}", p.result);
+    }
+
+    /// Two functions `first` and `second` in one file, each a place.
+    fn merge(first: &str, second: &str, prelude: &str, close: &str) -> DuplicatePlan {
+        let source = format!("{prelude}{first}\n\n{second}\n{close}");
+        let at = |f: &str| {
+            let start = source.find(f).unwrap();
+            let line = |b: usize| u32::try_from(source[..b].matches('\n').count()).unwrap_or(0) + 1;
+            (line(start), line(start + f.len()))
+        };
+        let places: Vec<DuplicatePlace> = [at(first), at(second)]
+            .into_iter()
+            .map(|(start_line, end_line)| DuplicatePlace {
+                path: "src/lib.rs".into(),
+                source: source.clone(),
+                start_line,
+                end_line,
+            })
+            .collect();
+        plan_forward(&colab_parse_rust::PARSER, &RUST_FLOW, &places, 0)
+    }
+
+    #[test]
+    fn a_free_functions_copy_forwards_to_the_kept_one() {
+        let f = |n: &str| {
+            format!(
+                "pub fn {n}(text: &str, mut limit: usize) -> usize {{\n    let parts = text.split(',');\n    limit -= 1;\n    parts.count().min(limit)\n}}"
+            )
+        };
+        let p = merge(&f("one"), &f("two"), "", "");
+        assert!(p.refusal.is_none(), "{p:#?}");
+        assert!(
+            p.result.contains(
+                "pub fn two(text: &str, mut limit: usize) -> usize {\n    one(text, limit)\n}"
+            ),
+            "{}",
+            p.result
+        );
+        // The kept one is untouched.
+        assert!(p.result.starts_with(&f("one")));
+    }
+
+    #[test]
+    fn a_method_forwards_through_self_and_an_async_one_awaits() {
+        let m = |n: &str| {
+            format!(
+                "    pub fn {n}(&self, k: u8) -> u8 {{\n        let a = self.base;\n        a + k\n    }}"
+            )
+        };
+        let p = merge(&m("one"), &m("two"), "impl T {\n", "}\n");
+        assert!(p.refusal.is_none(), "{p:#?}");
+        assert!(
+            p.result
+                .contains("    pub fn two(&self, k: u8) -> u8 {\n        self.one(k)\n    }"),
+            "{}",
+            p.result
+        );
+
+        let a = |n: &str| {
+            format!(
+                "    async fn {n}(k: u8) -> u8 {{\n        let a = k * 2;\n        a + k\n    }}"
+            )
+        };
+        let p = merge(&a("one"), &a("two"), "impl T {\n", "}\n");
+        assert!(
+            p.result.contains("        Self::one(k).await\n"),
+            "{}",
+            p.result
+        );
+    }
+
+    #[test]
+    fn same_named_methods_of_two_types_never_forward_to_themselves() {
+        let m =
+            "    fn total(&self, k: u8) -> u8 {\n        let a = self.base;\n        a + k\n    }";
+        let source = format!("impl A {{\n{m}\n}}\n\nimpl B {{\n{m}\n}}\n");
+        let places: Vec<DuplicatePlace> = [(2, 5), (9, 12)]
+            .into_iter()
+            .map(|(start_line, end_line)| DuplicatePlace {
+                path: "src/lib.rs".into(),
+                source: source.clone(),
+                start_line,
+                end_line,
+            })
+            .collect();
+        let p = plan_forward(&colab_parse_rust::PARSER, &RUST_FLOW, &places, 0);
+        let r = p
+            .refusal
+            .unwrap_or_else(|| panic!("forwarded to itself:\n{}", p.result));
+        assert!(r.detail.contains("call itself"), "{}", r.detail);
+    }
+
+    #[test]
+    fn a_pattern_parameter_or_different_bodies_refuse() {
+        let f = |n: &str, op: &str| {
+            format!("fn {n}((a, b): (u8, u8)) -> u8 {{\n    let s = a {op} b;\n    s\n}}")
+        };
+        let p = merge(&f("one", "+"), &f("two", "+"), "", "");
+        assert!(p.refusal.unwrap().detail.contains("pattern"));
+        let g = |n: &str, op: &str| {
+            format!("fn {n}(a: u8, b: u8) -> u8 {{\n    let s = a {op} b;\n    s\n}}")
+        };
+        let p = merge(&g("one", "+"), &g("two", "-"), "", "");
+        assert_eq!(p.refusal.unwrap().reason, "signatures_differ");
     }
 
     #[test]

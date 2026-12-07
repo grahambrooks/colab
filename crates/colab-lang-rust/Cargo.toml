@@ -12,6 +12,7 @@ description = "Rust language backend for colab: use-path renames and Cargo.toml 
 colab-core = { workspace = true }
 colab-rewrite = { workspace = true }
 colab-parse-rust = { workspace = true }
+colab-syntax = { workspace = true }
 toml_edit = { workspace = true }
 
 [lints]

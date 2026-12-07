@@ -357,6 +357,22 @@ impl SourceLanguage {
         ))
     }
 
+    /// For `LanguageBackend::plan_duplicate_forward`, with the language's
+    /// [`crate::dedupe::FlowKinds`].
+    pub fn plan_duplicate_forward(
+        &self,
+        flow: &crate::dedupe::FlowKinds,
+        places: &[colab_core::DuplicatePlace],
+        keep: usize,
+    ) -> Result<colab_core::DuplicatePlan> {
+        Ok(crate::dedupe_plan::plan_forward(
+            (self.pattern)().syntax.parser(),
+            flow,
+            places,
+            keep,
+        ))
+    }
+
     /// For `LanguageBackend::plan_duplicate_extract`, with the language's
     /// [`crate::dedupe::FlowKinds`].
     pub fn plan_duplicate_extract(
