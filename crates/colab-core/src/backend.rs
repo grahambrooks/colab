@@ -347,6 +347,22 @@ pub trait LanguageBackend: Send + Sync {
         )))
     }
 
+    /// Whether one set of duplicated code (`colab dedupe`) can be
+    /// extracted into a shared function, and if not why not
+    /// ([`crate::duplicates`]). `threshold` is the detector's minimum run,
+    /// in lines. Backends without a source grammar, or without the
+    /// language's flow table yet, keep the default, which says so.
+    fn analyse_duplicates(
+        &self,
+        _places: &[crate::DuplicatePlace],
+        _threshold: u32,
+    ) -> Result<crate::DuplicateAnalysis> {
+        Err(crate::Error::UnsupportedOperation(format!(
+            "`{}` cannot analyse duplicates yet",
+            self.lang()
+        )))
+    }
+
     /// Debugging aid behind `colab ast`: the printed syntax tree of a
     /// snippet ([`AstInput::Source`]) or of a compiled `pattern`
     /// ([`AstInput::Pattern`]). Backends without a source grammar keep the

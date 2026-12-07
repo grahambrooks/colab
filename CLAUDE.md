@@ -42,6 +42,7 @@ cargo run -p colab-cli -- test [--bless]                         # each pack's <
 cargo run -p colab-cli -- refactor --script <s> --split-pr .     # one git branch per rule (HEAD + that rule; --stacked chains them), tree untouched
 cargo run -p colab-cli -- review run.ndjson [--rule N]           # a `--format ndjson --detail diff` log, by rule, paged
 cargo run -p colab-cli -- ast --lang go --pattern '<code>'       # a pattern's (or --stdin snippet's) syntax tree
+cargo run -p colab-cli -- dedupe mimeo.json [--format json]      # each duplicate set (mimeo -f json): extractable, or blocked and why (read-only)
 cargo run -p colab-cli -- outline docs/ --depth 2                # Markdown heading outline: addresses, anchors, line spans
 cargo run -p colab-cli -- section docs/cli.md "Exit codes"       # print one Markdown section (heading path or #anchor)
 cargo run -p colab-cli -- mv-section a.md "Old" --to b.md --under "Done"  # move a section to another file (or within one), links repointed

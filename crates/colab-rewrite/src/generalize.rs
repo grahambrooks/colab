@@ -25,7 +25,7 @@ use colab_syntax::{Node, Tree};
 use crate::pattern::{PATTERN_SLOT, PatternLanguage};
 
 /// Fields whose node names something: kept literal, and not looked into.
-const NAME_FIELDS: &[&str] = &[
+pub(crate) const NAME_FIELDS: &[&str] = &[
     "function",
     "name",
     "field",

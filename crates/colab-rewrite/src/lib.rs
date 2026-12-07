@@ -22,6 +22,7 @@
 
 pub mod declarations;
 pub use declarations::declarations_in;
+pub mod dedupe;
 mod derive;
 pub mod generalize;
 pub mod language;

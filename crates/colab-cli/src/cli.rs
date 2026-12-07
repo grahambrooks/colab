@@ -46,6 +46,8 @@ mod stdin;
 use stdin::*;
 mod find;
 use find::*;
+mod dedupe;
+use dedupe::*;
 mod change_set;
 pub(crate) use change_set::*;
 
@@ -144,6 +146,10 @@ enum Commands {
     /// Print the syntax tree of a snippet or a pattern, to see why a
     /// pattern does or does not match.
     Ast(AstArgs),
+    /// For each set of duplicated code a detector found (mimeo's JSON, or
+    /// Atrium's sets), whether it can be extracted into one shared
+    /// function, and if not, why not. Read-only.
+    Dedupe(DedupeArgs),
     /// The heading outline of Markdown files: each section's address,
     /// anchor, line span, and the tables, lists and fences it holds.
     Outline(crate::markdown::OutlineArgs),
@@ -666,6 +672,7 @@ fn dispatch() -> Result<u8> {
         Some(Commands::Implementations(args)) => crate::lsp_commands::run_implementations(args),
         Some(Commands::SafeDelete(args)) => crate::lsp_commands::run_safe_delete(args),
         Some(Commands::Ast(args)) => run_ast(args),
+        Some(Commands::Dedupe(args)) => run_dedupe(args),
         Some(Commands::Outline(args)) => crate::markdown::run_outline(args),
         Some(Commands::Section(args)) => crate::markdown::run_section(args),
         Some(Commands::Links(args)) => crate::markdown::run_links(args),

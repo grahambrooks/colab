@@ -1157,6 +1157,58 @@ needed to parse (none if it parsed on its own); `prefilter` is the literal
 a file must contain to be considered. A snippet (`--stdin`) adds
 `line:col` positions and flags syntax errors (`ERROR` / `MISSING` nodes).
 
+### `colab dedupe`
+
+For each set of duplicated code a detector found, say whether it can be
+extracted into one shared function, and if not, why not. Read-only.
+
+```
+colab dedupe <sets.json | -> [--threshold N] [-C <dir>] [--format human|json]
+```
+
+The input is mimeo's report (`mimeo -f json`) or a list of sets
+(`{"threshold": 6, "sets": [{"places": [{"path", "startLine",
+"endLine"}]}]}`). A detector's match is lenient (mimeo ignores case,
+modifiers and braces, and its runs ignore syntax), so each set is
+checked again on colab's syntax trees:
+
+1. each place is snapped inward to whole statements of one block, or
+   whole items of one module;
+2. the places are compared token by token, skipping only whitespace and
+   comments;
+3. a value that differs (a literal, a variable, an expression) becomes a
+   parameter; a difference in anything else (a callee, a method or field
+   name, an operator, a type, a statement) blocks the set;
+4. the run's free variables become parameters, and locals it declares
+   that later code reads become its return values.
+
+```sh
+$ colab dedupe mimeo.json
+#3 candidate journal.rs:103-108 journal.rs:145-150 same_type statements params [tmp] returns [f] needs a language server (early_exit)
+#10 blocked search.rs:143-148 tree.rs:82-87 — not_syntactic: the run lies inside one `method_call_expr`, not across whole statements […]
+#27 candidate changes.rs:295-311 portfoliomcp.rs:446-462 multi_file statements (tests) params [args, dir]
+```
+
+Each set gets one verdict:
+
+- `candidate`: the copies are the same code up to the parameters. A
+  planner without data flow can extract it unless `fallbackBlockers`
+  lists `early_exit` (a `return`, `?`, `break` or `continue` leaves the
+  run), `mutates_outer` (it assigns a variable declared before it) or
+  `too_many_outputs`; a language server's extract may still manage
+  those.
+- `blocked`: `stale`, `not_syntactic`, `too_small` (under `--threshold`
+  lines once snapped), `macro_boundary` or `differs`, with each place's
+  `line:col` and text as evidence, and a fixed `unblock` hint.
+- `navigate_only`: `test_and_production` (some places are tests, some
+  aren't), `cross_language` or `unsupported_language`.
+
+Where the shared code should go, and whether a language server's extract
+applies, are left to the caller (Atrium asks its own language servers).
+Rust is supported; other languages report `unsupported_language` until
+their backend gives the analysis its kind table
+(`colab_rewrite::dedupe::FlowKinds`).
+
 ### `colab schema`
 
 Print the full capability schema as JSON. One object per registered

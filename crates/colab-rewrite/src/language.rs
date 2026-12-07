@@ -336,6 +336,27 @@ impl SourceLanguage {
         out
     }
 
+    /// For `LanguageBackend::analyse_duplicates` (`colab dedupe`), with the
+    /// language's [`crate::dedupe::FlowKinds`].
+    pub fn analyse_duplicates(
+        &self,
+        flow: &crate::dedupe::FlowKinds,
+        places: &[colab_core::DuplicatePlace],
+        threshold: u32,
+    ) -> Result<colab_core::DuplicateAnalysis> {
+        if places.len() < 2 {
+            return Err(Error::Config(
+                "a duplicate set needs two or more places".into(),
+            ));
+        }
+        Ok(crate::dedupe::analyse(
+            (self.pattern)().syntax.parser(),
+            flow,
+            places,
+            threshold,
+        ))
+    }
+
     /// For `LanguageBackend::generalize` (`colab.generalize`).
     pub fn generalize(&self, before: &str, after: &str) -> Result<Vec<colab_core::Generalized>> {
         crate::generalize::generalize(&(self.pattern)(), before, after)

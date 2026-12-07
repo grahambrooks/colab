@@ -1,0 +1,156 @@
+//! What [`LanguageBackend::analyse_duplicates`](crate::LanguageBackend::analyse_duplicates)
+//! makes of one set of duplicated code: can it be extracted into one
+//! shared function, and if not, why not.
+//!
+//! A detector (mimeo, Simian, a user's selection) finds runs of lines
+//! that look alike. Its match is lenient: it ignores case, modifiers and
+//! braces, and its runs ignore syntax. The analysis replaces that with an
+//! exact comparison on the syntax trees, so every set ends with a verdict
+//! and, when it can't be extracted, a reason from one fixed vocabulary
+//! with the evidence (the places' own text where they differ).
+//!
+//! The analysis is syntactic. It says whether the copies are the same code
+//! up to values that become parameters, and what a planner without data
+//! flow analysis could not move (`fallback_blockers`). Whether a language
+//! server's extract applies, and where the shared code goes, are the
+//! caller's to decide: that is why a set that passes is a `candidate`,
+//! not "ready".
+
+use std::path::PathBuf;
+
+/// One place of a duplicate set, with its file's whole text.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicatePlace {
+    pub path: PathBuf,
+    /// The file's text as it is now (an open buffer's, if it has one).
+    pub source: String,
+    /// 1-based, inclusive.
+    pub start_line: u32,
+    pub end_line: u32,
+}
+
+/// The analysis's verdict for one set.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DuplicateVerdict {
+    /// The copies are the same code up to parameters: extraction can be
+    /// planned (by a language server, or by the fallback if
+    /// `fallback_blockers` is empty).
+    Candidate,
+    /// It can't be extracted as the code stands: see `refusal`.
+    Blocked,
+    /// Out of scope for extraction (tests mixed with code, an unsupported
+    /// language): see `refusal`.
+    NavigateOnly,
+}
+
+impl DuplicateVerdict {
+    /// The wire name, `snake_case`.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Candidate => "candidate",
+            Self::Blocked => "blocked",
+            Self::NavigateOnly => "navigate_only",
+        }
+    }
+}
+
+/// Where in one place a finding points.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateEvidence {
+    /// Index into the set's places.
+    pub place: usize,
+    /// 1-based.
+    pub line: u32,
+    /// 1-based, in characters.
+    pub column: u32,
+    /// The text there, shortened.
+    pub text: String,
+}
+
+/// A reason, from the fixed vocabulary, with what it points at.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateFinding {
+    /// `stale`, `not_syntactic`, `too_small`, `macro_boundary`, `differs`,
+    /// `test_and_production`, `unsupported_language`, `early_exit`,
+    /// `mutates_outer`, `too_many_outputs`.
+    pub reason: &'static str,
+    /// One sentence about this case.
+    pub detail: String,
+    pub evidence: Vec<DuplicateEvidence>,
+}
+
+/// One parameter the shared code would take.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateParameter {
+    /// A free variable's own name, or `p1`, `p2`, … for a value that
+    /// differs between the places.
+    pub name: String,
+    /// Its value at each place, in the places' order.
+    pub values: Vec<String>,
+}
+
+/// The analysis of one set.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DuplicateAnalysis {
+    pub verdict: DuplicateVerdict,
+    /// Why it is blocked or navigation only.
+    pub refusal: Option<DuplicateFinding>,
+    /// `same_function`, `same_type`, `same_file` or `multi_file`, from the
+    /// places' paths and enclosing declarations.
+    pub scope: &'static str,
+    /// `statements` (a run inside one block) or `items` (whole
+    /// declarations), once the places are snapped.
+    pub shape: Option<&'static str>,
+    /// Each place snapped inward to whole syntax nodes: 1-based lines.
+    pub snapped: Vec<(u32, u32)>,
+    /// Each place's enclosing declarations, outermost first
+    /// (`impl Foo / fn bar`), if any.
+    pub enclosing: Vec<Option<String>>,
+    /// Every place is test code: the shared code belongs in a test helper.
+    pub in_tests: bool,
+    /// Values that differ, then free variables.
+    pub parameters: Vec<DuplicateParameter>,
+    /// Locals the run declares and the code after it uses: what the shared
+    /// function would return.
+    pub returns: Vec<String>,
+    /// For `items`: each place's item name, when they differ (the merge
+    /// keeps one).
+    pub item_names: Vec<String>,
+    /// What a planner without data flow analysis can't move: `early_exit`,
+    /// `mutates_outer`, `too_many_outputs`. A language server's extract
+    /// may still handle them.
+    pub fallback_blockers: Vec<DuplicateFinding>,
+}
+
+/// The fixed hint for a reason: what would have to change for the set to
+/// be extracted. Never written per case.
+pub fn unblock_hint(reason: &str) -> &'static str {
+    match reason {
+        "stale" => "the file changed since the search: run the search again",
+        "not_syntactic" => {
+            "the copies don't cover the same whole statements or declarations: \
+             select the shared statements by hand"
+        }
+        "too_small" => {
+            "once trimmed to whole statements, too little is left to be worth a function"
+        }
+        "macro_boundary" => "a copy starts or ends inside a macro call",
+        "differs" => {
+            "the copies differ in more than values (a name, an operator, a type or a statement): \
+             they are similar code, not the same code"
+        }
+        "test_and_production" => "some copies are tests and some aren't: extract within one side",
+        "unsupported_language" => "colab can't analyse this language's duplicates yet",
+        "cross_language" => "the copies are in different languages: no one function can serve both",
+        "early_exit" => {
+            "a `return`, `?`, `break` or `continue` leaves the run: only a language server's \
+             extract can move it"
+        }
+        "mutates_outer" => {
+            "the run assigns a variable declared before it: only a language server's extract \
+             can pass it by reference"
+        }
+        "too_many_outputs" => "the run declares several variables used after it",
+        _ => "",
+    }
+}

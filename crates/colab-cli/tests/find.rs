@@ -1,7 +1,9 @@
-//! End-to-end tests for the read-only commands: `colab find` and `colab ast`.
+//! End-to-end tests for the read-only commands: `colab find`, `colab ast`
+//! and `colab dedupe`.
 
 mod common;
 use common::*;
+use serde_json::json;
 
 const GO_WRAP: &str = "package main\n\nfunc f() error {\n\treturn errors.Wrap(err, \"read\")\n}\n";
 
@@ -363,4 +365,54 @@ fn invalid_pattern_exits_3_naming_the_attempts() {
     let stderr = String::from_utf8(output.stderr).unwrap();
     assert!(stderr.contains("go::pattern"), "{stderr}");
     assert!(stderr.contains("as-is"), "{stderr}");
+}
+
+#[test]
+fn dedupe_reads_mimeo_json_and_gives_each_set_a_verdict() {
+    let root = workspace_temp("dedupe");
+    let body = |rate: &str, callee: &str| {
+        format!(
+            "    let total = items.iter().map(|i| i.price).sum::<u64>();\n    \
+             let tax = total * {rate} / 100;\n    \
+             let shipping = if total > 5000 {{ 0 }} else {{ 495 }};\n    \
+             let grand = total + tax + shipping;\n    \
+             log::info!(\"order {{}}\", grand);\n    \
+             {callee}(grand);\n"
+        )
+    };
+    // Lines 2–7 and 11–16 differ in a literal; 20–25 calls another function.
+    let source = format!(
+        "fn a() {{\n{}}}\n\nfn b() {{\n{}}}\n\nfn c() {{\n{}}}\n",
+        body("10", "send"),
+        body("20", "send"),
+        body("10", "Send"),
+    );
+    write(&root.join("src/lib.rs"), &source);
+    let block = |start: u32| json!({"path": "src/lib.rs", "start": start, "end": start + 5, "subsumed": false});
+    let report = json!({
+        "schema": "mimeo/1",
+        "options": {"threshold": 6},
+        "sets": [
+            {"lineCount": 6, "blocks": [block(2), block(11)]},
+            {"lineCount": 6, "blocks": [block(2), block(20)]},
+        ],
+    });
+    write(&root.join("mimeo.json"), &report.to_string());
+    let output = colab()
+        .args(["dedupe", "mimeo.json", "--format", "json"])
+        .current_dir(&root)
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0), "{output:?}");
+    let value: Value = serde_json::from_slice(&output.stdout).expect("valid JSON");
+    let first = &value["sets"][0];
+    assert_eq!(first["verdict"], "candidate", "{value:#}");
+    assert_eq!(first["scope"], "same_file");
+    assert_eq!(first["parameters"][0]["values"], json!(["10", "20"]));
+    let second = &value["sets"][1];
+    assert_eq!(second["verdict"], "blocked", "{value:#}");
+    assert_eq!(second["refusal"]["reason"], "differs");
+    assert_eq!(second["refusal"]["evidence"][1]["text"], "Send");
+    assert_eq!(value["summary"]["candidates"], 1);
+    fs::remove_dir_all(&root).ok();
 }

@@ -7,6 +7,7 @@
 
 pub mod backend;
 pub mod constraint;
+pub mod duplicates;
 pub mod error;
 pub mod facts;
 pub mod fences;
@@ -35,6 +36,10 @@ pub use backend::{
     LanguageBackend, Operation, RuleSpec, SyntaxTree,
 };
 pub use constraint::{Constraint, Relation, Rewriter, Stop, Test, Transform, TransformArg, Var};
+pub use duplicates::{
+    DuplicateAnalysis, DuplicateEvidence, DuplicateFinding, DuplicateParameter, DuplicatePlace,
+    DuplicateVerdict,
+};
 pub use error::{Error, ParseDetail, Result};
 pub use fences::{Fence, FenceLocator, FencedOperation};
 pub use followup::{Followup, WithFollowups};
