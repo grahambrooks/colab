@@ -478,6 +478,47 @@ fn analyse_parsed(
     let statements = snapped[0].statements;
     out.shape = Some(if statements { "statements" } else { "items" });
 
+    // Two places in one file sharing lines: a run matched against itself,
+    // shifted (a long list of similar lines does that).
+    for (i, (p, s)) in parsed.iter().zip(&snapped).enumerate() {
+        for (k, (q, t)) in parsed.iter().zip(&snapped).enumerate().skip(i + 1) {
+            if p.place.path == q.place.path
+                && s.range.start < t.range.end
+                && t.range.start < s.range.end
+            {
+                return Err(blocked(finding(
+                    "overlap",
+                    format!(
+                        "places {} and {} share lines: the run repeats itself, shifted",
+                        i + 1,
+                        k + 1
+                    ),
+                    vec![
+                        p.evidence(i, s.range.clone()),
+                        q.evidence(k, t.range.clone()),
+                    ],
+                )));
+            }
+        }
+    }
+
+    // Lists of declarations (`mod x;`, `use`, imports) repeat without being
+    // code that could be shared.
+    if !statements
+        && snapped
+            .iter()
+            .all(|s| s.nodes.iter().all(|n| declaration_only(*n)))
+    {
+        return Err((
+            DuplicateVerdict::NavigateOnly,
+            finding(
+                "declarations",
+                "the copies are lists of declarations (modules, imports), not code".into(),
+                vec![parsed[0].evidence(0, snapped[0].range.clone())],
+            ),
+        ));
+    }
+
     // Too little left once snapped.
     for (i, (p, s)) in parsed.iter().zip(&snapped).enumerate() {
         let lines = u32::try_from(
@@ -813,6 +854,22 @@ fn snap_once<'t>(
         nodes,
         range: span,
     })
+}
+
+/// A declaration that only names something defined elsewhere: a module
+/// declared without its body, an import.
+fn declaration_only(n: Node<'_>) -> bool {
+    match n.kind_name() {
+        "module" => n.child_by_field("body").is_none(),
+        "use"
+        | "extern_crate"
+        | "import_declaration"
+        | "import_statement"
+        | "import_from_statement"
+        | "future_import_statement"
+        | "package_clause" => true,
+        _ => false,
+    }
 }
 
 fn describe(s: &Snapped<'_>) -> String {
@@ -1648,6 +1705,38 @@ mod tests {
         let other = BODY.replace("total * 10", "total * 20");
         let differs = analyse_rust(&places(&other), 6);
         assert_eq!(differs.refusal.unwrap().reason, "differs");
+    }
+
+    #[test]
+    fn module_lists_and_runs_overlapping_themselves_are_never_candidates() {
+        let mods: String = (0..8)
+            .map(|i| format!("#[cfg(feature = \"x\")]\npub mod m{i};\n"))
+            .collect();
+        let other: String = (0..8)
+            .map(|i| format!("#[cfg(feature = \"x\")]\npub mod n{i};\n"))
+            .collect();
+        let place = |path: &str, source: &str, start, end| DuplicatePlace {
+            path: path.into(),
+            source: source.to_string(),
+            start_line: start,
+            end_line: end,
+        };
+        let lists = analyse_rust(
+            &[place("a.rs", &mods, 1, 16), place("b.rs", &other, 1, 16)],
+            6,
+        );
+        assert_eq!(lists.verdict, DuplicateVerdict::NavigateOnly, "{lists:#?}");
+        assert_eq!(lists.refusal.unwrap().reason, "declarations");
+        // The same list against itself, two lines down.
+        let shifted = analyse_rust(
+            &[place("a.rs", &mods, 1, 12), place("a.rs", &mods, 3, 14)],
+            6,
+        );
+        assert_eq!(
+            shifted.refusal.as_ref().unwrap().reason,
+            "overlap",
+            "{shifted:#?}"
+        );
     }
 
     #[test]

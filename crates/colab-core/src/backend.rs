@@ -414,6 +414,24 @@ pub trait LanguageBackend: Send + Sync {
         )))
     }
 
+    /// The plan for forwarding methods repeated in impls of one crate: each
+    /// method whose body doesn't depend on its type moves into one free
+    /// function in the file of the copy at `keep`, and every copy's body
+    /// calls it. `roots` and `read` as for
+    /// [`plan_duplicate_reexport`](Self::plan_duplicate_reexport).
+    fn plan_duplicate_methods(
+        &self,
+        _places: &[crate::DuplicatePlace],
+        _keep: usize,
+        _roots: &[PathBuf],
+        _read: &dyn Fn(&Path) -> Option<String>,
+    ) -> Result<crate::DuplicatePlan> {
+        Err(crate::Error::UnsupportedOperation(format!(
+            "`{}` cannot forward repeated methods yet",
+            self.lang()
+        )))
+    }
+
     /// Debugging aid behind `colab ast`: the printed syntax tree of a
     /// snippet ([`AstInput::Source`]) or of a compiled `pattern`
     /// ([`AstInput::Pattern`]). Backends without a source grammar keep the

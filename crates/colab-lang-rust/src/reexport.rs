@@ -31,7 +31,7 @@ use colab_syntax::Node;
 
 /// How far an item is visible, narrowest first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Vis {
+pub(crate) enum Vis {
     /// Its module and the modules inside it.
     Private,
     /// `pub(super)`, `pub(self)`, `pub(in …)`: no further than its parent's
@@ -44,7 +44,7 @@ enum Vis {
 }
 
 impl Vis {
-    fn of(item: Node<'_>) -> (Vis, Option<Node<'_>>) {
+    pub(crate) fn of(item: Node<'_>) -> (Vis, Option<Node<'_>>) {
         let Some(v) = item.children().find(|c| c.kind_name() == "visibility") else {
             return (Vis::Private, None);
         };
@@ -57,7 +57,7 @@ impl Vis {
         (vis, Some(v))
     }
 
-    fn keyword(self) -> &'static str {
+    pub(crate) fn keyword(self) -> &'static str {
         match self {
             Vis::Private => "",
             Vis::Super => "pub(super) ",
@@ -69,19 +69,19 @@ impl Vis {
 
 /// One module on a path from the crate root.
 #[derive(Debug, Clone)]
-struct Segment {
-    name: String,
-    vis: Vis,
+pub(crate) struct Segment {
+    pub(crate) name: String,
+    pub(crate) vis: Vis,
 }
 
 /// Where a file sits: its crate root and its module path.
 #[derive(Debug, Clone)]
-struct Module {
-    root: PathBuf,
-    path: Vec<Segment>,
+pub(crate) struct Module {
+    pub(crate) root: PathBuf,
+    pub(crate) path: Vec<Segment>,
 }
 
-fn parse(text: &str) -> std::rc::Rc<colab_syntax::Tree> {
+pub(crate) fn parse(text: &str) -> std::rc::Rc<colab_syntax::Tree> {
     colab_rewrite::syntax::parse_cached(&colab_parse_rust::PARSER, text)
 }
 
@@ -104,7 +104,10 @@ fn path_attr(module: Node<'_>) -> Option<String> {
 }
 
 /// Every file reachable from `roots` by `mod` declarations, with its module.
-fn modules(roots: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> HashMap<PathBuf, Module> {
+pub(crate) fn modules(
+    roots: &[PathBuf],
+    read: &dyn Fn(&Path) -> Option<String>,
+) -> HashMap<PathBuf, Module> {
     fn walk_items(
         items: Node<'_>,
         file: &Path,
@@ -180,7 +183,7 @@ fn modules(roots: &[PathBuf], read: &dyn Fn(&Path) -> Option<String>) -> HashMap
 
 /// Whether module path `from` can see an item at `target` (its module path
 /// then the item itself), each declared with its visibility.
-fn visible(from: &[Segment], target: &[Segment]) -> bool {
+pub(crate) fn visible(from: &[Segment], target: &[Segment]) -> bool {
     let within = |prefix: &[Segment]| {
         from.len() >= prefix.len() && from.iter().zip(prefix).all(|(a, b)| a.name == b.name)
     };
@@ -226,7 +229,7 @@ fn top_function<'t>(
 
 /// The function's text without its doc comments and attributes: what must
 /// match (a copy's attributes refuse on their own; the kept one's stay).
-fn body_text(f: Node<'_>) -> &str {
+pub(crate) fn body_text(f: Node<'_>) -> &str {
     let start = f
         .children()
         .find(|c| {
@@ -237,7 +240,7 @@ fn body_text(f: Node<'_>) -> &str {
 }
 
 /// Every name the function refers to: `name_ref`s, but not its own name.
-fn names(f: Node<'_>) -> Vec<Range<usize>> {
+pub(crate) fn names(f: Node<'_>) -> Vec<Range<usize>> {
     f.descendants()
         .filter(|d| d.kind_name() == "name_ref")
         .map(|d| d.range())

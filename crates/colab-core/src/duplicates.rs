@@ -288,7 +288,13 @@ pub fn unblock_hint(reason: &str) -> &'static str {
             "the language server gives the copies different functions (a type, a borrow or a \
              return differs): they need different signatures"
         }
-        "overlap" => "the copies' edits overlap",
+        "overlap" => "the copies share lines, or their edits overlap: nothing can be planned",
+        "cannot_move" => {
+            "a method moves into a free function only when it doesn't depend on its type (no \
+             `self`, `Self` or impl generics), takes plain parameters, and its name is free at \
+             the top of the file"
+        }
+        "declarations" => "lists of module declarations or imports aren't code to share",
         "rule" => {
             "the change would break a tropism rule or close a dependency cycle: keep the other \
              copy instead, or change the rule"

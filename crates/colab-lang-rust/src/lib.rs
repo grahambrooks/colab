@@ -10,6 +10,7 @@
 #[cfg(test)]
 mod calls;
 pub mod deps;
+pub mod methods;
 mod own;
 mod patterns;
 pub mod reexport;
@@ -178,6 +179,16 @@ impl LanguageBackend for RustBackend {
         read: &dyn Fn(&std::path::Path) -> Option<String>,
     ) -> Result<colab_core::DuplicatePlan> {
         Ok(reexport::plan(places, keep, roots, read))
+    }
+
+    fn plan_duplicate_methods(
+        &self,
+        places: &[colab_core::DuplicatePlace],
+        keep: usize,
+        roots: &[std::path::PathBuf],
+        read: &dyn Fn(&std::path::Path) -> Option<String>,
+    ) -> Result<colab_core::DuplicatePlan> {
+        Ok(methods::plan(places, keep, roots, read))
     }
 
     fn declarations(&self, source: &str) -> Option<Vec<colab_core::symbols::Declaration>> {
