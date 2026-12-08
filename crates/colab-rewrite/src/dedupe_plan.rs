@@ -29,7 +29,7 @@ use colab_syntax::{Node, SourceParser};
 use crate::dedupe::FlowKinds;
 
 /// The names of the functions `source` declares.
-fn function_names(
+pub fn function_names(
     parser: &'static dyn SourceParser,
     flow: &FlowKinds,
     source: &str,
@@ -43,7 +43,7 @@ fn function_names(
 }
 
 /// `text` with every whole-word `from` replaced by `to`.
-fn rename(text: &str, from: &str, to: &str) -> String {
+pub fn rename(text: &str, from: &str, to: &str) -> String {
     let word = |c: char| c.is_alphanumeric() || c == '_';
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
@@ -62,8 +62,120 @@ fn rename(text: &str, from: &str, to: &str) -> String {
     out
 }
 
+/// `text` with the standard library's module paths dropped
+/// (`std::collections::HashSet` → `HashSet`): the language server writes
+/// a type as each file spells it, so copies in files importing it
+/// differently give the same function spelled two ways. Only for
+/// comparing; a confusion it allowed (another crate's `HashSet`) would
+/// not compile, which the checks after Apply, or Verify, report.
+pub fn without_std_paths(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    'scan: while !rest.is_empty() {
+        for root in ["std::", "core::", "alloc::"] {
+            let boundary = out
+                .chars()
+                .next_back()
+                .is_none_or(|c| !(c.is_alphanumeric() || c == '_' || c == ':'));
+            if boundary && rest.starts_with(root) {
+                rest = &rest[root.len()..];
+                // Module segments: lowercase names followed by `::`.
+                while let Some(end) = rest.find("::") {
+                    let seg = &rest[..end];
+                    if !seg.is_empty()
+                        && seg
+                            .chars()
+                            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+                    {
+                        rest = &rest[end + 2..];
+                    } else {
+                        break;
+                    }
+                }
+                continue 'scan;
+            }
+        }
+        let c = rest.chars().next().unwrap_or_default();
+        out.push(c);
+        rest = &rest[c.len_utf8()..];
+    }
+    out
+}
+
+/// A Rust function's signature with borrowed `Vec`s and `String`s as
+/// slices (`&Vec<T>` → `&[T]`, `&String` → `&str`), as clippy's `ptr_arg`
+/// asks: rust-analyzer's extract writes the variable's own type. Callers
+/// passing `&v` coerce unchanged. Left as it is when the body asks for a
+/// capacity, the one thing a slice can't answer.
+pub fn slices_for_borrowed_owners(function: &str) -> String {
+    let Some(open) = function.find('{') else {
+        return function.to_string();
+    };
+    if function[open..].contains(".capacity()") {
+        return function.to_string();
+    }
+    let (signature, body) = function.split_at(open);
+    let mut out = String::with_capacity(signature.len());
+    let mut rest = signature;
+    while let Some(at) = rest.find("&Vec<") {
+        out.push_str(&rest[..at]);
+        let inner_start = at + "&Vec<".len();
+        // The matching `>`.
+        let mut depth = 1;
+        let mut end = None;
+        for (i, c) in rest[inner_start..].char_indices() {
+            match c {
+                '<' => depth += 1,
+                '>' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        end = Some(inner_start + i);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        let Some(end) = end else {
+            out.push_str(&rest[at..]);
+            rest = "";
+            break;
+        };
+        out.push_str("&[");
+        out.push_str(&rest[inner_start..end]);
+        out.push(']');
+        rest = &rest[end + 1..];
+    }
+    out.push_str(rest);
+    let word = |c: char| c.is_alphanumeric() || c == '_';
+    let mut done = String::with_capacity(out.len());
+    let mut rest = out.as_str();
+    while let Some(at) = rest.find("&String") {
+        let after = rest[at + "&String".len()..].chars().next();
+        done.push_str(&rest[..at]);
+        done.push_str(if after.is_some_and(word) {
+            "&String"
+        } else {
+            "&str"
+        });
+        rest = &rest[at + "&String".len()..];
+    }
+    done.push_str(rest);
+    done + body
+}
+
+/// Where two extracted functions first differ, for a refusal: the line in
+/// each, trimmed.
+pub fn first_difference(a: &str, b: &str) -> String {
+    let mut lines = a.lines().zip(b.lines());
+    match lines.find(|(x, y)| x != y) {
+        Some((x, y)) => format!("`{}` against `{}`", x.trim(), y.trim()),
+        None => "one is longer than the other".into(),
+    }
+}
+
 /// Bytes of lines `start..=end` (1-based), whole lines.
-fn line_span(source: &str, start: u32, end: u32) -> Range<usize> {
+pub fn line_span(source: &str, start: u32, end: u32) -> Range<usize> {
     let mut starts = vec![0];
     starts.extend(source.match_indices('\n').map(|(i, _)| i + 1));
     let at = |line: u32| starts.get(line as usize).copied().unwrap_or(source.len());
@@ -71,7 +183,7 @@ fn line_span(source: &str, start: u32, end: u32) -> Range<usize> {
 }
 
 /// The function an extract added to `text`: its range and generated name.
-fn added_function<'t>(
+pub fn added_function<'t>(
     flow: &FlowKinds,
     root: Node<'t>,
     before: &HashSet<String>,
@@ -174,12 +286,16 @@ pub fn plan(
         functions.push(rename(&text[range], generated, name));
         calls.push((changed, rename(call, generated, name)));
     }
-    if let Some(k) = functions.iter().position(|f| *f != functions[0]) {
+    if let Some(k) = functions
+        .iter()
+        .position(|f| without_std_paths(f) != without_std_paths(&functions[0]))
+    {
         return DuplicatePlan::refused(
             "signatures_differ",
             format!(
-                "the function extracted at copy 1 and at copy {} differ",
-                k + 1
+                "the function extracted at copy 1 and at copy {} differ: {}",
+                k + 1,
+                first_difference(&functions[0], &functions[k])
             ),
         );
     }
@@ -205,6 +321,11 @@ pub fn plan(
         .chars()
         .take_while(|c| *c == ' ' || *c == '\t')
         .collect();
+    // Rust: borrowed `Vec`s and `String`s taken as slices (clippy's
+    // `ptr_arg`), as rust-analyzer's extract doesn't.
+    if std::ptr::eq(flow, &crate::dedupe::RUST_FLOW) {
+        functions[0] = slices_for_borrowed_owners(&functions[0]);
+    }
     let insert = DuplicateEdit {
         range: enclosing.end()..enclosing.end(),
         text: format!("\n\n{indent}{}", functions[0]),
@@ -249,6 +370,7 @@ pub fn plan(
         refusal: None,
         files: Vec::new(),
         resolve: Vec::new(),
+        scopes: Vec::new(),
     }
 }
 
@@ -482,6 +604,7 @@ pub fn plan_forward(
         refusal: None,
         files: Vec::new(),
         resolve: Vec::new(),
+        scopes: Vec::new(),
     }
 }
 
@@ -489,6 +612,34 @@ pub fn plan_forward(
 mod tests {
     use super::*;
     use crate::dedupe::RUST_FLOW;
+
+    #[test]
+    fn the_standard_librarys_module_paths_are_dropped_only_for_comparing() {
+        assert_eq!(
+            without_std_paths(
+                "fn f(ids: std::collections::HashSet<String>, r: core::ops::Range<usize>)"
+            ),
+            "fn f(ids: HashSet<String>, r: Range<usize>)"
+        );
+        // Not part of another path, and not a crate of that name's items.
+        assert_eq!(
+            without_std_paths("mystd::x::Y, a::std::Z"),
+            "mystd::x::Y, a::std::Z"
+        );
+        assert_eq!(without_std_paths("std::io::Error::new"), "Error::new");
+    }
+
+    #[test]
+    fn borrowed_vecs_and_strings_in_a_signature_become_slices() {
+        let f = "fn f(nodes: &Vec<Vec<u8>>, name: &String, s: &StringBuf) -> Vec<u8> {\n    let v: &Vec<u8> = &nodes[0];\n    v.clone()\n}";
+        assert_eq!(
+            slices_for_borrowed_owners(f),
+            "fn f(nodes: &[Vec<u8>], name: &str, s: &StringBuf) -> Vec<u8> {\n    let v: &Vec<u8> = &nodes[0];\n    v.clone()\n}"
+        );
+        // A capacity needs the Vec.
+        let cap = "fn f(v: &Vec<u8>) -> usize {\n    v.capacity()\n}";
+        assert_eq!(slices_for_borrowed_owners(cap), cap);
+    }
 
     const SOURCE: &str = "pub fn a(items: &[Item], rate: u64) {
     let total: u64 = items.iter().map(|i| i.price).sum();

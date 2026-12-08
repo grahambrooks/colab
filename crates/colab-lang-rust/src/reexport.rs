@@ -449,6 +449,7 @@ pub fn plan(
         refusal: None,
         files,
         resolve: functions.iter().map(|f| names(*f)).collect(),
+        scopes: Vec::new(),
     }
 }
 

@@ -407,6 +407,7 @@ pub fn plan(
         refusal: None,
         files,
         resolve,
+        scopes: Vec::new(),
     }
 }
 

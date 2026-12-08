@@ -770,10 +770,53 @@ fn snap<'t>(
             start = d.start();
         }
     }
-    if (start, end) == (range.start, range.end) {
-        return first;
+    let widened = if (start, end) == (range.start, range.end) {
+        first
+    } else {
+        snap_once(flow, p, index, start..end).or(first)
+    };
+    // Still nothing: the run spans parts of declarations or statements
+    // (a function's signature and the start of its body; the end of one
+    // function and the start of the next). Snap the part holding the
+    // most code. Measured over Graham's portfolio (2026-12-07): 23 more
+    // candidates, each keeping most of its run.
+    if widened.is_err()
+        && let Some(s) = descend(flow, p, index, range, 0)
+    {
+        return Ok(s);
     }
-    snap_once(flow, p, index, start..end).or(first)
+    widened
+}
+
+/// The run clipped to each child of the node covering it, the largest
+/// overlap first, snapped there, or deeper (a few levels at most).
+fn descend<'t>(
+    flow: &FlowKinds,
+    p: &'t Parsed<'_>,
+    index: usize,
+    range: Range<usize>,
+    depth: usize,
+) -> Option<Snapped<'t>> {
+    if depth > 6 {
+        return None;
+    }
+    let node = p.tree.root().covering(range.clone())?;
+    let mut parts: Vec<Range<usize>> = node
+        .named_children()
+        .filter(|c| !c.is_extra() && !c.is_trivia())
+        .map(|c| c.start().max(range.start)..c.end().min(range.end))
+        .filter(|r| r.start < r.end && *r != range)
+        .collect();
+    parts.sort_by_key(|r| std::cmp::Reverse(r.end - r.start));
+    for r in parts {
+        if let Ok(s) = snap_once(flow, p, index, r.clone()) {
+            return Some(s);
+        }
+        if let Some(s) = descend(flow, p, index, r, depth + 1) {
+            return Some(s);
+        }
+    }
+    None
 }
 
 fn snap_once<'t>(
@@ -1705,6 +1748,31 @@ mod tests {
         let other = BODY.replace("total * 10", "total * 20");
         let differs = analyse_rust(&places(&other), 6);
         assert_eq!(differs.refusal.unwrap().reason, "differs");
+    }
+
+    #[test]
+    fn a_run_over_parts_of_declarations_snaps_to_the_part_holding_the_most_code() {
+        // Each run: a function's signature and its first three statements
+        // (not its last, nor its brace), then into the next function.
+        let item = |name: &str| {
+            format!(
+                "fn {name}(prices: &[u64]) -> u64 {{\n    let sum: u64 = prices.iter().sum();\n    let tax = sum / 10;\n    let total = sum + tax;\n    let fee = total / 100;\n    total + fee\n}}\n"
+            )
+        };
+        let source = format!("{}\n{}", item("a"), item("b"));
+        let places: Vec<DuplicatePlace> = [(1, 5), (9, 13)]
+            .into_iter()
+            .map(|(start_line, end_line)| DuplicatePlace {
+                path: "src/lib.rs".into(),
+                source: source.clone(),
+                start_line,
+                end_line,
+            })
+            .collect();
+        let a = analyse_rust(&places, 3);
+        assert_eq!(a.verdict, DuplicateVerdict::Candidate, "{a:#?}");
+        assert_eq!(a.shape, Some("statements"));
+        assert_eq!(a.snapped, [(2, 5), (10, 13)]);
     }
 
     #[test]

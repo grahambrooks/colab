@@ -432,6 +432,26 @@ pub trait LanguageBackend: Send + Sync {
         )))
     }
 
+    /// The plan for extracting statements repeated in files of one crate
+    /// into one shared function, from the language server's extract at
+    /// every copy (`extracted`, each copy's file after it), placed in the
+    /// file of the copy at `keep`. `roots` and `read` as for
+    /// [`plan_duplicate_reexport`](Self::plan_duplicate_reexport).
+    fn plan_duplicate_extract_across(
+        &self,
+        _places: &[crate::DuplicatePlace],
+        _extracted: &[String],
+        _name: &str,
+        _keep: usize,
+        _roots: &[PathBuf],
+        _read: &dyn Fn(&Path) -> Option<String>,
+    ) -> Result<crate::DuplicatePlan> {
+        Err(crate::Error::UnsupportedOperation(format!(
+            "`{}` cannot extract copies across files yet",
+            self.lang()
+        )))
+    }
+
     /// Debugging aid behind `colab ast`: the printed syntax tree of a
     /// snippet ([`AstInput::Source`]) or of a compiled `pattern`
     /// ([`AstInput::Pattern`]). Backends without a source grammar keep the

@@ -226,6 +226,11 @@ pub struct DuplicatePlan {
     /// order for every place: the caller asks a language server where each
     /// resolves and refuses if copies resolve the same text differently.
     pub resolve: Vec<Vec<std::ops::Range<usize>>>,
+    /// For statements, each place's enclosing function (bytes): a name
+    /// defined there but outside the copy is a local that becomes a
+    /// parameter, the same in every copy by its name, not its place.
+    /// Empty for whole items.
+    pub scopes: Vec<std::ops::Range<usize>>,
 }
 
 /// One file's part of a plan across files.
@@ -253,6 +258,7 @@ impl DuplicatePlan {
             }),
             files: Vec::new(),
             resolve: Vec::new(),
+            scopes: Vec::new(),
         }
     }
 }
