@@ -102,7 +102,7 @@ scopeguard 1.2.0                MIT OR Apache-2.0
 serde 1.0.229                   MIT OR Apache-2.0
 serde_core 1.0.229              MIT OR Apache-2.0
 serde_derive 1.0.229            MIT OR Apache-2.0
-serde_json 1.0.156              MIT OR Apache-2.0
+serde_json 1.0.157              MIT OR Apache-2.0
 sha3 0.12.0                     MIT OR Apache-2.0
 similar 3.2.1                   Apache-2.0
 siphasher 1.0.4                 MIT OR Apache-2.0
@@ -1751,7 +1751,7 @@ Shipped by rustc-literal-escaper 0.0.8 (LICENSE-MIT)
 Shipped by serde 1.0.229 (LICENSE-MIT)
 Shipped by serde_core 1.0.229 (LICENSE-MIT)
 Shipped by serde_derive 1.0.229 (LICENSE-MIT)
-Shipped by serde_json 1.0.156 (LICENSE-MIT)
+Shipped by serde_json 1.0.157 (LICENSE-MIT)
 Shipped by smol_str 0.3.7 (LICENSE-MIT)
 Shipped by syn 3.0.10 (LICENSE-MIT)
 Shipped by text-size 1.1.1 (LICENSE-MIT)
@@ -3002,7 +3002,7 @@ Shipped by rustc-literal-escaper 0.0.8 (LICENSE-APACHE)
 Shipped by serde 1.0.229 (LICENSE-APACHE)
 Shipped by serde_core 1.0.229 (LICENSE-APACHE)
 Shipped by serde_derive 1.0.229 (LICENSE-APACHE)
-Shipped by serde_json 1.0.156 (LICENSE-APACHE)
+Shipped by serde_json 1.0.157 (LICENSE-APACHE)
 Shipped by syn 3.0.10 (LICENSE-APACHE)
 Shipped by thin-vec 0.2.21 (LICENSE-APACHE)
 Shipped by unicode-ident 1.0.27 (LICENSE-APACHE)

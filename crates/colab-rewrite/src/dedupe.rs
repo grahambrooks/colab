@@ -20,7 +20,7 @@
 //!    outer variable assigned) is listed.
 //!
 //! Names stay names, as in [`crate::generalize`]: a callee, a field, a
-//! type sits in a [`NAME_FIELDS`] field or is a name node, and never
+//! type sits in a `NAME_FIELDS` field or is a name node, and never
 //! becomes a parameter. What is language-specific is one table,
 //! [`FlowKinds`], per language, in the parser's own kind names.
 
