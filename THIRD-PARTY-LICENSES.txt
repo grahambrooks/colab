@@ -19,7 +19,7 @@ ascii-canvas 4.0.0              Apache-2.0/MIT
 autocfg 1.5.2                   Apache-2.0 OR MIT
 bit-set 0.11.1                  Apache-2.0 OR MIT
 bit-vec 0.10.2                  Apache-2.0 OR MIT
-bitflags 2.13.3                 MIT OR Apache-2.0
+bitflags 2.13.4                 MIT OR Apache-2.0
 bstr 1.14.0                     MIT OR Apache-2.0
 cfg-if 1.0.5                    MIT OR Apache-2.0
 clap 4.6.10                     MIT OR Apache-2.0
@@ -697,7 +697,7 @@ Shipped by once_cell_polyfill 1.70.2 (LICENSE-APACHE)
 
 Shipped by ascii-canvas 4.0.0 (LICENSE-APACHE)
 Shipped by autocfg 1.5.2 (LICENSE-APACHE)
-Shipped by bitflags 2.13.3 (LICENSE-APACHE)
+Shipped by bitflags 2.13.4 (LICENSE-APACHE)
 Shipped by bstr 1.14.0 (LICENSE-APACHE)
 Shipped by cfg-if 1.0.5 (LICENSE-APACHE)
 Shipped by countme 3.0.1 (LICENSE-APACHE)
@@ -1246,7 +1246,7 @@ DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 
-Shipped by bitflags 2.13.3 (LICENSE-MIT)
+Shipped by bitflags 2.13.4 (LICENSE-MIT)
 Shipped by log 0.4.35 (LICENSE-MIT)
 Shipped by regex 1.13.2 (LICENSE-MIT)
 Shipped by regex-automata 0.4.19 (LICENSE-MIT)
