@@ -121,7 +121,10 @@ def render(packages: list[dict]) -> str:
                 continue
             files = [(clarified, f"none in the package; from {p['repository']}")]
         for f, label in files:
-            text = f.read_text(encoding="utf-8", errors="replace").strip("\n")
+            # Without trailing whitespace: editors and hooks strip it on save or
+            # commit, which made a committed file differ from `--check`'s.
+            raw = f.read_text(encoding="utf-8", errors="replace")
+            text = "\n".join(l.rstrip() for l in raw.splitlines()).strip("\n")
             texts.setdefault(text, []).append(f"{name} ({label})")
     if missing:
         sys.exit("no license file in these packages; add its text as "
